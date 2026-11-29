@@ -1,24 +1,24 @@
-"""One infrared heater: Omega CRB00020, a curved-face ceramic emitter, 120 V, 650 W, 60 x 245 mm face, up to 624 C
-(https://zotsupply.com/Omega-CRB00020, about $65). It is the only 120 V emitter of the standard 245 x 60 size found
-(2026-11-29). The 300 W versions TPR-class ovens use (Ceramicx FTE, RS PRO 348-8942) are 230 V only.
+"""One infrared heater: a 230 V curved-face ceramic emitter of the standard 245 x 60 mm size, 650 W (v0.7: Ceramicx
+FTE class; RS PRO 348-8942 is the 300 W one; Omega CRB00020 is a 120 V alternative). The oven runs on Juan's garage
+240 V dryer outlet (2026-11-29), wired L1-L2; a 230 V emitter on 240 V gives about 9% more power (240/230 squared).
 
-Six of them (three above the belt, three below) are 3.9 kW if all run at once, far over a 120 V / 15 A outlet's
-1440 W continuous. The controller must share power between them, so heat-up is slower than TPR's 12 kW.
+Power plan (assumes a 30 A circuit and a 4-wire NEMA 14-30 outlet, both still to confirm): six at 650 W are
+3.9 kW at 230 V, about 4.25 kW / 17.7 A at 240 V, all at once. That is under the 24 A a 30 A circuit may carry
+continuously (80%), leaving about 6 A for the belt motor and controller, which run on 120 V from L-N.
 
-Drawn as its 60 x 245 face, 34 deep (the depth of the same-size Ceramicx FTE; Omega's own depth wasn't readable),
-with two 6 mm legs standing for the mounting clip, which hold it to the liner. VERIFIED is False until the Omega
-drawing is checked.
+Drawn as its 60 x 245 face, 34 deep (the Ceramicx FTE's depth), with two 6 mm legs standing for the mounting clip,
+which hold it to the liner. VERIFIED is False until the chosen emitter's datasheet is checked.
 
 Frame: the face centred on x and y at z 0, the body behind it in +z (it is turned over for the bottom row).
 """
 from build123d import Box, Pos
 
-SOURCE = "Omega CRB00020 listing (zotsupply): 120 V, 650 W, 60 x 245 mm; depth taken from the Ceramicx FTE (245 x 60 x 34)"
-VENDOR = "Omega (CRB00020)"
+SOURCE = "245 x 60 x 34 ceramic emitter datasheets (Ceramicx FTE, RS PRO 348-8942); 650 W at 230 V to confirm on the chosen part"
+VENDOR = "Ceramicx FTE class, 230 V 650 W (or RS PRO 348-8942, 300 W)"
 VERIFIED = False
 MATERIAL = "ceramic"
 MASS_G = 300.0
-MASS_SOURCE = "estimate for a 245 x 60 ceramic emitter (Ceramicx FTE class); not from Omega"
+MASS_SOURCE = "estimate for a 245 x 60 ceramic emitter (Ceramicx FTE class); not from a datasheet"
 
 PARAMS = {"along": 60.0, "across": 245.0, "deep": 34.0, "clip": 6.0}
 

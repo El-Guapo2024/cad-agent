@@ -8,7 +8,7 @@ The rule for this project (Juan, 2026-11-26): see what everyone else made and mi
 | Its conveyor | Deltaprintr's Rapid Star PCB conveyor, `Mechanics/Machine Assembly v27.step` at github.com/Deltaprintr/Rapid-Star (two `Conveyer` sub-assemblies: 2020 x 640 rail, N20 drive, 4 mm flat belt, 5 pulleys, guide, hoods, servo gripper, limit switch, stop solenoid) | CC BY-NC-SA 4.0, and Deltaprintr's permission (Juan, 2026-11-27) | `bought/pnp_conveyor.step`, 40 bodies, moved only (fasteners and corner brackets left out) |
 | Conveyor rail blocks | any 20 x 20 x 23 block, one under each rail end | | `rail_blocks` in `assembly.py`, from `bought/riser.py` |
 | Reflow oven (reference) | TPR Trading 卓上リフロー炉 USTR-1210-NETIII, its catalog (tpr-trading.co.jp `rifufo-catalog.pdf`): outline drawing 1700 x 720 (+40) x 540, hood 1180 x 590, heating 930 x 220, 200 mesh, pass line about 340; the rest measured off the outline drawing, side view and photo (v0.4; until then the NeoDen IN6, from photos) | maker's catalog | `bought/reflow_oven.py` |
-| Our oven (v0.6) | our own design to prototype (Juan, 2026-11-29), sized after TPR's: 3 zones at its 186 pitch, heaters 30 above / 20 below the belt, 220 mesh, hot box 125 past the heaters. Stock parts: 2020/2040 extrusion frame, ceramic-fibre board + 1 mm steel liner, 6 x Omega CRB00020 (120 V 650 W, 60 x 245), stainless balanced-weave mesh on 50 mm drums, KP08 blocks, NEMA 17 + gearbox | ours | `parts/oven_*.py`, `bought/oven_chamber.py`, `oven_heater.py`, `oven_belt.py`; `cad cutlist smt_line` |
+| Our oven (v0.7) | our own design to prototype (Juan, 2026-11-29), sized after TPR's: 3 zones at its 186 pitch, heaters 30 above / 20 below the belt, 220 mesh, hot box 125 past the heaters. Stock parts: 2020/2040 extrusion frame, ceramic-fibre board + 1 mm steel liner, 6 x 230 V 650 W 245 x 60 ceramic emitters (Ceramicx FTE class) on the 240 V dryer outlet, stainless balanced-weave mesh on 50 mm drums, KP08 blocks, NEMA 17 + gearbox | ours | `parts/oven_*.py`, `bought/oven_chamber.py`, `oven_heater.py`, `oven_belt.py`; `cad cutlist smt_line` |
 | Line height | the LumenPnP on its own feet, Rapid Star's belts on 23 mm blocks: board 180.1 above the bench; the compact oven's pass line is set to it | both CADs | `LINE_Z` in `assembly.py` |
 | Hand-over between modules | SMEMA 1.2 (front rail fixed, gap at most 9.5 mm, edge-carried) | standard | `spec.toml` holds the gap |
 
@@ -57,6 +57,8 @@ sources, licences, what was changed and each file's sha256.
   part (see the table and each module's docstring). The extrusion stays outside 40-60 mm of ceramic-fibre board,
   since 6063 extrusion loses strength above about 150-200 C. Research behind the part choices (2026-11-29):
   - heaters: Omega CRB00020 is the only 120 V 245 x 60 emitter found; the 300 W ones are 230 V only;
+  - v0.7 (2026-11-29): Juan will use his garage 240 V dryer outlet, so the heaters are now the common 230 V
+    245 x 60 emitters (650 W), wired L1-L2: about 4.25 kW / 17.7 A at 240 V, under a 30 A circuit's 24 A continuous;
   - belt: flat-flex needs sprockets of 70 mm or more, so balanced weave on plain 50 mm drums (Ashworth bulletins);
   - controller: Klipper on a 3D-printer board (separate PID per heater, MAX31856 per zone, stepper for the belt),
     zero-cross SSRs, and a hardware over-temperature cutoff. Not drawn yet;
@@ -77,7 +79,10 @@ sources, licences, what was changed and each file's sha256.
    - The board is driven: each rail's N20 turns its belt, as Rapid Star does it.
    - Our oven's belt wraps a 50 mm drum at its very end; its outer face is 1.05 past the guides (kernel-measured
      7.4 at the nearest point) and 8.0 past the conveyor's belts. Whether a 50 drum suits the chosen weave is open.
-   - Power: six 650 W heaters on a 120 V / 15 A outlet must share 1440 W, so heat-up is slow. A 20 A circuit helps.
+   - Power (v0.7): the garage 240 V dryer outlet. To confirm: a double-pole 30 A breaker; a 4-prong NEMA 14-30
+     (a 3-prong 10-30 has no ground: have an electrician convert it); nothing else on the circuit; GFCI (2020+ NEC
+     asks for it on new garage receptacles up to 250 V / 50 A). An electrician checks the outlet and the oven's
+     mains wiring before the first full-power run.
 2. **Oven geometry:** TPR's outline is dimensioned, but its pass line is "about 340", and the roller, channel,
    feet and hood slopes are measured off a scanned drawing (+-10). Ask TPR for a DXF or measure one. Earlier:
    Searched 2026-11-28 for a better oven model. None found:

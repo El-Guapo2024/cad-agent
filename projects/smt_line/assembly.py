@@ -17,10 +17,10 @@
                 lift it 1.4 clear without changing the guide.
   oven_*        our own conveyor reflow oven (v0.6, Juan 2026-11-29), to prototype ourselves: a 2020/2040 aluminium
                 frame (oven_frame, parts/oven_*.py), a ceramic-fibre hot box with a steel liner (oven_chamber),
-                six 120 V 650 W ceramic emitters (oven_heaters) and a stainless mesh belt on drums (oven_belt).
+                six 230 V 650 W ceramic emitters on 240 V (oven_heaters) and a stainless mesh belt on drums (oven_belt).
                 Its sizes follow TPR's tabletop oven (bought/reflow_oven.py, from its catalog): 3 zones at its
                 186 pitch, heaters 30 above and 20 below the belt, a 220 mesh, the hot box 125 past the heaters.
-                TPR's oven itself (v0.4) and a shrunk copy of it (v0.5) came before; the NeoDen IN6 before that.
+                v0.7 moves the heaters to 240 V (the garage dryer outlet). TPR's oven itself (v0.4) and a shrunk copy of it (v0.5) came before; the NeoDen IN6 before that.
   board_*       a board on the conveyor's belts, and one in the oven.
 
 SMEMA 1.2 sets how modules hand a board over: the front rail fixed (here, the conveyor's front rail),

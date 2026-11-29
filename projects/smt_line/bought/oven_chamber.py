@@ -12,7 +12,7 @@ Our own design (Juan, 2026-11-29), sized after TPR's tabletop oven (bought/reflo
 - both end walls slotted the liner's full width, from 12 below the belt to 30 above it (TPR's tunnel: parts up to
   10 above the mesh, its top heaters 30 above).
 
-VERIFIED is False: nobody has built one. Thermal performance on 120 V (heaters shared down to about 1.44 kW) is
+VERIFIED is False: nobody has built one. Thermal performance (6 x 650 W, about 4.25 kW on the 240 V dryer outlet) is
 untested.
 
 Frame: x along the oven from the box's entry face (0) to its exit face (length); y centred; z 0 at the belt's top

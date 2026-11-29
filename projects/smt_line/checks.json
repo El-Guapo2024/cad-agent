@@ -923,7 +923,7 @@
       "subject": "oven_heater",
       "rule": "source",
       "state": "UNCHECKED",
-      "measured": "declared unconfirmed: Omega CRB00020 listing (zotsupply): 120 V, 650 W, 60 x 245 mm; depth taken from the Ceramicx FTE (245 x 60 x 34)",
+      "measured": "declared unconfirmed: 245 x 60 x 34 ceramic emitter datasheets (Ceramicx FTE, RS PRO 348-8942); 650 W at 230 V to confirm on the chosen part",
       "limit": "measured on the real part",
       "source": "confirm with callipers on arrival, then set VERIFIED",
       "check": "provenance",
@@ -1035,5 +1035,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T02:19:37Z"
+  "written_utc": "2026-11-29T04:25:58Z"
 }
