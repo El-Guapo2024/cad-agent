@@ -71,11 +71,12 @@ ALLOW_CONTACT = {
     "oven_belt|oven_frame",     # pillow blocks on the outer rails; idler shafts into the 2040 rails
     "oven_chamber|oven_heaters",# the heaters' clips on the liner
     "oven_belt|oven_chamber",   # the support rods end on the hot box's end walls
+    "oven_chamber|oven_exhaust",# the duct collars' flanges on the roof
 }
 
 MECHANISM = {"static": {"pnp_v4": "a whole machine, its own CAD; its axes are Opulo's",
                         "pnp_conveyor": "Rapid Star's belts, driven by their N20s; drawn still",
-                        "oven_frame": "a frame", "oven_chamber": "a box", "oven_heaters": "heaters", "oven_belt": "the oven belt, driven by its NEMA 17; drawn still",
+                        "oven_frame": "a frame", "oven_chamber": "a box", "oven_heaters": "heaters", "oven_exhaust": "duct collars", "oven_belt": "the oven belt, driven by its NEMA 17; drawn still",
                         "rail_blocks": "blocks"}}
 
 
@@ -93,6 +94,9 @@ def oven_frame():
     for x in (80.0, 880.0):
         for z in (10.0, 301.0):
             f += Pos(x, -172.0, z) * Rot(0, 0, 90) * p("oven_cross")
+    # belt take-up plates on the 2040 rails' inner faces (y +-140) at the exit idler; slot centre 6 above the plate's
+    for s in (-1.0, 1.0):                                                    # centre = the idler's mid travel
+        f += Pos(905.0, s * 140.0, LINE_Z - 140.0) * Rot(0, 0, 0 if s < 0 else 180) * p("oven_takeup")
     return f
 
 
@@ -106,7 +110,9 @@ def parts():
                             for x in EXTRUSIONS_X for y in RAILS_Y), start=Part()),
         "board_pnp": Pos(230.0, LANE_Y[0] + 2.0, LINE_Z) * b("board"),
         "oven_frame": Pos(OVEN_X, LANE_MID, 0) * oven_frame(),
-        "oven_chamber": Pos(OVEN_X + BOX_X, LANE_MID, LINE_Z) * b("oven_chamber", floor=LINE_Z - 120.08),
+        "oven_chamber": Pos(OVEN_X + BOX_X, LANE_MID, LINE_Z) * b("oven_chamber", floor=LINE_Z - 120.08, baffles=2, vent_d=50.0),
+        "oven_exhaust": sum((Pos(OVEN_X + BOX_X + x, LANE_MID, LINE_Z + 110.0) * b("oven_exhaust") for x in (120.0, 688.0)),
+                            start=Part()),
         "oven_heaters": sum((Pos(OVEN_X + x, LANE_MID, LINE_Z + 30.0) * b("oven_heater") for x in ZONES_X), start=Part())
                         + sum((Pos(OVEN_X + x, LANE_MID, LINE_Z - 20.0) * Rot(180, 0, 0) * b("oven_heater") for x in ZONES_X),
                               start=Part()),

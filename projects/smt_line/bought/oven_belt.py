@@ -9,6 +9,8 @@
   bars under its mesh for the same reason);
 - 8 mm shafts in four KP08 pillow blocks (55 x 13 x 28, shaft 15 up: the common 3D-printer part), on the frame,
   outside the heat; bearings are rated to about 200 C;
+- tension (v0.7): the exit idler's shaft runs in vertical slots in two 4 mm plates on the 2040 rails
+  (parts/oven_takeup.py); lowering it lengthens the belt's path. 0-8 mm of travel, drawn at mid travel (4);
 - a NEMA 17 stepper with a planetary gearbox on the exit drum's shaft. 100-600 mm/min on a 50 drum is 0.6-3.8 rpm.
 
 The belt is drawn as its path: top run, half-wraps over the drums, drops to the idlers, and the return run.
@@ -25,7 +27,7 @@ VERIFIED = False
 MATERIAL = "steel"
 
 PARAMS = {"length": 960.0, "mesh": 220.0, "t": 4.0, "drum": 50.0, "drum_x": 30.0, "idler": 30.0, "idler_x": 55.0,
-          "return_z": -159.0, "box_x0": 116.0, "box_x1": 844.0, "rod_y": 60.0, "bearing_y": 202.0, "motor_y": 220.0}
+          "return_z": -149.0, "takeup": 4.0, "box_x0": 116.0, "box_x1": 844.0, "rod_y": 60.0, "bearing_y": 202.0, "motor_y": 220.0}
 
 
 def _strip(pts, width):
@@ -33,27 +35,27 @@ def _strip(pts, width):
     return extrude(Plane.XZ * make_face(Polyline(*pts, close=True)), amount=width / 2, both=True)
 
 
-def build(length, mesh, t, drum, drum_x, idler, idler_x, return_z, box_x0, box_x1, rod_y, bearing_y, motor_y):
+def build(length, mesh, t, drum, drum_x, idler, idler_x, return_z, takeup, box_x0, box_x1, rod_y, bearing_y, motor_y):
     R, r = drum / 2, idler / 2
     dz = -t - R                                    # the drums' axes
-    iz = return_z + t + r                          # the idlers' axes: the return run passes under them
     xs = (drum_x, length - drum_x)
     ix = (idler_x, length - idler_x)
     belt = Pos(length / 2, 0, -t / 2) * Box(xs[1] - xs[0], mesh, t)                    # top run
-    belt += Pos(length / 2, 0, return_z + t / 2) * Box(ix[1] - ix[0], mesh, t)       # return run
-    for x, xi, s in ((xs[0], ix[0], -1), (xs[1], ix[1], 1)):
+    rz = (return_z, return_z - takeup)             # the return run's ends: the exit idler is lowered by the take-up
+    belt += _strip([(ix[0], rz[0]), (ix[1], rz[1]), (ix[1], rz[1] + t), (ix[0], rz[0] + t)], mesh)   # return run
+    for x, xi, s, z in ((xs[0], ix[0], -1, rz[0]), (xs[1], ix[1], 1, rz[1])):
         # over the drum's outer half, then down to the idler
         belt += _strip([(x, 0), (x + s * (R + t), dz), (x + s * R, dz), (x, -t)], mesh)
         belt += _strip([(x + s * (R + t), dz), (x, dz - R - t), (x, dz - R), (x + s * R, dz)], mesh)
-        belt += _strip([(x, dz - R - t), (xi, return_z), (xi, return_z + t), (x, dz - R)], mesh)
+        belt += _strip([(x, dz - R - t), (xi, z), (xi, z + t), (x, dz - R)], mesh)
     for x in xs:                                   # drums and their shafts, and the pillow blocks
         belt += Pos(x, 0, dz) * Rot(90, 0, 0) * Cylinder(R, mesh)
         belt += Pos(x, 0, dz) * Rot(90, 0, 0) * Cylinder(4.0, 2 * bearing_y + 13.0)
         for y in (-bearing_y, bearing_y):
             belt += Pos(x, y, dz - 15.0 + 14.0) * Box(55.0, 13.0, 28.0)
-    for x in ix:                                   # idlers on shafts to the 2040 rails' inner faces (y +-140)
-        belt += Pos(x, 0, iz) * Rot(90, 0, 0) * Cylinder(r, mesh)
-        belt += Pos(x, 0, iz) * Rot(90, 0, 0) * Cylinder(4.0, 280.0)
+    for x, z in zip(ix, rz):                       # idlers on shafts to the 2040 rails' inner faces (y +-140)
+        belt += Pos(x, 0, z + t + r) * Rot(90, 0, 0) * Cylinder(r, mesh)
+        belt += Pos(x, 0, z + t + r) * Rot(90, 0, 0) * Cylinder(4.0, 280.0)
     for y in (-rod_y, rod_y):                      # support rods under the mesh, end to end inside the hot box
         belt += Pos((box_x0 + box_x1) / 2, y, -t - 3.0) * Rot(0, 90, 0) * Cylinder(3.0, box_x1 - box_x0)
     # the drive: coupling, planetary gearbox and NEMA 17 on the exit drum's shaft, outboard at the back

@@ -539,7 +539,7 @@
       "subject": "control_box",
       "rule": "source",
       "state": "UNCHECKED",
-      "measured": "declared unconfirmed: our layout: standard DIN-rail parts (2-pole breaker, contactor, SSR on heatsink, PID and limit controllers)",
+      "measured": "declared unconfirmed: placeholder for a bought pre-wired 240 V controller box (Inkbird IPB-26 / Tempco PCM class); not chosen",
       "limit": "measured on the real part",
       "source": "confirm with callipers on arrival, then set VERIFIED",
       "check": "provenance",
@@ -621,5 +621,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T04:40:30Z"
+  "written_utc": "2026-11-29T04:57:55Z"
 }

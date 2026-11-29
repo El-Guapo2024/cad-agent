@@ -20,7 +20,13 @@ Rough heat numbers (one-dimensional, to check with the test): wall loss about 25
 1-3 should pass; heat-up is set by the steel liner and board (roughly 5-10 min). If 2 needs more than 50% duty,
 the full oven needs more heater power or thicker board, and the 30 A outlet allows it (24 A continuous).
 
-## Wiring (240 V, NEMA 14-30)
+## Electronics: bought pre-made (Juan, 2026-11-29)
+
+Our job is the CAD. The controller is a ready-made 240 V plug-in box (Inkbird IPB-26 / Tempco PCM class, not
+chosen), drawn only as its space. The wiring below is kept as a reference for what such a box contains and what
+to check on it (both legs switched, a separate over-temperature cutoff, a 14-30 cord, a UL/ETL mark).
+
+## Wiring reference (240 V, NEMA 14-30)
 
 ```
 14-30P cord ─ L1 ─┬─ 2-pole 10 A breaker ─ L1 ─ contactor ─ SSR ─┬─ top heater ─┐

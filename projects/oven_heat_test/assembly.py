@@ -15,7 +15,7 @@ follows a lead-free profile.
   heaters      one top, one bottom, wired in parallel on 240 V (L1-L2): 1.3 kW, about 5.7 A at 240 V.
   rack         mesh on rod legs; its top is the pass line.
   board        a 150 x 140 test board.
-  control_box  breaker, contactor, SSR, PID and limit controllers, e-stop; fed by a NEMA 14-30P cord.
+  control_box  space for a bought, ready-made 240 V controller box (the electronics are bought pre-made).
 
 Frame: x along the rails from their end (0); y centred; z 0 on the bench. The pass line is 160 up.
 """
