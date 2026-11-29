@@ -14,7 +14,7 @@
       },
       "material": "aluminium",
       "process": "cnc_long",
-      "build_s": 0.003,
+      "build_s": 0.011,
       "bbox_mm": [
         480.0,
         177.0,
@@ -33,7 +33,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.002,
+      "build_s": 0.001,
       "bbox_mm": [
         100.0,
         10.0,
@@ -61,7 +61,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.005,
+      "build_s": 0.076,
       "bbox_mm": [
         170.0,
         170.0,
@@ -89,7 +89,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.004,
+      "build_s": 0.085,
       "bbox_mm": [
         200.0,
         190.0,
@@ -111,7 +111,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.001,
+      "build_s": 0.022,
       "bbox_mm": [
         42.0,
         48.0,
@@ -131,7 +131,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.001,
+      "build_s": 0.007,
       "bbox_mm": [
         34.0,
         34.0,
@@ -153,7 +153,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.001,
+      "build_s": 0.009,
       "bbox_mm": [
         90.0,
         50.0,
@@ -4344,5 +4344,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-26T19:21:58Z"
+  "written_utc": "2026-11-29T19:33:08Z"
 }

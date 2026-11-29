@@ -7,7 +7,9 @@
   crowned about 1 mm (drawn straight) so the mesh centres itself, with edge guides (oven_guides) to stop it wandering;
 - two idlers, 30 across, just outside the hot box, that drop the return run under it;
 - two 6 mm stainless rods under the mesh inside the hot box, so it doesn't sag (Puhui's T-960 has centre support
-  bars under its mesh for the same reason);
+  bars under its mesh for the same reason). They rest in notches on the two lower zone baffles (oven_chamber),
+  their ends free in the end slots, so they grow 2.8 mm at 250 C without pushing on anything (spec [[expansion]]).
+  Each end overhangs about 195: under its share of the mesh (about 4 N/m) a 6 mm rod sags under 0.1 mm;
 - 8 mm shafts in four KP08 pillow blocks (55 x 13 x 28, shaft 15 up: the common 3D-printer part), on the frame,
   outside the heat; bearings are rated to about 200 C;
 - tension (v0.7): the exit idler's shaft runs in vertical slots in two 4 mm plates on the 2040 rails
@@ -28,7 +30,7 @@ VERIFIED = False
 MATERIAL = "steel"
 
 PARAMS = {"length": 960.0, "mesh": 220.0, "t": 4.0, "drum": 50.0, "drum_x": 30.0, "idler": 30.0, "idler_x": 55.0,
-          "return_z": -149.0, "takeup": 4.0, "box_x0": 116.0, "box_x1": 844.0, "rod_y": 60.0, "bearing_y": 202.0, "motor_y": 220.0}
+          "return_z": -149.0, "takeup": 4.0, "exit_idler": 1, "box_x0": 116.0, "box_x1": 844.0, "rod_y": 60.0, "bearing_y": 202.0, "motor_y": 220.0}
 
 
 def _strip(pts, width):
@@ -36,7 +38,7 @@ def _strip(pts, width):
     return extrude(Plane.XZ * make_face(Polyline(*pts, close=True)), amount=width / 2, both=True)
 
 
-def build(length, mesh, t, drum, drum_x, idler, idler_x, return_z, takeup, box_x0, box_x1, rod_y, bearing_y, motor_y):
+def build(length, mesh, t, drum, drum_x, idler, idler_x, return_z, takeup, exit_idler, box_x0, box_x1, rod_y, bearing_y, motor_y):
     R, r = drum / 2, idler / 2
     dz = -t - R                                    # the drums' axes
     xs = (drum_x, length - drum_x)
@@ -48,13 +50,16 @@ def build(length, mesh, t, drum, drum_x, idler, idler_x, return_z, takeup, box_x
         # over the drum's outer half, then down to the idler
         belt += _strip([(x, 0), (x + s * (R + t), dz), (x + s * R, dz), (x, -t)], mesh)
         belt += _strip([(x + s * (R + t), dz), (x, dz - R - t), (x, dz - R), (x + s * R, dz)], mesh)
-        belt += _strip([(x, dz - R - t), (xi, z), (xi, z + t), (x, dz - R)], mesh)
+        iz = z + t + r                             # down to the idler's side facing the drum, at its axis height
+        belt += _strip([(x, dz - R - t), (xi + s * (r + t), iz), (xi + s * r, iz), (x, dz - R)], mesh)
     for x in xs:                                   # drums and their shafts, and the pillow blocks
         belt += Pos(x, 0, dz) * Rot(90, 0, 0) * Cylinder(R, mesh)
         belt += Pos(x, 0, dz) * Rot(90, 0, 0) * Cylinder(4.0, 2 * bearing_y + 13.0)
         for y in (-bearing_y, bearing_y):
             belt += Pos(x, y, dz - 15.0 + 14.0) * Box(55.0, 13.0, 28.0)
-    for x, z in zip(ix, rz):                       # idlers on shafts to the 2040 rails' inner faces (y +-140)
+    for k, (x, z) in enumerate(zip(ix, rz)):       # idlers on shafts to the 2040 rails' inner faces (y +-140)
+        if k == 1 and not exit_idler:
+            continue                               # the line draws the take-up idler on its own (oven_idler)
         belt += Pos(x, 0, z + t + r) * Rot(90, 0, 0) * Cylinder(r, mesh)
         belt += Pos(x, 0, z + t + r) * Rot(90, 0, 0) * Cylinder(4.0, 280.0)
     for y in (-rod_y, rod_y):                      # support rods under the mesh, end to end inside the hot box

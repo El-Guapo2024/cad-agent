@@ -217,6 +217,14 @@ def sweep(ctx):
     for name, axis in sorted(ctx.axes.items()):
         hits = sweep_axis(ctx.parts, axis, req, contact_ok,
                           samples=DEFAULT_SAMPLES)
+        flex = sorted(set(axis.flexes) - set(axis.moves))
+        if flex:
+            yield Row(subject="assembly", rule=f"sweep/{name}", state="N/A",
+                      measured=f"{', '.join(flex)} not swept against {', '.join(axis.moves)}: "
+                               "declared as bending to follow the axis",
+                      limit="n/a",
+                      source="a flexing body is drawn in one shape; the sweep "
+                             "cannot bend it, so those pairs are not judged")
         worst = None
         for key, hit in hits.items():
             need = req.get(key, 0.0)

@@ -82,7 +82,7 @@
       },
       "material": "aluminium",
       "process": "laser_cut",
-      "build_s": 0.021,
+      "build_s": 0.002,
       "bbox_mm": [
         36.0,
         4.0,
@@ -127,7 +127,7 @@
       "part": "assembly",
       "view": "iso",
       "path": "out/assembly_iso.png",
-      "triangles": 2680362
+      "triangles": 2680358
     }
   ],
   "rows": [
@@ -605,7 +605,7 @@
       "subject": "board_oven vs oven_chamber",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 12.000 mm",
+      "measured": "gap 10.000 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -646,6 +646,36 @@
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 20.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 457.957 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 457.957 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 459.319 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -752,6 +782,36 @@
       "artifacts": []
     },
     {
+      "subject": "board_pnp vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 1171.033 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_pnp vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 1171.039 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_pnp vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 1173.577 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "board_pnp vs pnp_conveyor",
       "rule": "clearance",
       "state": "PASS",
@@ -795,7 +855,7 @@
       "subject": "oven_belt vs oven_chamber",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 2.000 mm",
+      "measured": "in contact (allowed)",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -836,6 +896,36 @@
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 10.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 26.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 26.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 0.000 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -922,6 +1012,36 @@
       "artifacts": []
     },
     {
+      "subject": "oven_bridge vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 876.194 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_bridge vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 876.194 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_bridge vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 880.819 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_bridge vs pnp_conveyor",
       "rule": "clearance",
       "state": "PASS",
@@ -992,6 +1112,36 @@
       "artifacts": []
     },
     {
+      "subject": "oven_chamber vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 3.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 3.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 10.234 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_chamber vs pnp_conveyor",
       "rule": "clearance",
       "state": "PASS",
@@ -1052,6 +1202,36 @@
       "artifacts": []
     },
     {
+      "subject": "oven_exhaust vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 268.415 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_exhaust vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 268.415 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_exhaust vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 247.197 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_exhaust vs pnp_conveyor",
       "rule": "clearance",
       "state": "PASS",
@@ -1102,6 +1282,36 @@
       "artifacts": []
     },
     {
+      "subject": "oven_frame vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_frame vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_frame vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_frame vs pnp_conveyor",
       "rule": "clearance",
       "state": "PASS",
@@ -1142,6 +1352,36 @@
       "artifacts": []
     },
     {
+      "subject": "oven_guides vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 95.908 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_guides vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 95.908 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_guides vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 104.076 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_guides vs pnp_conveyor",
       "rule": "clearance",
       "state": "PASS",
@@ -1172,6 +1412,36 @@
       "artifacts": []
     },
     {
+      "subject": "oven_heaters vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 202.532 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_heaters vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 202.532 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_heaters vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 208.784 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_heaters vs pnp_conveyor",
       "rule": "clearance",
       "state": "PASS",
@@ -1196,6 +1466,126 @@
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 319.932 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_back vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 272.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_back vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 0.200 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_back vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 895.103 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_back vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 931.694 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_back vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 947.275 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_front vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 0.200 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_front vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 895.103 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_front vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 916.196 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_front vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 947.275 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_idler vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 897.580 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_idler vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 922.234 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_idler vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 950.517 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -1233,12 +1623,32 @@
     },
     {
       "subject": "assembly",
-      "rule": "travel",
+      "rule": "sweep/takeup",
       "state": "N/A",
-      "measured": "no AXES declared, so nothing moves",
+      "measured": "oven_belt not swept against oven_takeup_idler: declared as bending to follow the axis",
       "limit": "n/a",
-      "source": "a static assembly is fully judged by the fit rule; declare AXES in assembly.py for a machine",
+      "source": "a flexing body is drawn in one shape; the sweep cannot bend it, so those pairs are not judged",
       "check": "sweep",
+      "artifacts": []
+    },
+    {
+      "subject": "assembly",
+      "rule": "sweep/takeup",
+      "state": "PASS",
+      "measured": "tightest 0.190 mm between oven_takeup_front and oven_takeup_idler at takeup = -4.0 mm (13 moving pairs)",
+      "limit": "no overlap, and every declared clearance held",
+      "source": "7 poses across -4.0 to +4.0 mm. Axes are swept one at a time from home, so a crash needing two axes off-home is not covered.",
+      "check": "sweep",
+      "artifacts": []
+    },
+    {
+      "subject": "axis takeup",
+      "rule": "reach",
+      "state": "UNCHECKED",
+      "measured": "travel 8.0 mm, but no work span declared",
+      "limit": "a work span the machine promises to cover",
+      "source": "declare work=(min, max) on the axis, or the travel figure proves nothing about usable area",
+      "check": "reach",
       "artifacts": []
     },
     {
@@ -1255,7 +1665,7 @@
       "subject": "assembly",
       "rule": "ground plane",
       "state": "PASS",
-      "measured": "2 bodies on the plane, 10 above it, none below",
+      "measured": "2 bodies on the plane, 13 above it, none below",
       "limit": "nothing below the lowest contact",
       "source": "the lowest plane is taken as the ground, so nothing can be below it by construction; this row records the split",
       "check": "stance",
@@ -1265,10 +1675,30 @@
       "subject": "assembly",
       "rule": "centre of mass",
       "state": "UNCHECKED",
-      "measured": "no mass for 9 of 12 bodies: board_oven (bought part 'board' declares no mass_g with a mass_source); board_pnp (bought part 'board' declares no mass_g with a mass_source); oven_belt (bought part 'oven_belt' declares no mass_g with a mass_source); oven_chamber (bought part 'oven_chamber' declares no mass_g with a mass_source); oven_frame (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); oven_heaters (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); pnp_conveyor (bought part 'pnp_conveyor' declares no mass_g with a mass_source); pnp_v4 (bought part 'pnp_v4' declares no mass_g with a mass_source); rail_blocks (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
+      "measured": "no mass for 9 of 15 bodies: board_oven (bought part 'board' declares no mass_g with a mass_source); board_pnp (bought part 'board' declares no mass_g with a mass_source); oven_belt (bought part 'oven_belt' declares no mass_g with a mass_source); oven_chamber (bought part 'oven_chamber' declares no mass_g with a mass_source); oven_frame (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); oven_heaters (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); pnp_conveyor (bought part 'pnp_conveyor' declares no mass_g with a mass_source); pnp_v4 (bought part 'pnp_v4' declares no mass_g with a mass_source); rail_blocks (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
       "limit": "every body's mass known",
       "source": "made: volume x density of its MATERIAL; bought: declared mass_g with a mass_source; a stock body has none",
       "check": "com",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_takeup_idler",
+      "rule": "mechanism/supported",
+      "state": "PASS",
+      "measured": "held by oven_takeup_front, oven_takeup_back, their spots 276.0 mm apart along the axis (diameter 30.0)",
+      "limit": "spots apart by at least the diameter",
+      "source": "assembly.py MECHANISM; distances by BRep (within 0.5 mm counts as held); supports spread along the axis by at least the body's diameter (rule of thumb: one bearing spot lets a shaft wobble)",
+      "check": "mechanism",
+      "artifacts": []
+    },
+    {
+      "subject": "axis takeup",
+      "rule": "mechanism/axis",
+      "state": "PASS",
+      "measured": "moved by hand: set by two M5 jack screws in the take-up plates, clamped by nuts on the shaft",
+      "limit": "guides, drive and actuator declared, or how it is moved by hand",
+      "source": "assembly.py MECHANISM; distances by BRep (within 0.5 mm counts as held); supports spread along the axis by at least the body's diameter (rule of thumb: one bearing spot lets a shaft wobble)",
+      "check": "mechanism",
       "artifacts": []
     },
     {
@@ -1318,6 +1748,76 @@
       "measured": "1.050 mm",
       "limit": ">= 1 mm, <= 9.5 mm",
       "source": "spec.toml [[clearance]] #4",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "hottest outside 62.5 C (1.052 m2 outside, walls 40 mm at the thinnest, k 0.08 W/m K (ceramic-fibre board, typical datasheet 0.06-0.09 W/m K at 200-400 C mean; confirm on the chosen board), h 10 W/m2 K, 250 C in, 25 C out; 1-D wall model)",
+      "limit": "<= 70 C, 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "loses 415 W (317 through the walls, 98 radiated from 25767 mm2 open): 11% of 3900 W",
+      "limit": "<= 50% of 3900 W, 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "touches oven_chamber; rated 400 C",
+      "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_exhaust",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "touches oven_chamber; rated 400 C",
+      "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_frame",
+      "rule": "spec/wall_heat",
+      "state": "UNCHECKED",
+      "measured": "touches oven_chamber; no rated temperature",
+      "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_heaters",
+      "rule": "spec/wall_heat",
+      "state": "UNCHECKED",
+      "measured": "touches oven_chamber; no rated temperature",
+      "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt|oven_chamber",
+      "rule": "spec/expansion",
+      "state": "PASS",
+      "measured": "grown +-x it stays clear of oven_chamber (now 0.00 mm apart at the nearest)",
+      "limit": "2.83 mm of growth (728 mm x 1.73e-05/C x 225 C; AISI 304 stainless, mean coefficient 0-315 C, 17.3 um/m K (MakeItFrom / AZoM)) + 0.5 margin, uniform growth",
+      "source": "spec.toml [[expansion]] #1",
       "check": "spec",
       "artifacts": []
     },
@@ -1392,6 +1892,16 @@
       "artifacts": []
     },
     {
+      "subject": "oven_idler",
+      "rule": "source",
+      "state": "UNCHECKED",
+      "measured": "declared unconfirmed: stock 30 mm steel tube roller on an 8 mm shaft, sized after the belt's other idler (oven_belt)",
+      "limit": "measured on the real part",
+      "source": "confirm with callipers on arrival, then set VERIFIED",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
       "subject": "pnp_conveyor",
       "rule": "source",
       "state": "UNCHECKED",
@@ -1456,11 +1966,11 @@
     "parts_built": 5,
     "parts_failed": 0,
     "checks_run": 26,
-    "rows": 130,
+    "rows": 181,
     "by_state": {
-      "PASS": 99,
+      "PASS": 146,
       "N/A": 11,
-      "UNCHECKED": 20
+      "UNCHECKED": 24
     },
     "by_check": {
       "geometry": {
@@ -1476,10 +1986,14 @@
         "N/A": 1
       },
       "fit": {
-        "PASS": 66
+        "PASS": 105
       },
       "sweep": {
-        "N/A": 1
+        "N/A": 1,
+        "PASS": 1
+      },
+      "reach": {
+        "UNCHECKED": 1
       },
       "stance": {
         "PASS": 2
@@ -1487,15 +2001,19 @@
       "com": {
         "UNCHECKED": 1
       },
+      "mechanism": {
+        "PASS": 2
+      },
       "spec": {
-        "PASS": 5
+        "PASS": 10,
+        "UNCHECKED": 2
       },
       "provenance": {
         "PASS": 4,
-        "UNCHECKED": 9
+        "UNCHECKED": 10
       }
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T05:21:44Z"
+  "written_utc": "2026-11-29T19:31:36Z"
 }

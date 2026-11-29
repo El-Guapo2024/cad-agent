@@ -16,7 +16,8 @@ So a project declares its axes in assembly.py:
             "work": (-120.0, 120.0),     # span the tool point must cover
             "tool": "laser_head",        # body carrying the tool point
             "tool_point": (0.0, 0.0, -20.0),
-        },
+            "flexes": ("cable_chain",),  # optional: bodies that bend to follow the axis (a belt on its take-up,
+        },                               # a cable chain); drawn in one shape, so they are not swept against it
     }
 
 `travel` is the mechanical limit and `work` is the promise made to the user of
@@ -61,6 +62,7 @@ class Axis:
     work: tuple | None = None
     tool: str | None = None
     tool_point: tuple = (0.0, 0.0, 0.0)
+    flexes: tuple = ()
 
     @property
     def unit(self):
@@ -98,6 +100,7 @@ def load_axes(mod) -> dict:
             work=tuple(float(x) for x in work) if work else None,
             tool=d.get("tool"),
             tool_point=tuple(float(x) for x in d.get("tool_point", (0, 0, 0))),
+            flexes=tuple(d.get("flexes", ())),
         )
     return out
 
@@ -154,8 +157,9 @@ def sweep_axis(parts: dict, axis: Axis, required: dict, allow_contact: set,
     bodies cannot change, and the static fit check already covers it.
     """
     moving = set(axis.moves)
+    flex = set(axis.flexes) - moving
     pairs = [tuple(sorted(p)) for p in combinations(sorted(parts), 2)
-             if moving & set(p)]
+             if moving & set(p) and not (flex & set(p))]
     hits = {p: SweepHit(pair=p) for p in pairs}
 
     for t in sample_travel(axis, samples):

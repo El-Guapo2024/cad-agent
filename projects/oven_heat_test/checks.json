@@ -266,10 +266,20 @@
       "artifacts": []
     },
     {
-      "subject": "board vs heaters",
+      "subject": "board vs heater_bottom",
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 20.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board vs heater_top",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 28.400 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -316,10 +326,20 @@
       "artifacts": []
     },
     {
-      "subject": "box_body vs heaters",
+      "subject": "box_body vs heater_bottom",
       "rule": "clearance",
       "state": "PASS",
       "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_body vs heater_top",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 7.500 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -356,7 +376,17 @@
       "artifacts": []
     },
     {
-      "subject": "box_lid vs heaters",
+      "subject": "box_lid vs heater_bottom",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 90.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_lid vs heater_top",
       "rule": "clearance",
       "state": "PASS",
       "measured": "in contact (allowed)",
@@ -386,10 +416,20 @@
       "artifacts": []
     },
     {
-      "subject": "control_box vs heaters",
+      "subject": "control_box vs heater_bottom",
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 240.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "control_box vs heater_top",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 243.311 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -416,7 +456,17 @@
       "artifacts": []
     },
     {
-      "subject": "heaters vs rack",
+      "subject": "heater_bottom vs heater_top",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 50.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "heater_bottom vs rack",
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 16.000 mm",
@@ -426,10 +476,30 @@
       "artifacts": []
     },
     {
-      "subject": "heaters vs rig_frame",
+      "subject": "heater_bottom vs rig_frame",
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 68.237 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "heater_top vs rack",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 30.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "heater_top vs rig_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 151.017 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -447,12 +517,32 @@
     },
     {
       "subject": "assembly",
-      "rule": "travel",
-      "state": "N/A",
-      "measured": "no AXES declared, so nothing moves",
-      "limit": "n/a",
-      "source": "a static assembly is fully judged by the fit rule; declare AXES in assembly.py for a machine",
+      "rule": "sweep/lid",
+      "state": "PASS",
+      "measured": "tightest 7.500 mm between box_body and heater_top at lid = +0.0 mm (13 moving pairs)",
+      "limit": "no overlap, and every declared clearance held",
+      "source": "7 poses across +0.0 to +150.0 mm. Axes are swept one at a time from home, so a crash needing two axes off-home is not covered.",
       "check": "sweep",
+      "artifacts": []
+    },
+    {
+      "subject": "axis lid",
+      "rule": "reach",
+      "state": "UNCHECKED",
+      "measured": "travel 150.0 mm, but no work span declared",
+      "limit": "a work span the machine promises to cover",
+      "source": "declare work=(min, max) on the axis, or the travel figure proves nothing about usable area",
+      "check": "reach",
+      "artifacts": []
+    },
+    {
+      "subject": "pose open",
+      "rule": "pose",
+      "state": "PASS",
+      "measured": "lid = 150 mm; inside travel",
+      "limit": "every axis declared in AXES, each position inside its travel",
+      "source": "POSES and AXES in assembly.py",
+      "check": "poses",
       "artifacts": []
     },
     {
@@ -469,7 +559,7 @@
       "subject": "assembly",
       "rule": "ground plane",
       "state": "PASS",
-      "measured": "2 bodies on the plane, 5 above it, none below",
+      "measured": "2 bodies on the plane, 6 above it, none below",
       "limit": "nothing below the lowest contact",
       "source": "the lowest plane is taken as the ground, so nothing can be below it by construction; this row records the split",
       "check": "stance",
@@ -479,10 +569,20 @@
       "subject": "assembly",
       "rule": "centre of mass",
       "state": "UNCHECKED",
-      "measured": "no mass for 6 of 7 bodies: board (bought part 'board' declares no mass_g with a mass_source); box_body (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); box_lid (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); heaters (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); rack (bought part 'test_rack' declares no mass_g with a mass_source); rig_frame (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
+      "measured": "no mass for 5 of 8 bodies: board (bought part 'board' declares no mass_g with a mass_source); box_body (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); box_lid (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); rack (bought part 'test_rack' declares no mass_g with a mass_source); rig_frame (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
       "limit": "every body's mass known",
       "source": "made: volume x density of its MATERIAL; bought: declared mass_g with a mass_source; a stock body has none",
       "check": "com",
+      "artifacts": []
+    },
+    {
+      "subject": "axis lid",
+      "rule": "mechanism/axis",
+      "state": "PASS",
+      "measured": "moved by hand: lifted straight up by hand and set back on the walls, which locate it",
+      "limit": "guides, drive and actuator declared, or how it is moved by hand",
+      "source": "assembly.py MECHANISM; distances by BRep (within 0.5 mm counts as held); supports spread along the axis by at least the body's diameter (rule of thumb: one bearing spot lets a shaft wobble)",
+      "check": "mechanism",
       "artifacts": []
     },
     {
@@ -496,7 +596,7 @@
       "artifacts": []
     },
     {
-      "subject": "board|heaters",
+      "subject": "board|heater_bottom",
       "rule": "spec/clearance",
       "state": "PASS",
       "measured": "20.000 mm",
@@ -506,12 +606,22 @@
       "artifacts": []
     },
     {
-      "subject": "rack|heaters",
+      "subject": "board|heater_top",
+      "rule": "spec/clearance",
+      "state": "PASS",
+      "measured": "28.400 mm",
+      "limit": ">= 25 mm",
+      "source": "spec.toml [[clearance]] #2",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "rack|heater_bottom",
       "rule": "spec/clearance",
       "state": "PASS",
       "measured": "16.000 mm",
       "limit": ">= 10 mm",
-      "source": "spec.toml [[clearance]] #2",
+      "source": "spec.toml [[clearance]] #3",
       "check": "spec",
       "artifacts": []
     },
@@ -521,7 +631,67 @@
       "state": "PASS",
       "measured": "97.000 mm",
       "limit": ">= 50 mm",
-      "source": "spec.toml [[clearance]] #3",
+      "source": "spec.toml [[clearance]] #4",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "box_body + box_lid",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "hottest outside 62.5 C (0.529 m2 outside, walls 40 mm at the thinnest, k 0.08 W/m K (ceramic-fibre board, typical datasheet 0.06-0.09 W/m K at 200-400 C mean; confirm on the chosen board), h 10 W/m2 K, 250 C in, 25 C out; 1-D wall model)",
+      "limit": "<= 70 C, 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "box_body + box_lid",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "loses 216 W (133 through the walls, 83 radiated from 21840 mm2 open): 17% of 1300 W",
+      "limit": "<= 50% of 1300 W, 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "heater_bottom",
+      "rule": "spec/wall_heat",
+      "state": "UNCHECKED",
+      "measured": "touches box_body + box_lid; no rated temperature",
+      "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "heater_top",
+      "rule": "spec/wall_heat",
+      "state": "UNCHECKED",
+      "measured": "touches box_body + box_lid; no rated temperature",
+      "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "rack",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "touches box_body + box_lid; rated 400 C",
+      "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_frame",
+      "rule": "spec/wall_heat",
+      "state": "UNCHECKED",
+      "measured": "touches box_body + box_lid; no rated temperature",
+      "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
+      "source": "spec.toml [[wall_heat]] #1",
       "check": "spec",
       "artifacts": []
     },
@@ -580,11 +750,11 @@
     "parts_built": 2,
     "parts_failed": 0,
     "checks_run": 17,
-    "rows": 51,
+    "rows": 68,
     "by_state": {
-      "PASS": 37,
-      "N/A": 6,
-      "UNCHECKED": 8
+      "PASS": 51,
+      "N/A": 5,
+      "UNCHECKED": 12
     },
     "by_check": {
       "geometry": {
@@ -600,10 +770,16 @@
         "N/A": 1
       },
       "fit": {
-        "PASS": 21
+        "PASS": 28
       },
       "sweep": {
-        "N/A": 1
+        "PASS": 1
+      },
+      "reach": {
+        "UNCHECKED": 1
+      },
+      "poses": {
+        "PASS": 1
       },
       "stance": {
         "PASS": 2
@@ -611,8 +787,12 @@
       "com": {
         "UNCHECKED": 1
       },
+      "mechanism": {
+        "PASS": 1
+      },
       "spec": {
-        "PASS": 4
+        "PASS": 8,
+        "UNCHECKED": 3
       },
       "provenance": {
         "PASS": 2,
@@ -621,5 +801,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T04:57:55Z"
+  "written_utc": "2026-11-29T19:31:40Z"
 }

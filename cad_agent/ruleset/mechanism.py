@@ -13,7 +13,8 @@ asks the questions an engineer asks first, from what assembly.py declares, and m
   belts      every belt names its pulleys and what tensions it. Each pulley must be within FIT_MM of the belt and
              be a declared rotating body; the tensioner must be a body in the assembly.
   axes       every axis in AXES names its guides (pairs of a moving and a fixed body, within FIT_MM) and its drive
-             (a body within FIT_MM of something the axis moves), and the actuator that turns the drive.
+             (a body within FIT_MM of something the axis moves), and the actuator that turns the drive. An axis
+             moved by hand instead says how: {"manual": "lifted off by hand, located by the walls"}.
 
 And it looks for what was not declared: a body whose name says it turns or loops (shaft, screw, pulley, idler,
 roller, gear, wheel, sprocket, belt, chain), and not like what holds one (block, bracket, mount, support,
@@ -203,6 +204,16 @@ def _axis(name, d, parts, moves):
         yield Row(subject=subj, rule=f"{RULE}/axis", state="FAIL",
                   measured=f"axis {name} moves {len(moves)} bodies, and MECHANISM does not say what guides or "
                            "drives it", limit="guides, drive and actuator declared", source=SOURCE)
+        return
+    manual = d.get("manual")
+    if manual is not None:
+        # moved by hand (a lid lifted off, a screw turned to set a take-up): no guides, drive or motor to name, but
+        # the declaration must say how, so an axis can't be waved through with an empty string
+        ok = isinstance(manual, str) and len(manual.strip()) >= 10
+        yield Row(subject=subj, rule=f"{RULE}/axis", state="PASS" if ok else "FAIL",
+                  measured=(f"moved by hand: {manual.strip()}" if ok else
+                            "manual must say how it is moved and held (10 characters or more)"),
+                  limit="guides, drive and actuator declared, or how it is moved by hand", source=SOURCE)
         return
     guides = [tuple(g) for g in d.get("guides", ())]
     bad = []

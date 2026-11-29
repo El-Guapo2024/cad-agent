@@ -12,7 +12,8 @@ Our own design (Juan, 2026-11-29), sized after TPR's tabletop oven (bought/reflo
 - both end walls slotted the liner's full width, from 12 below the belt to 30 above it (TPR's tunnel: parts up to
   10 above the mesh, its top heaters 30 above);
 - zone baffles (v0.7): 1 mm steel plates at the zone boundaries, from the roof down to 14 above the belt and from the
-  floor up to 12 below it, so each zone holds its own temperature (TPR and the T-960 class divide their zones);
+  floor up to 12 below it (10 in the line, where the belt's support rods rest in notches on them), so each zone holds
+  its own temperature (TPR and the T-960 class divide their zones);
 - exhaust holes (v0.7) through the roof near both ends, for the flux fumes; a duct collar stands on each.
 
 VERIFIED is False: nobody has built one. Thermal performance (6 x 650 W, about 4.25 kW on the 240 V dryer outlet) is

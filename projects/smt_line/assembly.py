@@ -70,15 +70,25 @@ ALLOW_CONTACT = {
     "oven_chamber|oven_frame",  # the hot box sits on the 2040 rails
     "oven_belt|oven_frame",     # pillow blocks on the outer rails; idler shafts into the 2040 rails
     "oven_chamber|oven_heaters",# the heaters' clips on the liner
-    "oven_belt|oven_chamber",   # the support rods end on the hot box's end walls
+    "oven_belt|oven_chamber",   # the support rods rest in notches on the lower zone baffles
     "oven_chamber|oven_exhaust",# the duct collars' flanges on the roof
     "oven_frame|oven_guides",   # the edge guides' feet on the bearing rails
+    "oven_belt|oven_takeup_idler",  # the belt's return run wraps the take-up idler
+    "oven_frame|oven_takeup_idler", # its shaft's ends on the 2040 rails' inner faces
+    "oven_frame|oven_takeup_front", # the take-up plates screwed to the 2040 rails
+    "oven_frame|oven_takeup_back",
     "oven_belt|oven_bridge",    # the entry bridge's feet under the entry drum's pillow blocks' screws
 }
 
-MECHANISM = {"static": {"pnp_v4": "a whole machine, its own CAD; its axes are Opulo's",
+# the belt's take-up: the exit idler set up or down in its slotted plates, 8 mm of travel, drawn at mid travel
+AXES = {"takeup": {"moves": ("oven_takeup_idler",), "direction": (0, 0, -1), "travel": (-4.0, 4.0),
+                   "flexes": ("oven_belt",)}}      # the mesh follows the idler (drawn at mid travel)
+
+MECHANISM = {"axes": {"takeup": {"manual": "set by two M5 jack screws in the take-up plates, clamped by nuts on the shaft"}},
+             "rotating": {"oven_takeup_idler": {"axis": (0, 1, 0), "supports": ["oven_takeup_front", "oven_takeup_back"]}},
+             "static": {"pnp_v4": "a whole machine, its own CAD; its axes are Opulo's",
                         "pnp_conveyor": "Rapid Star's belts, driven by their N20s; drawn still",
-                        "oven_frame": "a frame", "oven_chamber": "a box", "oven_heaters": "heaters", "oven_exhaust": "duct collars", "oven_bridge": "a fixed plate", "oven_guides": "fixed guides", "oven_belt": "the oven belt, driven by its NEMA 17; drawn still",
+                        "oven_frame": "a frame", "oven_chamber": "a box", "oven_heaters": "heaters", "oven_exhaust": "duct collars", "oven_bridge": "a fixed plate", "oven_takeup_front": "a plate", "oven_takeup_back": "a plate", "oven_guides": "fixed guides", "oven_belt": "the oven belt, driven by its NEMA 17; drawn still",
                         "rail_blocks": "blocks"}}
 
 
@@ -96,10 +106,14 @@ def oven_frame():
     for x in (80.0, 880.0):
         for z in (10.0, 301.0):
             f += Pos(x, -172.0, z) * Rot(0, 0, 90) * p("oven_cross")
-    # belt take-up plates on the 2040 rails' inner faces (y +-140) at the exit idler; slot centre 6 above the plate's
-    for s in (-1.0, 1.0):                                                    # centre = the idler's mid travel
-        f += Pos(905.0, s * 140.0, LINE_Z - 140.0) * Rot(0, 0, 0 if s < 0 else 180) * p("oven_takeup")
     return f
+
+
+def takeup_plate(s):
+    """A belt take-up plate on a 2040 rail's inner face (y +-140) at the exit idler, in the oven frame; its slot's
+    centre is 6 above the plate's centre, at the idler's mid travel."""
+    p = build_part(SLUG, "oven_takeup")[0]
+    return Pos(905.0, s * 140.0, LINE_Z - 140.0) * Rot(0, 0, 0 if s < 0 else 180) * p
 
 
 def parts():
@@ -112,13 +126,16 @@ def parts():
                             for x in EXTRUSIONS_X for y in RAILS_Y), start=Part()),
         "board_pnp": Pos(230.0, LANE_Y[0] + 2.0, LINE_Z) * b("board"),
         "oven_frame": Pos(OVEN_X, LANE_MID, 0) * oven_frame(),
-        "oven_chamber": Pos(OVEN_X + BOX_X, LANE_MID, LINE_Z) * b("oven_chamber", floor=LINE_Z - 120.08, baffles=2, vent_d=50.0),
+        "oven_chamber": Pos(OVEN_X + BOX_X, LANE_MID, LINE_Z) * b("oven_chamber", floor=LINE_Z - 120.08, baffles=2, baffle_bottom=10.0, vent_d=50.0),
         "oven_exhaust": sum((Pos(OVEN_X + BOX_X + x, LANE_MID, LINE_Z + 110.0) * b("oven_exhaust") for x in (120.0, 688.0)),
                             start=Part()),
         "oven_heaters": sum((Pos(OVEN_X + x, LANE_MID, LINE_Z + 30.0) * b("oven_heater") for x in ZONES_X), start=Part())
                         + sum((Pos(OVEN_X + x, LANE_MID, LINE_Z - 20.0) * Rot(180, 0, 0) * b("oven_heater") for x in ZONES_X),
                               start=Part()),
-        "oven_belt": Pos(OVEN_X, LANE_MID, LINE_Z) * b("oven_belt"),
+        "oven_belt": Pos(OVEN_X, LANE_MID, LINE_Z) * b("oven_belt", exit_idler=0),
+        "oven_takeup_front": Pos(OVEN_X, LANE_MID, 0) * takeup_plate(-1.0),
+        "oven_takeup_back": Pos(OVEN_X, LANE_MID, 0) * takeup_plate(1.0),
+        "oven_takeup_idler": Pos(OVEN_X + 905.0, LANE_MID, LINE_Z - 133.99) * b("oven_idler"),  # mid travel, 0.01 off the mesh
         "oven_bridge": Pos(OVEN_X, LANE_MID, LINE_Z) * b("oven_bridge"),
         "oven_guides": Pos(OVEN_X, LANE_MID, LINE_Z) * b("oven_guides"),
         "board_oven": Pos(OVEN_X + 300.0, LANE_MID - 70.0, LINE_Z) * b("board"),

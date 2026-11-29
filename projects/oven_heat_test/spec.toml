@@ -5,15 +5,31 @@ max_mm = [800, 400, 300]
 
 [[clearance]]                # the board between the heaters: the nearest is the bottom one's face, 20 under the pass
 a = "board"                  # line (TPR's spacing); the top one is 30 over it, less the board's 1.6
-b = "heaters"
+b = "heater_bottom"
 min_mm = 18.0
+
+[[clearance]]                # the board under the top heater
+a = "board"
+b = "heater_top"
+min_mm = 25.0
 
 [[clearance]]                # the rack's mesh clear of the bottom heater's face (20 below the pass line)
 a = "rack"
-b = "heaters"
+b = "heater_bottom"
 min_mm = 10.0
 
 [[clearance]]                # the control box well away from the hot box
 a = "control_box"
 b = "box_body"
 min_mm = 50.0
+
+[[wall_heat]]                # the test box (body and lid) at 250 C with both slots open: what test 2-4 should see
+bodies = ["box_body", "box_lid"]
+inside_c = 250
+k_w_mk = 0.08
+k_source = "ceramic-fibre board, typical datasheet 0.06-0.09 W/m K at 200-400 C mean; confirm on the chosen board"
+h_w_m2k = 10
+openings_mm2 = 21840         # both slots, 260 x 42
+max_surface_c = 70
+power_w = 1300               # two 650 W emitters
+max_duty = 0.5

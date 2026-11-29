@@ -12,7 +12,7 @@ follows a lead-free profile.
   box_body     the hot box below the lid: liner and ceramic-fibre board, slots at both ends (plug them with board
                offcut for a closed-box test, open for the tunnel's losses).
   box_lid      the top board and liner, lifted off to load a board; the top heater hangs from it.
-  heaters      one top, one bottom, wired in parallel on 240 V (L1-L2): 1.3 kW, about 5.7 A at 240 V.
+  heater_*     one top (on the lid), one bottom, wired in parallel on 240 V (L1-L2): 1.3 kW, about 5.7 A at 240 V.
   rack         mesh on rod legs; its top is the pass line.
   board        a 150 x 140 test board.
   control_box  space for a bought, ready-made 240 V controller box (the electronics are bought pre-made).
@@ -34,14 +34,19 @@ ABOVE = 70.0                        # the cavity's top above the pass line: wher
 ALLOW_CONTACT = {
     "box_body|rig_frame",           # the box sits on the 2040 rails
     "box_body|box_lid",             # the lid rests on the walls
-    "box_lid|heaters",              # the top heater's clips on the lid's liner
-    "box_body|heaters",             # the bottom heater's clips on the floor's liner
+    "box_lid|heater_top",           # the top heater's clips on the lid's liner
+    "box_body|heater_bottom",       # the bottom heater's clips on the floor's liner
     "box_body|rack",                # the rack's legs on the floor
     "board|rack",                   # the board on the mesh
 }
 
-MECHANISM = {"static": {"rig_frame": "a frame", "box_body": "a box", "box_lid": "a lid, lifted off by hand",
-                        "heaters": "heaters", "rack": "a rack", "board": "a board", "control_box": "a box"}}
+# the lid lifts straight up with the top heater hanging from it, 150 to load a board (by hand; its wires have slack)
+AXES = {"lid": {"moves": ("box_lid", "heater_top"), "direction": (0, 0, 1), "travel": (0.0, 150.0)}}
+POSES = {"open": {"lid": 150.0}}
+
+MECHANISM = {"axes": {"lid": {"manual": "lifted straight up by hand and set back on the walls, which locate it"}},
+             "static": {"rig_frame": "a frame", "box_body": "a box",
+                        "heater_bottom": "a heater", "rack": "a rack", "board": "a board", "control_box": "a box"}}
 
 
 def rig_frame():
@@ -62,8 +67,8 @@ def parts():
         "rig_frame": rig_frame(),
         "box_body": box - top,
         "box_lid": box & top,
-        "heaters": Pos(MID_X, 0, PASS_Z + 30.0) * b("oven_heater")
-                   + Pos(MID_X, 0, PASS_Z - 20.0) * Rot(180, 0, 0) * b("oven_heater"),
+        "heater_top": Pos(MID_X, 0, PASS_Z + 30.0) * b("oven_heater"),
+        "heater_bottom": Pos(MID_X, 0, PASS_Z - 20.0) * Rot(180, 0, 0) * b("oven_heater"),
         "rack": Pos(MID_X, 0, PASS_Z) * b("test_rack"),
         "board": Pos(MID_X - 75.0, -70.0, PASS_Z) * b("board"),
         "control_box": Pos(620.0, 0, 0) * b("control_box"),
