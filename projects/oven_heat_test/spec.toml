@@ -1,0 +1,19 @@
+# The oven heat test (phase 1), as the kernel can measure it.
+
+[envelope]                   # a bench-top rig: the box on its rails and the control box beside it
+max_mm = [800, 400, 300]
+
+[[clearance]]                # the board between the heaters: the nearest is the bottom one's face, 20 under the pass
+a = "board"                  # line (TPR's spacing); the top one is 30 over it, less the board's 1.6
+b = "heaters"
+min_mm = 18.0
+
+[[clearance]]                # the rack's mesh clear of the bottom heater's face (20 below the pass line)
+a = "rack"
+b = "heaters"
+min_mm = 10.0
+
+[[clearance]]                # the control box well away from the hot box
+a = "control_box"
+b = "box_body"
+min_mm = 50.0

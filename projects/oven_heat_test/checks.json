@@ -1,0 +1,625 @@
+{
+  "project": "oven_heat_test",
+  "parts": {
+    "rig_cross": {
+      "state": "BUILT",
+      "doc": "Test rig base: the two 2020 cross pieces between the 2040 rails' ends, on the bench, held by corner brackets.",
+      "params": {
+        "length": 280.0
+      },
+      "material": "aluminium",
+      "process": "cnc_long",
+      "build_s": 0.003,
+      "bbox_mm": [
+        280.0,
+        20.0,
+        20.0
+      ],
+      "volume_cm3": 112.0,
+      "mass_g": 302.4
+    },
+    "rig_rail": {
+      "state": "BUILT",
+      "doc": "Test rig base: the two 2040 rails, 40 high, lying on the bench and carrying the test box, the same way the full",
+      "params": {
+        "length": 400.0
+      },
+      "material": "aluminium",
+      "process": "cnc_long",
+      "build_s": 0.001,
+      "bbox_mm": [
+        400.0,
+        20.0,
+        40.0
+      ],
+      "volume_cm3": 320.0,
+      "mass_g": 864.0
+    }
+  },
+  "renders": [
+    {
+      "part": "rig_cross",
+      "view": "iso",
+      "path": "out/rig_cross_iso.png",
+      "triangles": 12
+    },
+    {
+      "part": "rig_rail",
+      "view": "iso",
+      "path": "out/rig_rail_iso.png",
+      "triangles": 12
+    },
+    {
+      "part": "assembly",
+      "view": "iso",
+      "path": "out/assembly_iso.png",
+      "triangles": 1528
+    }
+  ],
+  "rows": [
+    {
+      "subject": "rig_cross",
+      "rule": "envelope",
+      "state": "PASS",
+      "measured": "280.0 x 20.0 x 20.0 mm",
+      "limit": "1000 x 500 x 150 mm",
+      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_cross",
+      "rule": "min wall",
+      "state": "PASS",
+      "measured": "19.9997 mm at the 1st percentile (min 19.9997, median 19.9997, 3000 rays)",
+      "limit": "1.0 mm",
+      "source": "ray cast through the solid; p01 gates, since a grazing ray at an edge can return near zero",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_cross",
+      "rule": "web",
+      "state": "N/A",
+      "measured": "no cutout reaches the mid-plane",
+      "limit": "2.0 mm",
+      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_cross",
+      "rule": "feature count",
+      "state": "UNCHECKED",
+      "measured": "0 cutouts found",
+      "limit": "no expectation",
+      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_cross",
+      "rule": "min hole",
+      "state": "N/A",
+      "measured": "no hole or slot",
+      "limit": "1.0 mm",
+      "source": "nothing to size",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_cross",
+      "rule": "volume",
+      "state": "PASS",
+      "measured": "112.00 cm^3",
+      "limit": "n/a",
+      "source": "computed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_cross",
+      "rule": "silhouette/iso",
+      "state": "PASS",
+      "measured": "16.45% of the frame",
+      "limit": "at least 0.5%",
+      "source": "non-background pixels; near zero means nothing was drawn",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_rig_cross_iso.png"
+      ]
+    },
+    {
+      "subject": "rig_cross",
+      "rule": "drift/iso",
+      "state": "UNCHECKED",
+      "measured": "no approved image",
+      "limit": "drift under 0.2% of the frame",
+      "source": "look at the render, then `cad approve` makes it the baseline this view is gated on",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_rig_cross_iso.png"
+      ]
+    },
+    {
+      "subject": "rig_rail",
+      "rule": "envelope",
+      "state": "PASS",
+      "measured": "400.0 x 20.0 x 40.0 mm",
+      "limit": "1000 x 500 x 150 mm",
+      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_rail",
+      "rule": "min wall",
+      "state": "PASS",
+      "measured": "19.9996 mm at the 1st percentile (min 19.9996, median 19.9996, 3000 rays)",
+      "limit": "1.0 mm",
+      "source": "ray cast through the solid; p01 gates, since a grazing ray at an edge can return near zero",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_rail",
+      "rule": "web",
+      "state": "N/A",
+      "measured": "no cutout reaches the mid-plane",
+      "limit": "2.0 mm",
+      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_rail",
+      "rule": "feature count",
+      "state": "UNCHECKED",
+      "measured": "0 cutouts found",
+      "limit": "no expectation",
+      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_rail",
+      "rule": "min hole",
+      "state": "N/A",
+      "measured": "no hole or slot",
+      "limit": "1.0 mm",
+      "source": "nothing to size",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_rail",
+      "rule": "volume",
+      "state": "PASS",
+      "measured": "320.00 cm^3",
+      "limit": "n/a",
+      "source": "computed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_rail",
+      "rule": "silhouette/iso",
+      "state": "PASS",
+      "measured": "18.44% of the frame",
+      "limit": "at least 0.5%",
+      "source": "non-background pixels; near zero means nothing was drawn",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_rig_rail_iso.png"
+      ]
+    },
+    {
+      "subject": "rig_rail",
+      "rule": "drift/iso",
+      "state": "UNCHECKED",
+      "measured": "no approved image",
+      "limit": "drift under 0.2% of the frame",
+      "source": "look at the render, then `cad approve` makes it the baseline this view is gated on",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_rig_rail_iso.png"
+      ]
+    },
+    {
+      "subject": "oven_heat_test",
+      "rule": "moved",
+      "state": "N/A",
+      "measured": "nothing moved by hand",
+      "limit": "n/a",
+      "source": "placements.toml",
+      "check": "placements",
+      "artifacts": []
+    },
+    {
+      "subject": "board vs box_body",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 59.228 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board vs box_lid",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 68.400 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board vs control_box",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 195.256 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board vs heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 20.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board vs rack",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board vs rig_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 138.924 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_body vs box_lid",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_body vs control_box",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 97.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_body vs heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_body vs rack",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_body vs rig_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_lid vs control_box",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 125.734 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_lid vs heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_lid vs rack",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 70.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "box_lid vs rig_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 190.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "control_box vs heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 240.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "control_box vs rack",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 170.106 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "control_box vs rig_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 70.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "heaters vs rack",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 16.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "heaters vs rig_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 68.237 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "rack vs rig_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 70.491 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "assembly",
+      "rule": "travel",
+      "state": "N/A",
+      "measured": "no AXES declared, so nothing moves",
+      "limit": "n/a",
+      "source": "a static assembly is fully judged by the fit rule; declare AXES in assembly.py for a machine",
+      "check": "sweep",
+      "artifacts": []
+    },
+    {
+      "subject": "assembly",
+      "rule": "footprint",
+      "state": "PASS",
+      "measured": "770.0 \u00d7 320.0 mm across 2 bodies at z = -0.00 (control_box, rig_frame)",
+      "limit": "at least 5 mm in both axes",
+      "source": "union of the contact patches at the lowest plane; a span near zero in either axis is a line or point contact and will tip. Does not test the centre of mass.",
+      "check": "stance",
+      "artifacts": []
+    },
+    {
+      "subject": "assembly",
+      "rule": "ground plane",
+      "state": "PASS",
+      "measured": "2 bodies on the plane, 5 above it, none below",
+      "limit": "nothing below the lowest contact",
+      "source": "the lowest plane is taken as the ground, so nothing can be below it by construction; this row records the split",
+      "check": "stance",
+      "artifacts": []
+    },
+    {
+      "subject": "assembly",
+      "rule": "centre of mass",
+      "state": "UNCHECKED",
+      "measured": "no mass for 6 of 7 bodies: board (bought part 'board' declares no mass_g with a mass_source); box_body (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); box_lid (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); heaters (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); rack (bought part 'test_rack' declares no mass_g with a mass_source); rig_frame (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
+      "limit": "every body's mass known",
+      "source": "made: volume x density of its MATERIAL; bought: declared mass_g with a mass_source; a stock body has none",
+      "check": "com",
+      "artifacts": []
+    },
+    {
+      "subject": "assembly",
+      "rule": "spec/envelope",
+      "state": "PASS",
+      "measured": "770.0 x 340.0 x 270.0 mm",
+      "limit": "<= 800 x 400 x 300 mm",
+      "source": "spec.toml",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "board|heaters",
+      "rule": "spec/clearance",
+      "state": "PASS",
+      "measured": "20.000 mm",
+      "limit": ">= 18 mm",
+      "source": "spec.toml [[clearance]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "rack|heaters",
+      "rule": "spec/clearance",
+      "state": "PASS",
+      "measured": "16.000 mm",
+      "limit": ">= 10 mm",
+      "source": "spec.toml [[clearance]] #2",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "control_box|box_body",
+      "rule": "spec/clearance",
+      "state": "PASS",
+      "measured": "97.000 mm",
+      "limit": ">= 50 mm",
+      "source": "spec.toml [[clearance]] #3",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "board",
+      "rule": "source",
+      "state": "PASS",
+      "measured": "FR4 copper clad 1.6 mm, cut to 150 x 140",
+      "limit": "recorded and confirmed",
+      "source": "MEASURED route",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
+      "subject": "control_box",
+      "rule": "source",
+      "state": "UNCHECKED",
+      "measured": "declared unconfirmed: our layout: standard DIN-rail parts (2-pole breaker, contactor, SSR on heatsink, PID and limit controllers)",
+      "limit": "measured on the real part",
+      "source": "confirm with callipers on arrival, then set VERIFIED",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber",
+      "rule": "source",
+      "state": "UNCHECKED",
+      "measured": "declared unconfirmed: our design: liner and board cut to size; sizes after TPR USTR-1210-NETIII's catalog (heater spacing, mesh, hood margin), 245 x 60 x 34 emitter datasheets, and a conduction estimate for the board",
+      "limit": "measured on the real part",
+      "source": "confirm with callipers on arrival, then set VERIFIED",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_heater",
+      "rule": "source",
+      "state": "UNCHECKED",
+      "measured": "declared unconfirmed: 245 x 60 x 34 ceramic emitter datasheets (Ceramicx FTE, RS PRO 348-8942); 650 W at 230 V to confirm on the chosen part",
+      "limit": "measured on the real part",
+      "source": "confirm with callipers on arrival, then set VERIFIED",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
+      "subject": "test_rack",
+      "rule": "source",
+      "state": "PASS",
+      "measured": "our design: mesh and height from the full oven's belt (smt_line bought/oven_belt.py)",
+      "limit": "recorded and confirmed",
+      "source": "MEASURED route",
+      "check": "provenance",
+      "artifacts": []
+    }
+  ],
+  "summary": {
+    "parts_built": 2,
+    "parts_failed": 0,
+    "checks_run": 17,
+    "rows": 51,
+    "by_state": {
+      "PASS": 37,
+      "N/A": 6,
+      "UNCHECKED": 8
+    },
+    "by_check": {
+      "geometry": {
+        "PASS": 6,
+        "N/A": 4,
+        "UNCHECKED": 2
+      },
+      "visual": {
+        "PASS": 2,
+        "UNCHECKED": 2
+      },
+      "placements": {
+        "N/A": 1
+      },
+      "fit": {
+        "PASS": 21
+      },
+      "sweep": {
+        "N/A": 1
+      },
+      "stance": {
+        "PASS": 2
+      },
+      "com": {
+        "UNCHECKED": 1
+      },
+      "spec": {
+        "PASS": 4
+      },
+      "provenance": {
+        "PASS": 2,
+        "UNCHECKED": 3
+      }
+    },
+    "ok": false
+  },
+  "written_utc": "2026-11-29T04:40:30Z"
+}
