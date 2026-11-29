@@ -1,15 +1,444 @@
 {
   "project": "smt_line",
-  "parts": {},
+  "parts": {
+    "oven_cross": {
+      "state": "BUILT",
+      "doc": "Oven frame: the four 2020 cross members between the long rails at the posts, two at the top and two on the bench.",
+      "params": {
+        "length": 344.0
+      },
+      "material": "aluminium",
+      "process": "cnc_long",
+      "build_s": 0.003,
+      "bbox_mm": [
+        344.0,
+        20.0,
+        20.0
+      ],
+      "volume_cm3": 137.6,
+      "mass_g": 371.52
+    },
+    "oven_post": {
+      "state": "BUILT",
+      "doc": "Oven frame: the four 2020 posts, 70 in from each end so the belt's drums can sit right at the ends.",
+      "params": {
+        "length": 271.0
+      },
+      "material": "aluminium",
+      "process": "cnc_long",
+      "build_s": 0.001,
+      "bbox_mm": [
+        271.0,
+        20.0,
+        20.0
+      ],
+      "volume_cm3": 108.4,
+      "mass_g": 292.68
+    },
+    "oven_rail": {
+      "state": "BUILT",
+      "doc": "Oven frame: the six 2020 rails along the oven: two on the bench, two on top of the posts, and two bolted to the posts' outer faces that carry the drum bearings.",
+      "params": {
+        "length": 960.0
+      },
+      "material": "aluminium",
+      "process": "cnc_long",
+      "build_s": 0.001,
+      "bbox_mm": [
+        960.0,
+        20.0,
+        20.0
+      ],
+      "volume_cm3": 384.0,
+      "mass_g": 1036.8
+    },
+    "oven_support": {
+      "state": "BUILT",
+      "doc": "Oven frame: the two 2040 rails, 40 high, standing on the bench crosses and carrying the hot box (and the return idlers' shafts).",
+      "params": {
+        "length": 960.0
+      },
+      "material": "aluminium",
+      "process": "cnc_long",
+      "build_s": 0.001,
+      "bbox_mm": [
+        960.0,
+        20.0,
+        40.0
+      ],
+      "volume_cm3": 768.0,
+      "mass_g": 2073.6
+    }
+  },
   "renders": [
+    {
+      "part": "oven_cross",
+      "view": "iso",
+      "path": "out/oven_cross_iso.png",
+      "triangles": 12
+    },
+    {
+      "part": "oven_post",
+      "view": "iso",
+      "path": "out/oven_post_iso.png",
+      "triangles": 12
+    },
+    {
+      "part": "oven_rail",
+      "view": "iso",
+      "path": "out/oven_rail_iso.png",
+      "triangles": 12
+    },
+    {
+      "part": "oven_support",
+      "view": "iso",
+      "path": "out/oven_support_iso.png",
+      "triangles": 12
+    },
     {
       "part": "assembly",
       "view": "iso",
       "path": "out/assembly_iso.png",
-      "triangles": 2675392
+      "triangles": 2677502
     }
   ],
   "rows": [
+    {
+      "subject": "oven_cross",
+      "rule": "envelope",
+      "state": "PASS",
+      "measured": "344.0 x 20.0 x 20.0 mm",
+      "limit": "1000 x 500 x 150 mm",
+      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_cross",
+      "rule": "min wall",
+      "state": "PASS",
+      "measured": "19.9997 mm at the 1st percentile (min 19.9997, median 19.9997, 3000 rays)",
+      "limit": "1.0 mm",
+      "source": "ray cast through the solid; p01 gates, since a grazing ray at an edge can return near zero",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_cross",
+      "rule": "web",
+      "state": "N/A",
+      "measured": "no cutout reaches the mid-plane",
+      "limit": "2.0 mm",
+      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_cross",
+      "rule": "feature count",
+      "state": "UNCHECKED",
+      "measured": "0 cutouts found",
+      "limit": "no expectation",
+      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_cross",
+      "rule": "min hole",
+      "state": "N/A",
+      "measured": "no hole or slot",
+      "limit": "1.0 mm",
+      "source": "nothing to size",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_cross",
+      "rule": "volume",
+      "state": "PASS",
+      "measured": "137.60 cm^3",
+      "limit": "n/a",
+      "source": "computed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_cross",
+      "rule": "silhouette/iso",
+      "state": "PASS",
+      "measured": "13.54% of the frame",
+      "limit": "at least 0.5%",
+      "source": "non-background pixels; near zero means nothing was drawn",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_oven_cross_iso.png"
+      ]
+    },
+    {
+      "subject": "oven_cross",
+      "rule": "drift/iso",
+      "state": "UNCHECKED",
+      "measured": "no approved image",
+      "limit": "drift under 0.2% of the frame",
+      "source": "look at the render, then `cad approve` makes it the baseline this view is gated on",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_oven_cross_iso.png"
+      ]
+    },
+    {
+      "subject": "oven_post",
+      "rule": "envelope",
+      "state": "PASS",
+      "measured": "271.0 x 20.0 x 20.0 mm",
+      "limit": "1000 x 500 x 150 mm",
+      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_post",
+      "rule": "min wall",
+      "state": "PASS",
+      "measured": "19.9997 mm at the 1st percentile (min 19.9997, median 19.9997, 3000 rays)",
+      "limit": "1.0 mm",
+      "source": "ray cast through the solid; p01 gates, since a grazing ray at an edge can return near zero",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_post",
+      "rule": "web",
+      "state": "N/A",
+      "measured": "no cutout reaches the mid-plane",
+      "limit": "2.0 mm",
+      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_post",
+      "rule": "feature count",
+      "state": "UNCHECKED",
+      "measured": "0 cutouts found",
+      "limit": "no expectation",
+      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_post",
+      "rule": "min hole",
+      "state": "N/A",
+      "measured": "no hole or slot",
+      "limit": "1.0 mm",
+      "source": "nothing to size",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_post",
+      "rule": "volume",
+      "state": "PASS",
+      "measured": "108.40 cm^3",
+      "limit": "n/a",
+      "source": "computed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_post",
+      "rule": "silhouette/iso",
+      "state": "PASS",
+      "measured": "17.00% of the frame",
+      "limit": "at least 0.5%",
+      "source": "non-background pixels; near zero means nothing was drawn",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_oven_post_iso.png"
+      ]
+    },
+    {
+      "subject": "oven_post",
+      "rule": "drift/iso",
+      "state": "UNCHECKED",
+      "measured": "no approved image",
+      "limit": "drift under 0.2% of the frame",
+      "source": "look at the render, then `cad approve` makes it the baseline this view is gated on",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_oven_post_iso.png"
+      ]
+    },
+    {
+      "subject": "oven_rail",
+      "rule": "envelope",
+      "state": "PASS",
+      "measured": "960.0 x 20.0 x 20.0 mm",
+      "limit": "1000 x 500 x 150 mm",
+      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_rail",
+      "rule": "min wall",
+      "state": "PASS",
+      "measured": "19.999 mm at the 1st percentile (min 19.999, median 19.999, 3000 rays)",
+      "limit": "1.0 mm",
+      "source": "ray cast through the solid; p01 gates, since a grazing ray at an edge can return near zero",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_rail",
+      "rule": "web",
+      "state": "N/A",
+      "measured": "no cutout reaches the mid-plane",
+      "limit": "2.0 mm",
+      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_rail",
+      "rule": "feature count",
+      "state": "UNCHECKED",
+      "measured": "0 cutouts found",
+      "limit": "no expectation",
+      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_rail",
+      "rule": "min hole",
+      "state": "N/A",
+      "measured": "no hole or slot",
+      "limit": "1.0 mm",
+      "source": "nothing to size",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_rail",
+      "rule": "volume",
+      "state": "PASS",
+      "measured": "384.00 cm^3",
+      "limit": "n/a",
+      "source": "computed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_rail",
+      "rule": "silhouette/iso",
+      "state": "PASS",
+      "measured": "5.16% of the frame",
+      "limit": "at least 0.5%",
+      "source": "non-background pixels; near zero means nothing was drawn",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_oven_rail_iso.png"
+      ]
+    },
+    {
+      "subject": "oven_rail",
+      "rule": "drift/iso",
+      "state": "UNCHECKED",
+      "measured": "no approved image",
+      "limit": "drift under 0.2% of the frame",
+      "source": "look at the render, then `cad approve` makes it the baseline this view is gated on",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_oven_rail_iso.png"
+      ]
+    },
+    {
+      "subject": "oven_support",
+      "rule": "envelope",
+      "state": "PASS",
+      "measured": "960.0 x 20.0 x 40.0 mm",
+      "limit": "1000 x 500 x 150 mm",
+      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_support",
+      "rule": "min wall",
+      "state": "PASS",
+      "measured": "19.999 mm at the 1st percentile (min 19.999, median 19.999, 3000 rays)",
+      "limit": "1.0 mm",
+      "source": "ray cast through the solid; p01 gates, since a grazing ray at an edge can return near zero",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_support",
+      "rule": "web",
+      "state": "N/A",
+      "measured": "no cutout reaches the mid-plane",
+      "limit": "2.0 mm",
+      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_support",
+      "rule": "feature count",
+      "state": "UNCHECKED",
+      "measured": "0 cutouts found",
+      "limit": "no expectation",
+      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_support",
+      "rule": "min hole",
+      "state": "N/A",
+      "measured": "no hole or slot",
+      "limit": "1.0 mm",
+      "source": "nothing to size",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_support",
+      "rule": "volume",
+      "state": "PASS",
+      "measured": "768.00 cm^3",
+      "limit": "n/a",
+      "source": "computed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_support",
+      "rule": "silhouette/iso",
+      "state": "PASS",
+      "measured": "8.05% of the frame",
+      "limit": "at least 0.5%",
+      "source": "non-background pixels; near zero means nothing was drawn",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_oven_support_iso.png"
+      ]
+    },
+    {
+      "subject": "oven_support",
+      "rule": "drift/iso",
+      "state": "UNCHECKED",
+      "measured": "no approved image",
+      "limit": "drift under 0.2% of the frame",
+      "source": "look at the render, then `cad approve` makes it the baseline this view is gated on",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_oven_support_iso.png"
+      ]
+    },
     {
       "subject": "smt_line",
       "rule": "moved",
@@ -24,7 +453,47 @@
       "subject": "board_oven vs board_pnp",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 1077.000 mm",
+      "measured": "gap 576.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven vs oven_belt",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven vs oven_chamber",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 60.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven vs oven_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 129.692 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven vs oven_heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 20.000 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -34,7 +503,7 @@
       "subject": "board_oven vs pnp_conveyor",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 801.057 mm",
+      "measured": "gap 300.068 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -44,7 +513,7 @@
       "subject": "board_oven vs pnp_v4",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 819.772 mm",
+      "measured": "gap 325.605 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -54,17 +523,47 @@
       "subject": "board_oven vs rail_blocks",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 857.107 mm",
+      "measured": "gap 356.354 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
       "artifacts": []
     },
     {
-      "subject": "board_oven vs reflow_oven",
+      "subject": "board_pnp vs oven_belt",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "in contact (allowed)",
+      "measured": "gap 278.514 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_pnp vs oven_chamber",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 352.204 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_pnp vs oven_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 304.933 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_pnp vs oven_heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 540.370 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -101,10 +600,180 @@
       "artifacts": []
     },
     {
-      "subject": "board_pnp vs reflow_oven",
+      "subject": "oven_belt vs oven_chamber",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 277.249 mm",
+      "measured": "gap 2.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt vs oven_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt vs oven_heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 10.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 7.357 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 47.420 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 56.932 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber vs oven_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber vs oven_heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 76.050 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 90.232 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 131.932 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_frame vs oven_heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 68.205 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_frame vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 99.451 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_frame vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 36.973 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_frame vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 108.144 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_heaters vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 264.067 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_heaters vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 278.524 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_heaters vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 319.932 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -131,40 +800,10 @@
       "artifacts": []
     },
     {
-      "subject": "pnp_conveyor vs reflow_oven",
-      "rule": "clearance",
-      "state": "PASS",
-      "measured": "gap 1.050 mm",
-      "limit": "no overlap",
-      "source": "measured overlap volume, or closest approach",
-      "check": "fit",
-      "artifacts": []
-    },
-    {
       "subject": "pnp_v4 vs rail_blocks",
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 0.001 mm",
-      "limit": "no overlap",
-      "source": "measured overlap volume, or closest approach",
-      "check": "fit",
-      "artifacts": []
-    },
-    {
-      "subject": "pnp_v4 vs reflow_oven",
-      "rule": "clearance",
-      "state": "PASS",
-      "measured": "gap 31.767 mm",
-      "limit": "no overlap",
-      "source": "measured overlap volume, or closest approach",
-      "check": "fit",
-      "artifacts": []
-    },
-    {
-      "subject": "rail_blocks vs reflow_oven",
-      "rule": "clearance",
-      "state": "PASS",
-      "measured": "gap 56.932 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -184,7 +823,7 @@
       "subject": "assembly",
       "rule": "footprint",
       "state": "PASS",
-      "measured": "1791.1 \u00d7 810.8 mm across 2 bodies at z = -0.00 (pnp_v4, reflow_oven)",
+      "measured": "1681.1 \u00d7 673.3 mm across 2 bodies at z = -0.00 (oven_frame, pnp_v4)",
       "limit": "at least 5 mm in both axes",
       "source": "union of the contact patches at the lowest plane; a span near zero in either axis is a line or point contact and will tip. Does not test the centre of mass.",
       "check": "stance",
@@ -194,7 +833,7 @@
       "subject": "assembly",
       "rule": "ground plane",
       "state": "PASS",
-      "measured": "2 bodies on the plane, 4 above it, none below",
+      "measured": "2 bodies on the plane, 7 above it, none below",
       "limit": "nothing below the lowest contact",
       "source": "the lowest plane is taken as the ground, so nothing can be below it by construction; this row records the split",
       "check": "stance",
@@ -203,10 +842,10 @@
     {
       "subject": "assembly",
       "rule": "centre of mass",
-      "state": "UNCHECKED",
-      "measured": "no mass for 5 of 6 bodies: board_oven (bought part 'board' declares no mass_g with a mass_source); board_pnp (bought part 'board' declares no mass_g with a mass_source); pnp_conveyor (bought part 'pnp_conveyor' declares no mass_g with a mass_source); pnp_v4 (bought part 'pnp_v4' declares no mass_g with a mass_source); rail_blocks (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
-      "limit": "every body's mass known",
-      "source": "made: volume x density of its MATERIAL; bought: declared mass_g with a mass_source; a stock body has none",
+      "state": "N/A",
+      "measured": "no bought part declares a mass_g with a mass_source, so nothing says what the assembly weighs (9 of 9 bodies have no mass)",
+      "limit": "n/a",
+      "source": "judged once a bought part declares a mass (bought.py has the contract); `stance` says the footprint has area, not that the weight is over it",
       "check": "com",
       "artifacts": []
     },
@@ -214,29 +853,39 @@
       "subject": "assembly",
       "rule": "spec/envelope",
       "state": "PASS",
-      "measured": "1791.08 x 810.77 x 406.08 mm",
+      "measured": "1681.08 x 780.77 x 340.42 mm",
       "limit": "<= 1800 x 820 x 420 mm",
       "source": "spec.toml",
       "check": "spec",
       "artifacts": []
     },
     {
-      "subject": "pnp_conveyor|reflow_oven",
+      "subject": "pnp_conveyor|oven_belt",
       "rule": "spec/clearance",
       "state": "PASS",
-      "measured": "1.050 mm",
+      "measured": "7.357 mm",
       "limit": ">= 1 mm, <= 9.5 mm",
       "source": "spec.toml [[clearance]] #1",
       "check": "spec",
       "artifacts": []
     },
     {
-      "subject": "pnp_v4|reflow_oven",
+      "subject": "pnp_v4|oven_frame",
       "rule": "spec/clearance",
       "state": "PASS",
-      "measured": "31.767 mm",
+      "measured": "36.973 mm",
       "limit": ">= 1 mm",
       "source": "spec.toml [[clearance]] #2",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "pnp_v4|oven_belt",
+      "rule": "spec/clearance",
+      "state": "PASS",
+      "measured": "47.420 mm",
+      "limit": ">= 1 mm",
+      "source": "spec.toml [[clearance]] #3",
       "check": "spec",
       "artifacts": []
     },
@@ -247,6 +896,36 @@
       "measured": "FR4 copper clad 1.6 mm, cut to 150 x 140",
       "limit": "recorded and confirmed",
       "source": "MEASURED route",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt",
+      "rule": "source",
+      "state": "UNCHECKED",
+      "measured": "declared unconfirmed: our layout: mesh after TPR's 220; drum and belt choice per Ashworth's balanced-weave and flat-wire bulletins; support rods after Puhui's T-960; KP08 pillow blocks and NEMA 17 + planetary gearbox, stock",
+      "limit": "measured on the real part",
+      "source": "confirm with callipers on arrival, then set VERIFIED",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber",
+      "rule": "source",
+      "state": "UNCHECKED",
+      "measured": "declared unconfirmed: our design: liner and board cut to size; sizes after TPR USTR-1210-NETIII's catalog (heater spacing, mesh, hood margin), 245 x 60 x 34 emitter datasheets, and a conduction estimate for the board",
+      "limit": "measured on the real part",
+      "source": "confirm with callipers on arrival, then set VERIFIED",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_heater",
+      "rule": "source",
+      "state": "UNCHECKED",
+      "measured": "declared unconfirmed: Omega CRB00020 listing (zotsupply): 120 V, 650 W, 60 x 245 mm; depth taken from the Ceramicx FTE (245 x 60 x 34)",
+      "limit": "measured on the real part",
+      "source": "confirm with callipers on arrival, then set VERIFIED",
       "check": "provenance",
       "artifacts": []
     },
@@ -312,21 +991,30 @@
     }
   ],
   "summary": {
-    "parts_built": 0,
+    "parts_built": 4,
     "parts_failed": 0,
-    "checks_run": 11,
-    "rows": 30,
+    "checks_run": 23,
+    "rows": 87,
     "by_state": {
-      "N/A": 2,
-      "PASS": 24,
-      "UNCHECKED": 4
+      "PASS": 62,
+      "N/A": 11,
+      "UNCHECKED": 14
     },
     "by_check": {
+      "geometry": {
+        "PASS": 12,
+        "N/A": 8,
+        "UNCHECKED": 4
+      },
+      "visual": {
+        "PASS": 4,
+        "UNCHECKED": 4
+      },
       "placements": {
         "N/A": 1
       },
       "fit": {
-        "PASS": 15
+        "PASS": 36
       },
       "sweep": {
         "N/A": 1
@@ -335,17 +1023,17 @@
         "PASS": 2
       },
       "com": {
-        "UNCHECKED": 1
+        "N/A": 1
       },
       "spec": {
-        "PASS": 3
+        "PASS": 4
       },
       "provenance": {
         "PASS": 4,
-        "UNCHECKED": 3
+        "UNCHECKED": 6
       }
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T01:41:32Z"
+  "written_utc": "2026-11-29T02:19:37Z"
 }

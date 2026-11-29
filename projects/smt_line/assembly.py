@@ -15,16 +15,18 @@
                 rails straight on its own side extrusions, 640 apart; the LumenPnP's are 600 apart, which puts the
                 guide's low lobe (it carries the lower pulleys, 21.6 below the rail) on the right one. The blocks
                 lift it 1.4 clear without changing the guide.
-  reflow_oven   a compact version of TPR Trading's tabletop conveyor oven USTR-1210-NETIII, which is drawn from its
-                maker's catalog (bought/reflow_oven.py). Shrunk for this line (Juan, 2026-11-29): 3 heaters a side
-                instead of 5, a 60 entry bed instead of 319, and its pass line at the LumenPnP's board height
-                instead of 340. Until v0.3.2 this was the NeoDen IN6, drawn from photos.
+  oven_*        our own conveyor reflow oven (v0.6, Juan 2026-11-29), to prototype ourselves: a 2020/2040 aluminium
+                frame (oven_frame, parts/oven_*.py), a ceramic-fibre hot box with a steel liner (oven_chamber),
+                six 120 V 650 W ceramic emitters (oven_heaters) and a stainless mesh belt on drums (oven_belt).
+                Its sizes follow TPR's tabletop oven (bought/reflow_oven.py, from its catalog): 3 zones at its
+                186 pitch, heaters 30 above and 20 below the belt, a 220 mesh, the hot box 125 past the heaters.
+                TPR's oven itself (v0.4) and a shrunk copy of it (v0.5) came before; the NeoDen IN6 before that.
   board_*       a board on the conveyor's belts, and one in the oven.
 
 SMEMA 1.2 sets how modules hand a board over: the front rail fixed (here, the conveyor's front rail),
 boards edge-carried, the gap between modules at most 9.5 mm. Its floor height (940-965) is for
 floor-standing machines. On a bench, the LumenPnP stands on its own feet as Opulo built it, which puts its board
-180.1 above the bench (LINE_Z). The compact oven's pass line is set to that.
+180.1 above the bench (LINE_Z). The oven's belt is set to that.
 
 Frame: the bench top at z 0; x and y are the pick-and-place's own (x across it, y front to back), so its
 parts read the same numbers as in Opulo's CAD.
@@ -33,9 +35,9 @@ parts read the same numbers as in Opulo's CAD.
 Rapid Star conveyor by Deltaprintr (deltaprintr.com), CC BY-NC-SA 4.0. Deltaprintr and Rapid Star are trademarks of
 Deltaprinter Inc.
 """
-from build123d import Part, Pos
+from build123d import Part, Pos, Rot
 
-from cad_agent.state import bought_solid
+from cad_agent.state import bought_solid, build_part
 
 SLUG = "smt_line"
 
@@ -43,10 +45,11 @@ BELT_Z = 80.067436      # the conveyor belts' top in the pick-and-place frame, a
 FOOT_Z = -100.011092377    # the bottoms of the LumenPnP's front leg extensions, from their faces (the back ones are 0.11 higher)
 PNP_Z = -FOOT_Z                          # the pick-and-place stands on the bench
 LINE_Z = PNP_Z + BELT_Z                  # 180.08: board bottom above the bench, and the oven's pass line
-OVEN = {"zones": 3, "entry": 60.0}       # the compact oven: 3 heaters a side, a 60 entry bed (TPR: 5 and 319)
-OVEN_X = 657.0                           # the oven's entry end: its end roller's front; 1.05 past the guides
+OVEN_X = 656.0                           # the oven frame's entry end; its belt's outer wrap is 1 in from it, 1.05 past the guides
+ZONES_X = (294.0, 480.0, 666.0)          # heater centres along the oven: TPR's 186 pitch, centred in the hot box
+BOX_X = 76.0                             # the hot box's entry face along the oven (808 long, to 884)
 
-GUIDE_END_X = 655.95    # the guides' far end, cut short there (borrow.py RS_GUIDE_END_X): 1.05 from the oven's end (OVEN_X)
+GUIDE_END_X = 655.95    # the guides' far end, cut short there (borrow.py RS_GUIDE_END_X): 1.05 from the oven's belt
 BELT_END_X = 649.0      # the belts' far end (borrow.py RS_BELT_END_X): 8.0 from the roller, inside SMEMA's 9.5
 SMEMA_GAP = 9.5         # SMEMA 1.2: the most a board may jump between modules
 PNP_MOTOR_X = 641.8     # the LumenPnP's right Y motor sticks out to here, 194-265 above the bench
@@ -63,13 +66,34 @@ ALLOW_CONTACT = {
     "pnp_v4|rail_blocks",       # the blocks stand on the side extrusions
     "pnp_conveyor|rail_blocks", # the rails stand on the blocks
     "board_pnp|pnp_conveyor",   # on the belts
-    "board_oven|reflow_oven",   # on the belt
+    "board_oven|oven_belt",     # on the belt
+    "oven_chamber|oven_frame",  # the hot box sits on the 2040 rails
+    "oven_belt|oven_frame",     # pillow blocks on the outer rails; idler shafts into the 2040 rails
+    "oven_chamber|oven_heaters",# the heaters' clips on the liner
+    "oven_belt|oven_chamber",   # the support rods end on the hot box's end walls
 }
 
 MECHANISM = {"static": {"pnp_v4": "a whole machine, its own CAD; its axes are Opulo's",
                         "pnp_conveyor": "Rapid Star's belts, driven by their N20s; drawn still",
-                        "reflow_oven": "a bought oven; its belt is its own",
+                        "oven_frame": "a frame", "oven_chamber": "a box", "oven_heaters": "heaters", "oven_belt": "the oven belt, driven by its NEMA 17; drawn still",
                         "rail_blocks": "blocks"}}
+
+
+def oven_frame():
+    """The oven's extrusion frame, in its own frame: x from its entry end, y centred on the belt, z from the bench."""
+    p = lambda n, **o: build_part(SLUG, n, o or None)[0]
+    f = Part()
+    for y in (-182.0, 182.0):
+        f += Pos(0, y, 10.0) * p("oven_rail")                      # on the bench
+        f += Pos(0, y, 301.0) * p("oven_rail")                     # on the posts (291 to 311)
+        f += Pos(0, y + (20.0 if y > 0 else -20.0), LINE_Z - 54.001) * p("oven_rail")   # bearing rails, on the posts' outsides (1 um low, as the rail blocks)
+        f += Pos(0, y * 150.0 / 182.0, 40.08) * p("oven_support")  # 2040 under the hot box, its top at 60.08 (the box's bottom)
+        for x in (80.0, 880.0):
+            f += Pos(x, y, 20.0) * Rot(0, -90, 0) * p("oven_post")  # 20 to 291
+    for x in (80.0, 880.0):
+        for z in (10.0, 301.0):
+            f += Pos(x, -172.0, z) * Rot(0, 0, 90) * p("oven_cross")
+    return f
 
 
 def parts():
@@ -81,6 +105,11 @@ def parts():
         "rail_blocks": sum((Pos(x, y, PNP_Z + EXTRUSION_TOP + RS_LIFT) * b("riser", length=20.0, depth=20.0, height=RS_LIFT - 0.001)
                             for x in EXTRUSIONS_X for y in RAILS_Y), start=Part()),
         "board_pnp": Pos(230.0, LANE_Y[0] + 2.0, LINE_Z) * b("board"),
-        "reflow_oven": Pos(OVEN_X, LANE_MID, 0) * b("reflow_oven", pass_z=LINE_Z, **OVEN),
-        "board_oven": Pos(OVEN_X + 800.0, LANE_MID - 70.0, LINE_Z) * b("board"),
+        "oven_frame": Pos(OVEN_X, LANE_MID, 0) * oven_frame(),
+        "oven_chamber": Pos(OVEN_X + BOX_X, LANE_MID, LINE_Z) * b("oven_chamber", floor=LINE_Z - 120.08),
+        "oven_heaters": sum((Pos(OVEN_X + x, LANE_MID, LINE_Z + 30.0) * b("oven_heater") for x in ZONES_X), start=Part())
+                        + sum((Pos(OVEN_X + x, LANE_MID, LINE_Z - 20.0) * Rot(180, 0, 0) * b("oven_heater") for x in ZONES_X),
+                              start=Part()),
+        "oven_belt": Pos(OVEN_X, LANE_MID, LINE_Z) * b("oven_belt"),
+        "board_oven": Pos(OVEN_X + 300.0, LANE_MID - 70.0, LINE_Z) * b("board"),
     }
