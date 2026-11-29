@@ -79,8 +79,8 @@ sources, licences, what was changed and each file's sha256.
    - The board is driven: each rail's N20 turns its belt, as Rapid Star does it.
    - Our oven's belt wraps a 50 mm drum at its very end; its outer face is 1.05 past the guides (kernel-measured
      7.4 at the nearest point) and 8.0 past the conveyor's belts. Whether a 50 drum suits the chosen weave is open.
-   - Power (v0.7): the garage 240 V dryer outlet. To confirm: a double-pole 30 A breaker; a 4-prong NEMA 14-30
-     (a 3-prong 10-30 has no ground: have an electrician convert it); nothing else on the circuit; GFCI (2020+ NEC
+   - Power (v0.7): the garage 240 V dryer outlet. Confirmed 2026-11-29: a 4-prong NEMA 14-30 (ground and neutral).
+     To confirm: a double-pole 30 A breaker; nothing else on the circuit; GFCI (2020+ NEC
      asks for it on new garage receptacles up to 250 V / 50 A). An electrician checks the outlet and the oven's
      mains wiring before the first full-power run.
 2. **Oven geometry:** TPR's outline is dimensioned, but its pass line is "about 340", and the roller, channel,

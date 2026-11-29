@@ -2,7 +2,7 @@
 FTE class; RS PRO 348-8942 is the 300 W one; Omega CRB00020 is a 120 V alternative). The oven runs on Juan's garage
 240 V dryer outlet (2026-11-29), wired L1-L2; a 230 V emitter on 240 V gives about 9% more power (240/230 squared).
 
-Power plan (assumes a 30 A circuit and a 4-wire NEMA 14-30 outlet, both still to confirm): six at 650 W are
+Power plan (a 4-wire NEMA 14-30 outlet, confirmed by Juan 2026-11-29; 14-30 means a 30 A circuit, breaker to confirm): six at 650 W are
 3.9 kW at 230 V, about 4.25 kW / 17.7 A at 240 V, all at once. That is under the 24 A a 30 A circuit may carry
 continuously (80%), leaving about 6 A for the belt motor and controller, which run on 120 V from L-N.
 
