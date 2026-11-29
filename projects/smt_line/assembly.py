@@ -35,7 +35,7 @@ parts read the same numbers as in Opulo's CAD.
 Rapid Star conveyor by Deltaprintr (deltaprintr.com), CC BY-NC-SA 4.0. Deltaprintr and Rapid Star are trademarks of
 Deltaprinter Inc.
 """
-from build123d import Part, Pos, Rot
+from build123d import Compound, Part, Pos, Rot
 
 from cad_agent.state import bought_solid, build_part
 
@@ -93,20 +93,21 @@ MECHANISM = {"axes": {"takeup": {"manual": "set by two M5 jack screws in the tak
 
 
 def oven_frame():
-    """The oven's extrusion frame, in its own frame: x from its entry end, y centred on the belt, z from the bench."""
+    """The oven's extrusion frame, in its own frame: x from its entry end, y centred on the belt, z from the bench.
+    A compound of its members, not fused, so [[frame]] sees each extrusion as a member."""
     p = lambda n, **o: build_part(SLUG, n, o or None)[0]
-    f = Part()
+    f = []
     for y in (-182.0, 182.0):
-        f += Pos(0, y, 10.0) * p("oven_rail")                      # on the bench
-        f += Pos(0, y, 301.0) * p("oven_rail")                     # on the posts (291 to 311)
-        f += Pos(0, y + (20.0 if y > 0 else -20.0), LINE_Z - 54.001) * p("oven_rail")   # bearing rails, on the posts' outsides (1 um low, as the rail blocks)
-        f += Pos(0, y * 150.0 / 182.0, 40.08) * p("oven_support")  # 2040 under the hot box, its top at 60.08 (the box's bottom)
+        f.append(Pos(0, y, 10.0) * p("oven_rail"))                      # on the bench
+        f.append(Pos(0, y, 301.0) * p("oven_rail"))                     # on the posts (291 to 311)
+        f.append(Pos(0, y + (20.0 if y > 0 else -20.0), LINE_Z - 54.001) * p("oven_rail"))   # bearing rails, on the posts' outsides (1 um low, as the rail blocks)
+        f.append(Pos(0, y * 150.0 / 182.0, 40.08) * p("oven_support"))  # 2040 under the hot box, its top at 60.08 (the box's bottom)
         for x in (80.0, 880.0):
-            f += Pos(x, y, 20.0) * Rot(0, -90, 0) * p("oven_post")  # 20 to 291
+            f.append(Pos(x, y, 20.0) * Rot(0, -90, 0) * p("oven_post"))  # 20 to 291
     for x in (80.0, 880.0):
         for z in (10.0, 301.0):
-            f += Pos(x, -172.0, z) * Rot(0, 0, 90) * p("oven_cross")
-    return f
+            f.append(Pos(x, -172.0, z) * Rot(0, 0, 90) * p("oven_cross"))
+    return Compound(children=f)
 
 
 def takeup_plate(s):

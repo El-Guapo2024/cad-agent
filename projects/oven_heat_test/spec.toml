@@ -33,3 +33,15 @@ openings_mm2 = 21840         # both slots, 260 x 42
 max_surface_c = 70
 power_w = 1300               # two 650 W emitters
 max_duty = 0.5
+fea = true                   # and by finite elements: test 3's thermocouple readings are held to both
+max_lip_c = 160              # the tunnel mouths: not a touch surface (conveyor ovens have hot mouths); no cable or plastic within 50 mm
+
+[[frame]]                    # the two 2040 rails on two 2020 crosses, under the box
+body = "rig_frame"
+loads = ["box_body", "box_lid", "heater_top", "heater_bottom", "rack", "board"]
+material = "aluminium"
+max_um = 300
+max_stress_mpa = 55
+stress_source = "6063-T6 extrusion, minimum yield about 170 MPa (ASTM B221, as extruders publish it), over 3 for bolted joints and rails that run warm; unconfirmed at the source"
+mass_g = { box_body = 5000, box_lid = 2000, rack = 500, board = 62 }
+mass_source = "estimates: board volumes from the CAD (body 12.5 L, lid 4.7 L) x 0.30 g/cm3 ceramic-fibre board (typical 0.24-0.32) + 1 mm steel liner (body 0.163 m2, lid about 0.07 m2) x 7.85; a bent wire rack about 0.5 kg; the FR4 board 150 x 140 x 1.6 x 1.85"

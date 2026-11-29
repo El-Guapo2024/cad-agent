@@ -268,10 +268,12 @@ cad_agent/
   registry.py   the registries: Row, scopes, @register for checks and @spec_kind for spec.toml sections
   rules.py      the checks written before step 6, registered. The list of what a run verifies
   ruleset/      one module per rule from step 6 on; rules.py imports them all
-  speckinds/    one module per section of spec.toml (twelve), and kit.py for what a kind uses
+  speckinds/    one module per section of spec.toml (eighteen), and kit.py for what a kind uses
   library/      the part library: catalog.toml, the generators (gen/), the user's store, `cad lib`
   subassembly.py a machine made of sibling projects, and the poses it can be put in
   beam.py       Euler-Bernoulli bending and the cross-sections of a solid, for [[deflection]]
+  frame.py      a space frame of beam elements by direct stiffness, for [[frame]]
+  ccx_heat.py   steady heat by Gmsh + CalculiX, the cross-check of [[wall_heat]] fea = true
   checks/visual.py  render drift against approved baselines, with diff images
   cutlist.py    stock derived from each part's CUTLIST, roughly priced
   export.py     STEP for a shop (the same bytes on every run), STL and 3MF for a printer, DXF for a laser
@@ -609,7 +611,38 @@ anisotropy of a printed part. Supports are ideal. A T-slot body costs about 1.5 
 cut once and every entry that names it shares the cuts. The closed forms are held against
 textbook cases and a finite-element beam that shares no coefficient with them, the bounds on beams
 whose stiffness changes at random, and a T-slot against its datasheet. A finite-element cross-check
-(CalculiX with Gmsh) was planned as an optional second opinion and is not built.
+(CalculiX with Gmsh) was planned as an optional second opinion; it is built for heat (`[[wall_heat]]
+fea = true`), and a whole frame is `[[frame]]`.
+
+**`[[frame]]`**: `body` (a Compound of extrusion members, not a fused sum), `loads` (bodies resting on
+it; one touching no member hands its weight down a chain of listed loads to one that does), `supports`
+(`"bottom"`, the default, or bodies), `self_weight`, `material`, `max_um`, optional `max_stress_mpa`
+with `stress_source`, `mass_g` (a table of grams for loads bodies.py cannot weigh) with `mass_source`,
+`contact_mm`. 3-D Euler-Bernoulli beam elements (cad_agent/frame.py, direct stiffness, numpy) on the
+real T-slot sections the library measured (2020, 2040, 4040), rigid joints at touching members, rigid
+offsets where axes do not meet, support members held fixed. Rows: the largest movement and the largest
+outer-fibre stress. Rigid joints read stiffer than bracketed ones; torsion constants are assumed.
+Held to Roark for a simple and a cantilever beam (tests/test_verifier_profile_fea_frame.py).
+
+**`[[wall_heat]]`**: `bodies`, `inside_c`, `k_w_mk` with `k_source`, optional `ambient_c`, `h_w_m2k`,
+`openings_mm2`, `max_surface_c`, `power_w`, `max_duty`, `contact_mm`, `fea`, `fea_mesh_mm`,
+`max_lip_c`. A 1-D wall model on the real faces (outside faces found by rays; each face's median wall
+thickness): the hottest outside point, the loss and duty, and bodies touching the outside held to their
+rated temperature. `fea = true` adds the same wall by Gmsh tetrahedra and CalculiX steady heat
+(cad_agent/ccx_heat.py): the walls' hottest point and loss beside the 1-D model's, and the openings'
+lips (within 50 mm of a slot's or vent's side, heated by the gas leaving), which the 1-D model cannot
+see; UNCHECKED without gmsh or ccx.
+
+**`[[expansion]]`**: `body`, `against`, `axis`, `grows` (`+`, `-`, `both`), `temp_c`, `alpha_per_c`
+with `alpha_source`, optional `length_mm`, `ambient_c`, `margin_mm`. The body moved by its uniform
+thermal growth must not overlap its neighbours.
+
+**`[[profile]]`**: `board`, `heaters` (the zones: its solids grouped along the belt), `chamber`,
+`speed_mm_s`, `zones_c` (what a parked board settles to, one per zone), `h_w_m2k` with `h_source`,
+`cp_j_kgk` with `cp_source`, optional `axis`, `sides`, `ambient_c`, `cool_h_w_m2k`, and the paste's
+limits (`ramp_max_c_s`, `soak_c`, `soak_s`, `liquidus_c`, `tal_s`, `peak_c`, `cool_max_c_s`) with
+`limits_source`. A lumped board ridden through the zones, stepped exactly; a row per limit and the band
+of belt speeds at which all hold. Calibrate zones_c and h on a heat-test rig.
 
 ## Files for a shop
 

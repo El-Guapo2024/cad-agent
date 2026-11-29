@@ -68,6 +68,13 @@ sources, licences, what was changed and each file's sha256.
   - controller: Klipper on a 3D-printer board (separate PID per heater, MAX31856 per zone, stepper for the belt),
     zero-cross SSRs, and a hardware over-temperature cutoff. Not drawn yet;
   - no DIY extrusion-framed conveyor oven was found to copy.
+  - verifier (2026-11-29), all in spec.toml:
+    - `[[wall_heat]]` with `fea = true` (Gmsh + CalculiX): the walls 63.1 C, 368 W against the 1-D model's 62.5 C and
+      415 W; the tunnel mouths' lips about 141 C (limit 160: not a touch surface, nothing plastic within 50 mm).
+    - `[[profile]]`: a SAC305 profile at 3.5-4.25 mm/s with a board settling to 230 / 190 / 280 C in the three
+      zones. h (25 per side) and those temperatures are estimates until the heat-test rig's test 8 measures them.
+    - `[[frame]]`: 31 um and 1.6 MPa at the most under the hot box, heaters and belt (about 23 kg) plus 5.2 kg of
+      frame, on the real 2020/2040 sections with rigid joints. The frame is now a Compound of its members.
 - **Line height:** the LumenPnP stands on the bench as Opulo built it; its board is 180.1 above the bench, and so is
   the oven's mesh. (v0.4 stood the LumenPnP on a 159.9 block under TPR's 340.)
 

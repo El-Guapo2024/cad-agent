@@ -14,6 +14,8 @@ before the belt, the long frame and four more heaters are bought.
 | 5 | Board with a thermocouple taped on (Kapton), PID run as a profile: 150-180 C soak 60-90 s, peak 245 C | board follows within 5 C, 1-3 C/s ramp | a lead-free profile is reachable |
 | 6 | Real reflow: paste + a few parts on a scrap board | joints wet and shiny, no burnt board | the point of it all |
 | 7 | Limit test: set the limit 20 C under the PID, run | the contactor drops and stays off until reset | the safety chain works |
+| 8 | Park a thermocoupled bare board (150 x 140 x 1.6) in the hot zone from cold, log it every second | the curve's end and its 63% time | calibrates the full oven's `[[profile]]`: zones_c is where it settles, h = m'' cp / (2 x the 63% time) |
+| 9 | At the 250 C hold, a thermocouple on the outside of each slot's lip (tunnel mouth) | under 160 C | the FEA's hot spot (about 145 C); nothing plastic may go near it |
 
 Rough heat numbers (one-dimensional, to check with the test): wall loss about 250 W at 250 C inside (0.55 m2 of
 40 mm board at 0.08 W/m K), the open slots about 70 W more by radiation. 1.3 kW of heaters is four times that, so
@@ -72,6 +74,14 @@ Thermocouples: PID ─ zone air at the board;  limit ─ liner back;  logger ─
 This is more than the 150-250 first guessed: that guess left out the safety chain (contactor, limit, e-stop,
 breaker, enclosure) and the logger, which this rig should not skip at 240 V. Only about 100-120 of it (liner,
 mesh, short extrusions, part of the board) is for the test alone.
+
+## What the verifier predicts (to hold the measurements against)
+
+- 1-D wall model: outside wall 62.5 C, 216 W lost (133 walls + 83 radiated from the open slots), 17% duty.
+- FEA (Gmsh + CalculiX): outside wall 62.6 C, 213 W, and the slots' lips about 145 C (test 9).
+- smt_line `[[profile]]` with an estimated h of 25 W/m2 K per side and zone temperatures 230 / 190 / 280: a SAC305
+  profile at 3.75-4.5 mm/s. Test 8 replaces both estimates with measurements; then the speed band is real.
+- Frame: the rig's rails lie flat on the bench, so nothing spans; the full oven's frame is checked by `[[frame]]`.
 
 ## Model
 

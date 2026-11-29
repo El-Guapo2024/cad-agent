@@ -1,0 +1,69 @@
+# The projects' own verifier: `cad verify` on each design in projects/, with Gmsh and CalculiX installed so the
+# FEA cross-checks ([[wall_heat]] fea = true) run rather than come back UNCHECKED. Each project is its own job;
+# its verdict (verify.json, checks.json) is kept as an artifact and its non-passing rows go to the run's summary.
+#
+# Runs on pull requests and by hand (Actions > projects > Run workflow), not on every push: every push already
+# runs ci.yml for 45 minutes, and the oven alone takes about 6 more. To run it on every push, add `push:` below.
+#
+# FAIL or a crash turns the job red; UNCHECKED (an open item, such as a bought part with unconfirmed sizes) is a
+# warning, as in ci.yml.
+name: projects
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: [smt_line, oven_heat_test, mini_conveyor, pcb_conveyor, fab_laser]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends calculix-ccx gmsh
+          python -m venv .venv
+          .venv/bin/pip install -e ".[dev,embree]"
+
+      - name: cad verify ${{ matrix.slug }}
+        env:
+          CAD_WARM: "0"
+          CAD_RENDER_BACKEND: numpy
+        run: |
+          bin/cad --projects projects verify "${{ matrix.slug }}" > verify.log 2>&1 && code=0 || code=$?
+          cat verify.log
+          {
+            echo "## ${{ matrix.slug }}"
+            echo
+            echo '```'
+            grep -E "^(smt|oven|mini|pcb|fab|  (FAIL|UNCHECKED))" verify.log | head -60 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          case $code in
+            0) echo "${{ matrix.slug }}: PASS" ;;
+            2) echo "::warning title=${{ matrix.slug }} UNCHECKED::open items; see the summary" ;;
+            *) echo "::error title=${{ matrix.slug }}::cad verify exited $code"; exit 1 ;;
+          esac
+
+      - name: Keep the verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verdict-${{ matrix.slug }}
+          path: |
+            projects/${{ matrix.slug }}/verify.json
+            projects/${{ matrix.slug }}/checks.json
+            verify.log
+          if-no-files-found: ignore

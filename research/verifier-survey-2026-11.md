@@ -45,3 +45,13 @@ full; "unconfirmed" marks what wasn't checked at the source).
 3. SolidWorks' "ignore expected interferences" is our ALLOW_CONTACT; its motion study is our sweep.
 4. The FEA-feedback loop (arXiv 2605.17448): structured FEA pass/fail as the agent's feedback.
 5. DFMPro-style per-process rule presets with severities.
+
+## Built from this (2026-11-29)
+
+- `[[profile]]`: a lumped board ridden through the zones; a row per paste limit and the band of belt speeds that
+  meets all of them.
+- `[[wall_heat]] fea = true`: Gmsh + CalculiX steady heat beside the 1-D model (a closed cube: FEA 190 W, shape factor
+  about 200, 1-D 260; the face centre 62.5 C all three ways). It found what the 1-D model cannot: the slots' lips.
+- `[[frame]]`: 3-D beam elements on the catalog's measured T-slot sections, held to Roark.
+- `.github/workflows/projects.yml`: `cad verify` per project with Gmsh and CalculiX, verdicts kept as artifacts and the
+  open rows in the run summary (item 1 above). On pull requests and by hand only, until the Actions minutes are OK'd.

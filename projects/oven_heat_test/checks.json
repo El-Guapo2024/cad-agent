@@ -9,7 +9,7 @@
       },
       "material": "aluminium",
       "process": "cnc_long",
-      "build_s": 0.003,
+      "build_s": 0.002,
       "bbox_mm": [
         280.0,
         20.0,
@@ -656,6 +656,26 @@
       "artifacts": []
     },
     {
+      "subject": "box_body + box_lid",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "FEA: hottest outside wall 62.6 C at (248, 95, 270), loses 213 W (130 through the walls + 83 radiated); the 1-D model said 62.5 C and 216 W (1.02x); 12930 tetrahedra at 20 mm",
+      "limit": "<= 70 C, <= 50% of 1300 W, 3-D FEA (Gmsh + CalculiX)",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "box_body + box_lid",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "FEA: the openings' lips reach 143.5 C at (373, 70, 148) (within 50 mm of an opening's side)",
+      "limit": "<= 160 C, 3-D FEA (Gmsh + CalculiX)",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
       "subject": "heater_bottom",
       "rule": "spec/wall_heat",
       "state": "UNCHECKED",
@@ -692,6 +712,26 @@
       "measured": "touches box_body + box_lid; no rated temperature",
       "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
       "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_frame",
+      "rule": "spec/frame",
+      "state": "PASS",
+      "measured": "moves 0 um at the most, at (0, -150, 20) (4 members (2020, 2040), 4 joints, held at the members resting at z -0 (4); loads: box_body (with box_lid, heater_top, heater_bottom, rack, board) 8.2 kg on 2 members; its own 0.9 kg (masses of board, box_body, box_lid, rack: estimates: board volumes from the CAD (body 12.5 L, lid 4.7 L) x 0.30 g/cm3 ceramic-fibre board (typical 0.24-0.32) + 1 mm steel liner (body 0.163 m2, lid about 0.07 m2) x 7.85; a bent wire rack about 0.5 kg; the FR4 board 150 x 140 x 1.6 x 1.85); E 70000 MPa (aluminium); sections catalog.toml extrusion-2020: 167.794 mm2, Ix = Iy = 6938.5 mm4; catalog.toml extrusion-2040: 288.925 mm2, Ix 12133.8 and Iy 46514.3 mm4; 3-D frame model (rigid joints))",
+      "limit": "<= 300 um, 3-D frame model (rigid joints)",
+      "source": "spec.toml [[frame]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_frame",
+      "rule": "spec/frame",
+      "state": "PASS",
+      "measured": "its members see 0.0 MPa at the most (2040 400 x 20 x 40 at (200, -150, 20))",
+      "limit": "<= 55 MPa (6063-T6 extrusion, minimum yield about 170 MPa (ASTM B221, as extruders publish it), over 3 for bolted joints and rails that run warm; unconfirmed at the source), 3-D frame model (rigid joints)",
+      "source": "spec.toml [[frame]] #1",
       "check": "spec",
       "artifacts": []
     },
@@ -750,9 +790,9 @@
     "parts_built": 2,
     "parts_failed": 0,
     "checks_run": 17,
-    "rows": 68,
+    "rows": 72,
     "by_state": {
-      "PASS": 51,
+      "PASS": 55,
       "N/A": 5,
       "UNCHECKED": 12
     },
@@ -791,7 +831,7 @@
         "PASS": 1
       },
       "spec": {
-        "PASS": 8,
+        "PASS": 12,
         "UNCHECKED": 3
       },
       "provenance": {
@@ -801,5 +841,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T19:31:40Z"
+  "written_utc": "2026-11-29T22:40:11Z"
 }

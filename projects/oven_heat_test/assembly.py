@@ -19,7 +19,7 @@ follows a lead-free profile.
 
 Frame: x along the rails from their end (0); y centred; z 0 on the bench. The pass line is 160 up.
 """
-from build123d import Box, Part, Pos, Rot
+from build123d import Box, Compound, Part, Pos, Rot
 
 from cad_agent.state import bought_solid, build_part
 
@@ -50,13 +50,14 @@ MECHANISM = {"axes": {"lid": {"manual": "lifted straight up by hand and set back
 
 
 def rig_frame():
+    """A compound of its members, not fused, so [[frame]] sees each extrusion as a member."""
     p = lambda n, **o: build_part(SLUG, n, o or None)[0]
-    f = Part()
+    f = []
     for y in (-150.0, 150.0):
-        f += Pos(0, y, 20.0) * p("rig_rail")
+        f.append(Pos(0, y, 20.0) * p("rig_rail"))
     for x in (10.0, 390.0):
-        f += Pos(x, -140.0, 10.0) * Rot(0, 0, 90) * p("rig_cross")
-    return f
+        f.append(Pos(x, -140.0, 10.0) * Rot(0, 0, 90) * p("rig_cross"))
+    return Compound(children=f)
 
 
 def parts():

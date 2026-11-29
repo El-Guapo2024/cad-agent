@@ -9,7 +9,7 @@
       },
       "material": "aluminium",
       "process": "cnc_long",
-      "build_s": 0.003,
+      "build_s": 0.002,
       "bbox_mm": [
         344.0,
         20.0,
@@ -82,7 +82,7 @@
       },
       "material": "aluminium",
       "process": "laser_cut",
-      "build_s": 0.002,
+      "build_s": 0.025,
       "bbox_mm": [
         36.0,
         4.0,
@@ -127,7 +127,7 @@
       "part": "assembly",
       "view": "iso",
       "path": "out/assembly_iso.png",
-      "triangles": 2680358
+      "triangles": 2680278
     }
   ],
   "rows": [
@@ -1772,6 +1772,26 @@
       "artifacts": []
     },
     {
+      "subject": "oven_chamber",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "FEA: hottest outside wall 63.1 C at (1448, 275, 290), loses 368 W (270 through the walls + 98 radiated); the 1-D model said 62.5 C and 415 W (1.13x); 29752 tetrahedra at 20 mm",
+      "limit": "<= 70 C, <= 50% of 3900 W, 3-D FEA (Gmsh + CalculiX)",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "FEA: the openings' lips reach 141.1 C at (732, 333, 168) (within 50 mm of an opening's side)",
+      "limit": "<= 160 C, 3-D FEA (Gmsh + CalculiX)",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
       "subject": "oven_belt",
       "rule": "spec/wall_heat",
       "state": "PASS",
@@ -1812,12 +1832,92 @@
       "artifacts": []
     },
     {
+      "subject": "oven_frame",
+      "rule": "spec/frame",
+      "state": "PASS",
+      "measured": "moves 31 um at the most, at (1136, 193, 40) (16 members (2020, 2040), 32 joints, held at the members resting at z 0 (4); loads: oven_chamber (with oven_heaters) 19.2 kg on 2 members; oven_belt 4.0 kg on 4 members; its own 5.2 kg (masses of oven_belt, oven_chamber, oven_heaters: estimates: heaters 6 x 300 g (bought/oven_heater.py MASS_G); hot box 37.6 L of ceramic-fibre board (the CAD volume) x 0.30 g/cm3 (typical board 0.24-0.32) + 0.78 m2 of 1 mm steel liner (its inside faces) x 7.85; belt about 1.3 kg of mesh (2.3 m x 220, balanced weave about 2.5 kg/m2), 0.8 drums, 0.3 shafts, 0.4 KP08 blocks, 0.3 rods, 0.65 NEMA 17 + gearbox, 0.25 idlers); E 70000 MPa (aluminium); sections catalog.toml extrusion-2020: 167.794 mm2, Ix = Iy = 6938.5 mm4; catalog.toml extrusion-2040: 288.925 mm2, Ix 12133.8 and Iy 46514.3 mm4; 3-D frame model (rigid joints))",
+      "limit": "<= 300 um, 3-D frame model (rigid joints)",
+      "source": "spec.toml [[frame]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_frame",
+      "rule": "spec/frame",
+      "state": "PASS",
+      "measured": "its members see 1.6 MPa at the most (2040 960 x 20 x 40 at (1136, 193, 40))",
+      "limit": "<= 55 MPa (6063-T6 extrusion, minimum yield about 170 MPa (ASTM B221, as extruders publish it), over 3 for bolted joints and rails that run warm; unconfirmed at the source), 3-D frame model (rigid joints)",
+      "source": "spec.toml [[frame]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
       "subject": "oven_belt|oven_chamber",
       "rule": "spec/expansion",
       "state": "PASS",
       "measured": "grown +-x it stays clear of oven_chamber (now 0.00 mm apart at the nearest)",
       "limit": "2.83 mm of growth (728 mm x 1.73e-05/C x 225 C; AISI 304 stainless, mean coefficient 0-315 C, 17.3 um/m K (MakeItFrom / AZoM)) + 0.5 margin, uniform growth",
       "source": "spec.toml [[expansion]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven",
+      "rule": "spec/profile",
+      "state": "PASS",
+      "measured": "heats 2.28 C/s at the steepest (over 10 s) (4 mm/s; zones 732-1043, 1043-1229, 1229-1540 at 230, 190, 280 C; board 2.96 kg/m2 (62 g, volume x density of fr4) x cp 1100 (FR4 laminate, typical 1.1 J/g K (published range about 0.95-1.2); bare board, no parts), h 25 per side x 2 (estimate: radiation linearised 4 e sigma T^3 at about 180 C, e 0.9 (19) + still-air convection (about 5); fit it on the heat-test rig); lumped board model)",
+      "limit": "<= 3 C/s (typical SAC305 paste profile (IPC/JEDEC J-STD-020 style limits as paste makers publish them); confirm on the chosen paste's datasheet), lumped board model",
+      "source": "spec.toml [[profile]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven",
+      "rule": "spec/profile",
+      "state": "PASS",
+      "measured": "78 s between 150 and 200 C before melting (4 mm/s; zones 732-1043, 1043-1229, 1229-1540 at 230, 190, 280 C; board 2.96 kg/m2 (62 g, volume x density of fr4) x cp 1100 (FR4 laminate, typical 1.1 J/g K (published range about 0.95-1.2); bare board, no parts), h 25 per side x 2 (estimate: radiation linearised 4 e sigma T^3 at about 180 C, e 0.9 (19) + still-air convection (about 5); fit it on the heat-test rig); lumped board model)",
+      "limit": "60-120 s (typical SAC305 paste profile (IPC/JEDEC J-STD-020 style limits as paste makers publish them); confirm on the chosen paste's datasheet), lumped board model",
+      "source": "spec.toml [[profile]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven",
+      "rule": "spec/profile",
+      "state": "PASS",
+      "measured": "56 s above 217 C (4 mm/s; zones 732-1043, 1043-1229, 1229-1540 at 230, 190, 280 C; board 2.96 kg/m2 (62 g, volume x density of fr4) x cp 1100 (FR4 laminate, typical 1.1 J/g K (published range about 0.95-1.2); bare board, no parts), h 25 per side x 2 (estimate: radiation linearised 4 e sigma T^3 at about 180 C, e 0.9 (19) + still-air convection (about 5); fit it on the heat-test rig); lumped board model)",
+      "limit": "30-90 s (typical SAC305 paste profile (IPC/JEDEC J-STD-020 style limits as paste makers publish them); confirm on the chosen paste's datasheet), lumped board model",
+      "source": "spec.toml [[profile]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven",
+      "rule": "spec/profile",
+      "state": "PASS",
+      "measured": "peaks at 240.6 C (4 mm/s; zones 732-1043, 1043-1229, 1229-1540 at 230, 190, 280 C; board 2.96 kg/m2 (62 g, volume x density of fr4) x cp 1100 (FR4 laminate, typical 1.1 J/g K (published range about 0.95-1.2); bare board, no parts), h 25 per side x 2 (estimate: radiation linearised 4 e sigma T^3 at about 180 C, e 0.9 (19) + still-air convection (about 5); fit it on the heat-test rig); lumped board model)",
+      "limit": "235-250 C (typical SAC305 paste profile (IPC/JEDEC J-STD-020 style limits as paste makers publish them); confirm on the chosen paste's datasheet), lumped board model",
+      "source": "spec.toml [[profile]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven",
+      "rule": "spec/profile",
+      "state": "PASS",
+      "measured": "cools 2.50 C/s at the steepest (over 10 s) (4 mm/s; zones 732-1043, 1043-1229, 1229-1540 at 230, 190, 280 C; board 2.96 kg/m2 (62 g, volume x density of fr4) x cp 1100 (FR4 laminate, typical 1.1 J/g K (published range about 0.95-1.2); bare board, no parts), h 25 per side x 2 (estimate: radiation linearised 4 e sigma T^3 at about 180 C, e 0.9 (19) + still-air convection (about 5); fit it on the heat-test rig); lumped board model)",
+      "limit": "<= 6 C/s (typical SAC305 paste profile (IPC/JEDEC J-STD-020 style limits as paste makers publish them); confirm on the chosen paste's datasheet), lumped board model",
+      "source": "spec.toml [[profile]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven",
+      "rule": "spec/profile",
+      "state": "PASS",
+      "measured": "every limit holds at 3.5-4.25 mm/s; set 4",
+      "limit": "the belt speed within that band, lumped board model",
+      "source": "spec.toml [[profile]] #1",
       "check": "spec",
       "artifacts": []
     },
@@ -1966,9 +2066,9 @@
     "parts_built": 5,
     "parts_failed": 0,
     "checks_run": 26,
-    "rows": 181,
+    "rows": 191,
     "by_state": {
-      "PASS": 146,
+      "PASS": 156,
       "N/A": 11,
       "UNCHECKED": 24
     },
@@ -2005,7 +2105,7 @@
         "PASS": 2
       },
       "spec": {
-        "PASS": 10,
+        "PASS": 20,
         "UNCHECKED": 2
       },
       "provenance": {
@@ -2015,5 +2115,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T19:31:36Z"
+  "written_utc": "2026-11-29T22:44:03Z"
 }
