@@ -7,10 +7,10 @@ The rule for this project (Juan, 2026-11-26): see what everyone else made and mi
 | Pick-and-place | LumenPnP v4, Opulo, `src/assembly.FCStd` at github.com/opulo-inc/lumenpnp | CERN-OHL-W v2 | `bought/pnp_v4.step`, Opulo's own geometry, read by `tools/fcstd_read.py` |
 | Its conveyor | Deltaprintr's Rapid Star PCB conveyor, `Mechanics/Machine Assembly v27.step` at github.com/Deltaprintr/Rapid-Star (two `Conveyer` sub-assemblies: 2020 x 640 rail, N20 drive, 4 mm flat belt, 5 pulleys, guide, hoods, servo gripper, limit switch, stop solenoid) | CC BY-NC-SA 4.0, and Deltaprintr's permission (Juan, 2026-11-27) | `bought/pnp_conveyor.step`, 40 bodies, moved only (fasteners and corner brackets left out) |
 | Conveyor rail blocks | any 20 x 20 x 23 block, one under each rail end | | `rail_blocks` in `assembly.py`, from `bought/riser.py` |
-| Reflow oven | NeoDen IN6 user manual: s2 outline (1020 x 507 x 350, 260 wide, 30 clear, left to right); side profile, belt and end pockets measured off its s3.1 front photo and its entrance photo, scaled to the outline | manual and photos | `bought/reflow_oven.py` |
-| Line height | the LumenPnP on its own feet, Rapid Star's belts on 23 mm blocks: board 180.1 above the bench | both CADs | `LINE_Z` in `assembly.py` |
+| Reflow oven | TPR Trading 卓上リフロー炉 USTR-1210-NETIII, its catalog (tpr-trading.co.jp `rifufo-catalog.pdf`): outline drawing 1700 x 720 (+40) x 540, hood 1180 x 590, heating 930 x 220, 200 mesh, pass line about 340; the rest measured off the outline drawing, side view and photo (v0.4; until then the NeoDen IN6, from photos) | maker's catalog | `bought/reflow_oven.py` |
+| Line height | the oven's pass line, about 340 above the bench (TPR catalog) | catalog | `LINE_Z` in `assembly.py` |
 | Hand-over between modules | SMEMA 1.2 (front rail fixed, gap at most 9.5 mm, edge-carried) | standard | `spec.toml` holds the gap |
-| Oven stand | any 114.1 block, so the IN6's belt (66 above its bottom) meets the board (NeoDen stands the IN6 on a pedestal, manual s3.3) | | `bought/riser.py`, a box |
+| Pick-and-place stand | any 159.9 block or shelf, 640 x 660, under the LumenPnP's legs, so its board on Rapid Star's belts meets the oven's 340 | | `pnp_stand`, from `bought/riser.py` |
 
 "LumenPnP is (c) by Opulo. This notice must be included in any distributions of this project or derivative works."
 Rapid Star conveyor by Deltaprintr (deltaprintr.com), CC BY-NC-SA 4.0, used with Deltaprintr's permission. Its
@@ -44,22 +44,26 @@ sources, licences, what was changed and each file's sha256.
   permission, so the belts reach within 8.0 of the oven's roller (see open item 1).
 - **Front limit switch, slid 5 mm:** lifted, the front rail's switch board reaches the LumenPnP's upper left side
   extrusion. It bolts to the rail's T-slot, so it slides along the rail to clear it by 1 mm.
-- **Line height:** the LumenPnP stands on the bench as Opulo built it. Its board sits 180.1 above the bench.
-  The IN6's belt is 66 above its own bottom, so the oven goes on a 114.1 block. (v0 had used the 300 mm belt
-  height of a different oven and put the PnP on a 158 mm shelf.)
+- **Oven, swapped (v0.4, Juan 2026-11-29):** the NeoDen IN6 had no drawing, only photos. TPR's tabletop oven is
+  the only small conveyor oven found with a dimensioned drawing (see open item 2), so it replaces it. TPR's
+  oven is 1700 long, 210 kg and needs three-phase 200 V at 12 kW.
+- **Line height:** the oven stands on its feet; its pass line is about 340 above the bench. The LumenPnP's board on
+  its own feet is 180.1 up, so it stands on a 159.9 block. (v0.3 had it on its feet and the IN6 on a 114.1 block.)
 
 ## Open, before anything is built
 
 1. **How the board crosses to the oven:**
-   - The LumenPnP's right Y motor sticks out to x 641.8, 42 mm past the frame, at 194 to 265 above the bench.
-     The oven's end cap reaches that height, so the oven stands 3.2 clear of the motor.
-   - Rapid Star's rails are 640 long, 40 more than the LumenPnP's frame, so they reach past the motor into the
-     oven's entry pocket. Their guide plates ran 9.1 past the belts, which kept the belts 10.2 from the IN6's end
-     roller, over SMEMA's 9.5. With Deltaprintr's permission each guide is cut 2.2 mm short at the oven end. Now the
-     belts end **8.0 from the roller** and the guides 1.05 short of it. The roller's place is photo-measured
-     (+-8 mm), so measure a real IN6 before cutting the guides.
+   - The LumenPnP's right Y motor sticks out to x 641.8, 42 mm past the frame, now 354 to 425 above the bench.
+     The oven's end is at x 657; the nearest LumenPnP part is 31.8 from the oven (kernel-measured).
+   - Rapid Star's rails are 640 long, 40 more than the LumenPnP's frame. Their guide plates ran 9.1 past the
+     belts; with Deltaprintr's permission each is cut 2.2 mm short at the oven end. The oven's end stands 1.05
+     past the guides, so the belts end **8.0 from its end roller**. TPR's mesh runs right out to the base's end,
+     over a roller about 12 in radius (measured off the photo, +-5), in a channel along the base top. The guides
+     (143.9 apart) would fit in that 230 channel, so with the real oven the belts could probably reach closer.
    - The board is driven: each rail's N20 turns its belt, as Rapid Star does it.
-2. **IN6 belt height and pockets:** measured off photos, to about +-8 mm. Measure a real one.
+   - TPR's oven has no SMEMA connector in its catalog; the hand-over signals still need sorting (open item 7).
+2. **Oven geometry:** TPR's outline is dimensioned, but its pass line is "about 340", and the roller, channel,
+   feet and hood slopes are measured off a scanned drawing (+-10). Ask TPR for a DXF or measure one. Earlier:
    Searched 2026-11-28 for a better oven model. None found:
    - no open-source conveyor reflow oven (every open oven is a toaster-oven or hot-plate build);
    - no NeoDen, Puhui/Charmhigh T-960 or GF-12HT CAD on GrabCAD, 3D Warehouse or Printables (GrabCAD blocks
@@ -80,7 +84,7 @@ sources, licences, what was changed and each file's sha256.
    - Patent CN221676042U shows a small mesh-belt oven's layout (three conveyor sections, insulated lift gates), with
      no dimensions.
    - Industrial ovens' conveyor height is 900 +-20 (Suneast, JT). That height is for floor machines, not for us.
-   Next: ask NeoDen for a STEP or outline drawing, or measure one.
+   Juan chose TPR's oven on 2026-11-29 (v0.4).
 3. **LumenPnP Z reach and head clearance:** the board on the belts sits at z 80.1 in the LumenPnP's frame,
    about 29 mm higher than on Opulo's own board supports (z 51.4). The nozzles reach it more easily. The head, the cameras and the
    hoods (1.4 above the board) must still clear each other at travel height, and the top camera refocused.
