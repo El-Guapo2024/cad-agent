@@ -4,6 +4,7 @@
 - the mesh: 220 wide (TPR's) and 4 thick. Balanced weave suits plain drums: it is friction-driven and stainless takes
   far more heat than 260 C (Ashworth). Flat-flex belts need sprockets of 70 mm or more (Ashworth, Wire Belt), too big;
 - two drums, 50 across, at belt height at each end, outside the hot box; the drum's top carries the belt's top run;
+  crowned about 1 mm (drawn straight) so the mesh centres itself, with edge guides (oven_guides) to stop it wandering;
 - two idlers, 30 across, just outside the hot box, that drop the return run under it;
 - two 6 mm stainless rods under the mesh inside the hot box, so it doesn't sag (Puhui's T-960 has centre support
   bars under its mesh for the same reason);

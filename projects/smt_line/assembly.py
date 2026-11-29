@@ -72,11 +72,13 @@ ALLOW_CONTACT = {
     "oven_chamber|oven_heaters",# the heaters' clips on the liner
     "oven_belt|oven_chamber",   # the support rods end on the hot box's end walls
     "oven_chamber|oven_exhaust",# the duct collars' flanges on the roof
+    "oven_frame|oven_guides",   # the edge guides' feet on the bearing rails
+    "oven_belt|oven_bridge",    # the entry bridge's feet under the entry drum's pillow blocks' screws
 }
 
 MECHANISM = {"static": {"pnp_v4": "a whole machine, its own CAD; its axes are Opulo's",
                         "pnp_conveyor": "Rapid Star's belts, driven by their N20s; drawn still",
-                        "oven_frame": "a frame", "oven_chamber": "a box", "oven_heaters": "heaters", "oven_exhaust": "duct collars", "oven_belt": "the oven belt, driven by its NEMA 17; drawn still",
+                        "oven_frame": "a frame", "oven_chamber": "a box", "oven_heaters": "heaters", "oven_exhaust": "duct collars", "oven_bridge": "a fixed plate", "oven_guides": "fixed guides", "oven_belt": "the oven belt, driven by its NEMA 17; drawn still",
                         "rail_blocks": "blocks"}}
 
 
@@ -117,5 +119,7 @@ def parts():
                         + sum((Pos(OVEN_X + x, LANE_MID, LINE_Z - 20.0) * Rot(180, 0, 0) * b("oven_heater") for x in ZONES_X),
                               start=Part()),
         "oven_belt": Pos(OVEN_X, LANE_MID, LINE_Z) * b("oven_belt"),
+        "oven_bridge": Pos(OVEN_X, LANE_MID, LINE_Z) * b("oven_bridge"),
+        "oven_guides": Pos(OVEN_X, LANE_MID, LINE_Z) * b("oven_guides"),
         "board_oven": Pos(OVEN_X + 300.0, LANE_MID - 70.0, LINE_Z) * b("board"),
     }

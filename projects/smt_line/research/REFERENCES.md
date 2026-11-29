@@ -58,7 +58,9 @@ sources, licences, what was changed and each file's sha256.
   since 6063 extrusion loses strength above about 150-200 C. Research behind the part choices (2026-11-29):
   - heaters: Omega CRB00020 is the only 120 V 245 x 60 emitter found; the 300 W ones are 230 V only;
   - v0.7 CAD (2026-11-29): zone baffles in the hot box, two 50 mm exhaust collars on its roof, and a belt take-up
-    (exit idler in slotted plates, 0-8 mm); the return run raised 10 to leave the take-up room. Electronics: bought
+    (exit idler in slotted plates, 0-8 mm); the return run raised 10 to leave the take-up room. An entry bridge
+    (1 mm stainless dead plate over the entry drum's curve: boards of 45 or longer hand over, was about 80) and
+    belt edge guides at both ends, with crowned drums. Electronics: bought
     pre-made (Juan: "just worry about the CAD"), not drawn beyond their space;
   - v0.7 (2026-11-29): Juan will use his garage 240 V dryer outlet, so the heaters are now the common 230 V
     245 x 60 emitters (650 W), wired L1-L2: about 4.25 kW / 17.7 A at 240 V, under a 30 A circuit's 24 A continuous;

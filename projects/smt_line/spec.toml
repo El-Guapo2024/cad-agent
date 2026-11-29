@@ -19,3 +19,9 @@ min_mm = 1.0
 a = "pnp_v4"
 b = "oven_belt"
 min_mm = 1.0
+
+[[clearance]]                # the entry bridge starts just past the conveyor's guide ends (SMEMA: at most 9.5 between)
+a = "pnp_conveyor"
+b = "oven_bridge"
+min_mm = 1.0
+max_mm = 9.5

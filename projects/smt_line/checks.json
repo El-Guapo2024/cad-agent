@@ -82,7 +82,7 @@
       },
       "material": "aluminium",
       "process": "laser_cut",
-      "build_s": 0.033,
+      "build_s": 0.021,
       "bbox_mm": [
         36.0,
         4.0,
@@ -127,7 +127,7 @@
       "part": "assembly",
       "view": "iso",
       "path": "out/assembly_iso.png",
-      "triangles": 2680150
+      "triangles": 2680362
     }
   ],
   "rows": [
@@ -592,6 +592,16 @@
       "artifacts": []
     },
     {
+      "subject": "board_oven vs oven_bridge",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 283.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "board_oven vs oven_chamber",
       "rule": "clearance",
       "state": "PASS",
@@ -616,6 +626,16 @@
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 129.692 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven vs oven_guides",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 235.771 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -672,6 +692,16 @@
       "artifacts": []
     },
     {
+      "subject": "board_pnp vs oven_bridge",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 277.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "board_pnp vs oven_chamber",
       "rule": "clearance",
       "state": "PASS",
@@ -696,6 +726,16 @@
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 304.933 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_pnp vs oven_guides",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 314.808 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -742,6 +782,16 @@
       "artifacts": []
     },
     {
+      "subject": "oven_belt vs oven_bridge",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_belt vs oven_chamber",
       "rule": "clearance",
       "state": "PASS",
@@ -766,6 +816,16 @@
       "rule": "clearance",
       "state": "PASS",
       "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt vs oven_guides",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 1.500 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -812,6 +872,86 @@
       "artifacts": []
     },
     {
+      "subject": "oven_bridge vs oven_chamber",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 59.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_bridge vs oven_exhaust",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 173.684 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_bridge vs oven_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 28.001 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_bridge vs oven_guides",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 19.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_bridge vs oven_heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 247.032 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_bridge vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 1.050 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_bridge vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 38.330 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_bridge vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 59.004 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_chamber vs oven_exhaust",
       "rule": "clearance",
       "state": "PASS",
@@ -826,6 +966,16 @@
       "rule": "clearance",
       "state": "PASS",
       "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber vs oven_guides",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 8.000 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -882,6 +1032,16 @@
       "artifacts": []
     },
     {
+      "subject": "oven_exhaust vs oven_guides",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 164.604 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_exhaust vs oven_heaters",
       "rule": "clearance",
       "state": "PASS",
@@ -922,6 +1082,16 @@
       "artifacts": []
     },
     {
+      "subject": "oven_frame vs oven_guides",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 0.001 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_frame vs oven_heaters",
       "rule": "clearance",
       "state": "PASS",
@@ -956,6 +1126,46 @@
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 108.144 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_guides vs oven_heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 196.367 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_guides vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 47.295 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_guides vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 70.021 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_guides vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 94.215 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -1045,7 +1255,7 @@
       "subject": "assembly",
       "rule": "ground plane",
       "state": "PASS",
-      "measured": "2 bodies on the plane, 8 above it, none below",
+      "measured": "2 bodies on the plane, 10 above it, none below",
       "limit": "nothing below the lowest contact",
       "source": "the lowest plane is taken as the ground, so nothing can be below it by construction; this row records the split",
       "check": "stance",
@@ -1055,7 +1265,7 @@
       "subject": "assembly",
       "rule": "centre of mass",
       "state": "UNCHECKED",
-      "measured": "no mass for 9 of 10 bodies: board_oven (bought part 'board' declares no mass_g with a mass_source); board_pnp (bought part 'board' declares no mass_g with a mass_source); oven_belt (bought part 'oven_belt' declares no mass_g with a mass_source); oven_chamber (bought part 'oven_chamber' declares no mass_g with a mass_source); oven_frame (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); oven_heaters (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); pnp_conveyor (bought part 'pnp_conveyor' declares no mass_g with a mass_source); pnp_v4 (bought part 'pnp_v4' declares no mass_g with a mass_source); rail_blocks (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
+      "measured": "no mass for 9 of 12 bodies: board_oven (bought part 'board' declares no mass_g with a mass_source); board_pnp (bought part 'board' declares no mass_g with a mass_source); oven_belt (bought part 'oven_belt' declares no mass_g with a mass_source); oven_chamber (bought part 'oven_chamber' declares no mass_g with a mass_source); oven_frame (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); oven_heaters (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); pnp_conveyor (bought part 'pnp_conveyor' declares no mass_g with a mass_source); pnp_v4 (bought part 'pnp_v4' declares no mass_g with a mass_source); rail_blocks (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
       "limit": "every body's mass known",
       "source": "made: volume x density of its MATERIAL; bought: declared mass_g with a mass_source; a stock body has none",
       "check": "com",
@@ -1102,6 +1312,16 @@
       "artifacts": []
     },
     {
+      "subject": "pnp_conveyor|oven_bridge",
+      "rule": "spec/clearance",
+      "state": "PASS",
+      "measured": "1.050 mm",
+      "limit": ">= 1 mm, <= 9.5 mm",
+      "source": "spec.toml [[clearance]] #4",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
       "subject": "board",
       "rule": "source",
       "state": "PASS",
@@ -1122,6 +1342,16 @@
       "artifacts": []
     },
     {
+      "subject": "oven_bridge",
+      "rule": "source",
+      "state": "UNCHECKED",
+      "measured": "declared unconfirmed: our design: a dead plate, the usual transfer between two conveyors; sized from the belt and drum (oven_belt)",
+      "limit": "measured on the real part",
+      "source": "confirm with callipers on arrival, then set VERIFIED",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
       "subject": "oven_chamber",
       "rule": "source",
       "state": "UNCHECKED",
@@ -1136,6 +1366,16 @@
       "rule": "source",
       "state": "UNCHECKED",
       "measured": "declared unconfirmed: stock 2 in steel duct collar with flange (HVAC start collar class)",
+      "limit": "measured on the real part",
+      "source": "confirm with callipers on arrival, then set VERIFIED",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_guides",
+      "rule": "source",
+      "state": "UNCHECKED",
+      "measured": "declared unconfirmed: our design: side guides as used on wire-mesh conveyor belts; placed from the belt, drums and frame",
       "limit": "measured on the real part",
       "source": "confirm with callipers on arrival, then set VERIFIED",
       "check": "provenance",
@@ -1216,11 +1456,11 @@
     "parts_built": 5,
     "parts_failed": 0,
     "checks_run": 26,
-    "rows": 106,
+    "rows": 130,
     "by_state": {
-      "PASS": 77,
+      "PASS": 99,
       "N/A": 11,
-      "UNCHECKED": 18
+      "UNCHECKED": 20
     },
     "by_check": {
       "geometry": {
@@ -1236,7 +1476,7 @@
         "N/A": 1
       },
       "fit": {
-        "PASS": 45
+        "PASS": 66
       },
       "sweep": {
         "N/A": 1
@@ -1248,14 +1488,14 @@
         "UNCHECKED": 1
       },
       "spec": {
-        "PASS": 4
+        "PASS": 5
       },
       "provenance": {
         "PASS": 4,
-        "UNCHECKED": 7
+        "UNCHECKED": 9
       }
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T04:56:56Z"
+  "written_utc": "2026-11-29T05:21:44Z"
 }
