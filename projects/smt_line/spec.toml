@@ -1,7 +1,7 @@
 # The line, as the kernel can measure it.
 
-[envelope]                   # two modules on a 2.5 m bench (the TPR oven is 1700 long)
-max_mm = [2450, 820, 580]
+[envelope]                   # two modules on a 1.8 m bench
+max_mm = [1800, 820, 420]
 
 [[clearance]]                # SMEMA 1.2: at most 9.5 between modules. The nearest is the conveyor's guide ends to the
                              # oven's end (1.05); the belts end 8.0 from the roller, which this does not measure
@@ -10,12 +10,7 @@ b = "reflow_oven"
 min_mm = 1.0
 max_mm = 9.5
 
-[[clearance]]                # the oven stands clear of the pick-and-place and its stand
+[[clearance]]                # the oven stands clear of the pick-and-place
 a = "pnp_v4"
-b = "reflow_oven"
-min_mm = 1.0
-
-[[clearance]]
-a = "pnp_stand"
 b = "reflow_oven"
 min_mm = 1.0

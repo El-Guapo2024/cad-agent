@@ -15,16 +15,16 @@
                 rails straight on its own side extrusions, 640 apart; the LumenPnP's are 600 apart, which puts the
                 guide's low lobe (it carries the lower pulleys, 21.6 below the rail) on the right one. The blocks
                 lift it 1.4 clear without changing the guide.
-  reflow_oven   TPR Trading's tabletop conveyor oven USTR-1210-NETIII, drawn from its maker's catalog: its outline
-                drawing, side view and spec table (bought/reflow_oven.py). Until v0.3.2 this was the NeoDen IN6,
-                drawn from photos; no IN6 drawing exists.
-  pnp_stand     any block or shelf that lifts the pick-and-place so its board meets the oven's pass line.
+  reflow_oven   a compact version of TPR Trading's tabletop conveyor oven USTR-1210-NETIII, which is drawn from its
+                maker's catalog (bought/reflow_oven.py). Shrunk for this line (Juan, 2026-11-29): 3 heaters a side
+                instead of 5, a 60 entry bed instead of 319, and its pass line at the LumenPnP's board height
+                instead of 340. Until v0.3.2 this was the NeoDen IN6, drawn from photos.
   board_*       a board on the conveyor's belts, and one in the oven.
 
 SMEMA 1.2 sets how modules hand a board over: the front rail fixed (here, the conveyor's front rail),
 boards edge-carried, the gap between modules at most 9.5 mm. Its floor height (940-965) is for
-floor-standing machines. On a bench, the oven stands on its own feet; its catalog gives its pass line as about
-340 (LINE_Z). The LumenPnP on its own feet has its board 180.1 up, so it stands on a 159.9 block (PNP_STAND).
+floor-standing machines. On a bench, the LumenPnP stands on its own feet as Opulo built it, which puts its board
+180.1 above the bench (LINE_Z). The compact oven's pass line is set to that.
 
 Frame: the bench top at z 0; x and y are the pick-and-place's own (x across it, y front to back), so its
 parts read the same numbers as in Opulo's CAD.
@@ -41,16 +41,15 @@ SLUG = "smt_line"
 
 BELT_Z = 80.067436      # the conveyor belts' top in the pick-and-place frame, as borrow.py prints it
 FOOT_Z = -100.011092377    # the bottoms of the LumenPnP's front leg extensions, from their faces (the back ones are 0.11 higher)
-LINE_Z = 340.0                           # the oven's pass line, "about 340" in its catalog: board bottom above the bench
-PNP_STAND = LINE_Z - BELT_Z + FOOT_Z     # 159.92: the block under the pick-and-place's legs
-PNP_Z = PNP_STAND - FOOT_Z               # the pick-and-place's frame above the bench
-PNP_LEGS = (-11.6, 611.5, -85.1, 567.7)  # its four legs' extent, x0 x1 y0 y1, from pnp_v4.step
+PNP_Z = -FOOT_Z                          # the pick-and-place stands on the bench
+LINE_Z = PNP_Z + BELT_Z                  # 180.08: board bottom above the bench, and the oven's pass line
+OVEN = {"zones": 3, "entry": 60.0}       # the compact oven: 3 heaters a side, a 60 entry bed (TPR: 5 and 319)
 OVEN_X = 657.0                           # the oven's entry end: its end roller's front; 1.05 past the guides
 
 GUIDE_END_X = 655.95    # the guides' far end, cut short there (borrow.py RS_GUIDE_END_X): 1.05 from the oven's end (OVEN_X)
 BELT_END_X = 649.0      # the belts' far end (borrow.py RS_BELT_END_X): 8.0 from the roller, inside SMEMA's 9.5
 SMEMA_GAP = 9.5         # SMEMA 1.2: the most a board may jump between modules
-PNP_MOTOR_X = 641.8     # the LumenPnP's right Y motor sticks out to here, 354-425 above the bench
+PNP_MOTOR_X = 641.8     # the LumenPnP's right Y motor sticks out to here, 194-265 above the bench
 LANE_Y = (270.6, 414.5) # between the two guides
 LANE_MID = sum(LANE_Y) / 2
 RAILS_Y = (LANE_Y[0] - 11.5, LANE_Y[1] + 11.5)   # each 2020 rail's middle: 1.5 to 21.5 outside its guide's face
@@ -63,7 +62,6 @@ CLEARANCE = {}
 ALLOW_CONTACT = {
     "pnp_v4|rail_blocks",       # the blocks stand on the side extrusions
     "pnp_conveyor|rail_blocks", # the rails stand on the blocks
-    "pnp_stand|pnp_v4",         # the pick-and-place stands on it
     "board_pnp|pnp_conveyor",   # on the belts
     "board_oven|reflow_oven",   # on the belt
 }
@@ -71,7 +69,7 @@ ALLOW_CONTACT = {
 MECHANISM = {"static": {"pnp_v4": "a whole machine, its own CAD; its axes are Opulo's",
                         "pnp_conveyor": "Rapid Star's belts, driven by their N20s; drawn still",
                         "reflow_oven": "a bought oven; its belt is its own",
-                        "pnp_stand": "a stand", "rail_blocks": "blocks"}}
+                        "rail_blocks": "blocks"}}
 
 
 def parts():
@@ -83,8 +81,6 @@ def parts():
         "rail_blocks": sum((Pos(x, y, PNP_Z + EXTRUSION_TOP + RS_LIFT) * b("riser", length=20.0, depth=20.0, height=RS_LIFT - 0.001)
                             for x in EXTRUSIONS_X for y in RAILS_Y), start=Part()),
         "board_pnp": Pos(230.0, LANE_Y[0] + 2.0, LINE_Z) * b("board"),
-        "pnp_stand": Pos((PNP_LEGS[0] + PNP_LEGS[1]) / 2, (PNP_LEGS[2] + PNP_LEGS[3]) / 2, PNP_STAND)
-                     * b("riser", length=640.0, depth=660.0, height=PNP_STAND),
-        "reflow_oven": Pos(OVEN_X, LANE_MID, 0) * b("reflow_oven", pass_z=LINE_Z),
+        "reflow_oven": Pos(OVEN_X, LANE_MID, 0) * b("reflow_oven", pass_z=LINE_Z, **OVEN),
         "board_oven": Pos(OVEN_X + 800.0, LANE_MID - 70.0, LINE_Z) * b("board"),
     }
