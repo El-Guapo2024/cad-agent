@@ -76,8 +76,8 @@ def solve(shape, outside_faces, t_in: float, t_amb: float, k_w_mk: float, h_w_m2
             n for n, p in (("gmsh", gmsh), ("ccx", ccx)) if not p) + " not found")
     with tempfile.TemporaryDirectory(prefix="cad_heat_") as tmp:
         d = Path(tmp)
-        from build123d import export_step
-        export_step(shape, str(d / "body.step"))
+        from .export import write_step
+        write_step(shape, d / "body.step")
         r = subprocess.run([gmsh, str(d / "body.step"), "-3", "-order", "1", "-clmax", f"{mesh_mm:g}",
                             "-clmin", f"{min(mesh_mm, 0.5):g}", "-format", "inp", "-o", str(d / "mesh.inp"),
                             "-setnumber", "Mesh.SaveAll", "1", "-setnumber", "General.Terminal", "0"],
