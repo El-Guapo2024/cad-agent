@@ -39,13 +39,38 @@ jobs:
           python -m venv .venv
           .venv/bin/pip install -e ".[dev,embree]"
 
+      # smt_line borrows two whole machines as STEP files (140 and 48 MB) that are not in git (.gitignore). They are
+      # rebuilt here from the open sources at the commits their sidecars pin (projects/smt_line/research/borrow.py
+      # --check, which fails if the bytes differ from the sidecars' sha256), and cached by those sidecars.
+      - name: Borrowed STEPs (cache)
+        if: matrix.slug == 'smt_line'
+        id: borrowed
+        uses: actions/cache@v4
+        with:
+          path: projects/smt_line/bought/pnp_*.step
+          key: borrowed-${{ hashFiles('projects/smt_line/bought/pnp_*.json') }}
+
+      - name: Borrowed STEPs (rebuild from the open sources)
+        if: matrix.slug == 'smt_line' && steps.borrowed.outputs.cache-hit != 'true'
+        run: |
+          pin() { python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['upstream_commit'])" "$1"; }
+          fetch() {   # repo url, commit, dir, sparse paths...
+            git init -q "$3"; git -C "$3" remote add origin "$1"
+            [ $# -gt 3 ] && git -C "$3" sparse-checkout set "${@:4}"
+            git -C "$3" fetch -q --depth 1 --filter=blob:none origin "$2"; git -C "$3" checkout -q FETCH_HEAD
+          }
+          fetch https://github.com/opulo-inc/lumenpnp.git "$(pin projects/smt_line/bought/pnp_v4.json)" "$RUNNER_TEMP/lumenpnp" src
+          fetch https://github.com/Deltaprintr/Rapid-Star.git "$(pin projects/smt_line/bought/pnp_conveyor.json)" "$RUNNER_TEMP/rapid-star" Mechanics
+          .venv/bin/python -I projects/smt_line/research/borrow.py "$RUNNER_TEMP/lumenpnp" "$RUNNER_TEMP/rapid-star" --check 2>&1 \
+            | grep -v "not written with this version of the topology"
+          exit ${PIPESTATUS[0]}
+
       - name: cad verify ${{ matrix.slug }}
         env:
           CAD_WARM: "0"
           CAD_RENDER_BACKEND: numpy
         run: |
-          # smt_line borrows two whole machines as STEP files (140 and 48 MB) that are not in git (.gitignore;
-          # rebuilt locally by projects/smt_line/research/borrow.py); without them its assembly cannot load
+          # a project whose borrowed STEPs could not be had (no rebuild step for it) says so rather than failing
           missing=$(for f in pnp_v4 pnp_conveyor; do [ -f "projects/${{ matrix.slug }}/bought/$f.json" ] && \
                     [ ! -f "projects/${{ matrix.slug }}/bought/$f.step" ] && echo "$f.step"; done | xargs)
           if [ -n "$missing" ]; then

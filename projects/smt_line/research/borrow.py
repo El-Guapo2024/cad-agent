@@ -1,6 +1,12 @@
 """Bring the two borrowed designs into projects/smt_line/bought/ as STEP files, from the open sources themselves.
 
-    .venv/bin/python -I projects/smt_line/research/borrow.py <lumenpnp clone> <Rapid-Star clone>
+    .venv/bin/python -I projects/smt_line/research/borrow.py <lumenpnp clone> <Rapid-Star clone> [--check]
+
+Each clone must be at the commit its sidecar names (`upstream_commit`; LUMENPNP_COMMIT and RAPID_STAR_COMMIT below
+when written afresh). The STEPs are written by cad_agent.export.write_step, which gives the same bytes for the same
+shape in any process, so the sha256 in each sidecar holds wherever this is run. `--check` (what CI runs, where the
+STEPs are not in git) writes the STEPs and compares them with the sidecars' sha256 instead of rewriting the sidecars,
+and exits 1 when they differ.
 
   pnp_v4.step       the LumenPnP v4 (Opulo, CERN-OHL-W v2), src/assembly.FCStd at github.com/opulo-inc/lumenpnp,
                     in its own frame (x across, y front to back, z up; the lower side extrusions' tops at z 40).
@@ -36,13 +42,22 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT))
 from fcstd_read import Doc, bbox, resolve, world          # noqa: E402
 
 from OCP.gp import gp_Trsf, gp_Vec                          # noqa: E402
 from OCP.TopLoc import TopLoc_Location              # noqa: E402
-from build123d import Compound, Shape, export_step  # noqa: E402
+from build123d import Compound, Shape  # noqa: E402
+
+from cad_agent.export import write_step  # noqa: E402
 
 BOUGHT = HERE.parent / "bought"
+
+# the upstream commits the STEPs were built from (github.com/opulo-inc/lumenpnp, github.com/Deltaprintr/Rapid-Star)
+LUMENPNP_COMMIT = "64cf68d5b7980f095ef11913065e7f45a1e3e447"
+RAPID_STAR_COMMIT = "e7688a09e362e54c97f327699d527f8a4519a147"
+CHECK = False            # set by --check
+MISMATCH = []
 
 DROP = re.compile(r"screw|nut|washer|bhcs|shcs|clip|belt|tube|tee|union|cable|strip-feeder|board-support|t-nut|"
                   r"^Body0(0[89]|1\d|20)$|^Body001$|mobo", re.I)
@@ -151,15 +166,39 @@ def flat_tops(s):
     return [z for z, _, o in planes(s, "Z") if o > 0]
 
 
+def commit_of(clone) -> str | None:
+    head = Path(clone) / ".git" / "HEAD"
+    try:
+        import subprocess
+        return subprocess.run(["git", "-C", str(clone), "rev-parse", "HEAD"], capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except Exception:
+        return head.read_text().strip() if head.exists() else None
+
+
 def write(name, shapes, sidecar):
     p = BOUGHT / f"{name}.step"
-    export_step(Compound([Shape(s) for s in shapes]), str(p))
-    sidecar["sha256"] = hashlib.sha256(p.read_bytes()).hexdigest()
-    p.with_suffix(".json").write_text(json.dumps(sidecar, indent=1) + "\n")
+    write_step(Compound([Shape(s) for s in shapes]), p)
+    sha = hashlib.sha256(p.read_bytes()).hexdigest()
+    side = p.with_suffix(".json")
+    if CHECK:
+        pinned = json.loads(side.read_text()).get("sha256")
+        ok = pinned == sha
+        print(f"{p.name}: {len(shapes)} bodies, sha256 {sha[:12]} {'matches' if ok else 'DIFFERS from'} the sidecar's "
+              f"{(pinned or 'none')[:12]}")
+        if not ok:
+            MISMATCH.append(p.name)
+        return
+    sidecar["sha256"] = sha
+    side.write_text(json.dumps(sidecar, indent=1) + "\n")
     print(f"wrote {p.name}: {len(shapes)} bodies, {p.stat().st_size / 1e6:.1f} MB")
 
 
 def main(lumen, rs):
+    for clone, want in ((lumen, LUMENPNP_COMMIT), (rs, RAPID_STAR_COMMIT)):
+        got = commit_of(clone)
+        if got != want:
+            print(f"warning: {clone} is at {got}, not {want}; the STEP will not match its sidecar")
     pnp = [(lab, s) for lab, s in bodies(Path(lumen) / "src" / "assembly.FCStd") if not DROP.search(lab)]
     keep = [s for _, s in pnp]
     frame = dict(pnp)
@@ -167,7 +206,7 @@ def main(lumen, rs):
         "source": "https://github.com/opulo-inc/lumenpnp src/assembly.FCStd (LumenPnP v4), read by tools/fcstd_read.py",
         "vendor": "Opulo (open hardware)", "licence": "CERN-OHL-W-2.0",
         "notice": "LumenPnP is (c) by Opulo. This notice must be included in any distributions of this project or derivative works.",
-        "verified": True, "geometry": "exact",
+        "verified": True, "geometry": "exact", "upstream_commit": LUMENPNP_COMMIT,
         "changes": "fasteners, belts, cables, strip feeders, board holder, the motherboard (inside the control box) and the two rear staging plates left out"})
 
     convs = rapid_star(Path(rs) / "Mechanics" / "Machine Assembly v27.step")
@@ -202,9 +241,13 @@ def main(lumen, rs):
         "source": "https://github.com/Deltaprintr/Rapid-Star Mechanics/Machine Assembly v27.step, the two Conveyer sub-assemblies",
         "vendor": "Deltaprintr (open hardware)", "licence": "CC BY-NC-SA 4.0; used with Deltaprintr's permission (Juan, 2026-11-27)",
         "notice": "Rapid Star conveyor by Deltaprintr (deltaprintr.com), CC BY-NC-SA 4.0. Deltaprintr and Rapid Star are trademarks of Deltaprinter Inc.",
-        "verified": False, "geometry": "exact",
+        "verified": False, "geometry": "exact", "upstream_commit": RAPID_STAR_COMMIT,
         "changes": f"fasteners and the corner brackets (for Rapid Star's own frame) left out; turned from y-up to z-up; moved, front conveyor by {tuple(round(v, 4) for v in move_by['front'])}, back by {tuple(round(v, 4) for v in move_by['back'])}, so the rails stand on {RS_LIFT} mm blocks on the LumenPnP's lower side extrusions, the lane is {RS_LANE} guide to guide, and the belts end at x {RS_BELT_END_X}; the front rail's limit-switch board slid along its rail's T-slot to 1 mm inside the LumenPnP's upper left side extrusion; the one change to a body: both guide plates cut short at x {RS_GUIDE_END_X} (about 2.2 mm off the oven end), with Deltaprintr's permission, so the board's jump to the oven is within SMEMA's 9.5. Unverified: how the rails fasten to the blocks and extrusions is not drawn"})
 
 
 if __name__ == "__main__":
+    CHECK = "--check" in sys.argv[3:]
     main(*sys.argv[1:3])
+    if MISMATCH:
+        print("the rebuilt STEPs differ from their sidecars:", ", ".join(MISMATCH))
+        sys.exit(1)

@@ -5,6 +5,7 @@
  "notice": "LumenPnP is (c) by Opulo. This notice must be included in any distributions of this project or derivative works.",
  "verified": true,
  "geometry": "exact",
+ "upstream_commit": "64cf68d5b7980f095ef11913065e7f45a1e3e447",
  "changes": "fasteners, belts, cables, strip feeders, board holder, the motherboard (inside the control box) and the two rear staging plates left out",
- "sha256": "87ff6db67bf5639484f1c4f14a3f59b67ba1e3802bc4993bd8405f8572c7f3fd"
+ "sha256": "d46523e836110d2cb0a6ce184636f09731b6bee6fd22d75ba37a71fbd42a5f5e"
 }
