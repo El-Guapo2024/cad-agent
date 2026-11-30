@@ -10,7 +10,9 @@ and the return idler's axle sits in a slot so pulling it toward the entry end te
 from build123d import Box, Cylinder, Pos, Rot, chamfer, Axis
 
 MATERIAL = "aluminium"
-PROCESS = "cnc_long"
+PROCESS = "cnc"                # machined along its length (the ledge, the chamfers), so not stock cut to length:
+                               # 600 mm is past the cnc router's 300, and its envelope row FAILs until it is split
+                               # or redesigned (dfm.STOCK_CUT takes only a catalog extrusion sawn to length)
 MIN_FEATURE_MM = 2.0
 
 PARAMS = {"length": 600.0, "thick": 12.0, "top": 8.0, "bottom": -70.0, "ledge": 4.5, "ledge_t": 6.0, "belt_t": 1.5,

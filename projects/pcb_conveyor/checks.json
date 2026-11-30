@@ -12,7 +12,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.007,
+      "build_s": 0.009,
       "bbox_mm": [
         40.0,
         30.0,
@@ -34,7 +34,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.006,
+      "build_s": 0.007,
       "bbox_mm": [
         50.0,
         12.0,
@@ -56,7 +56,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.015,
+      "build_s": 0.013,
       "bbox_mm": [
         22.6,
         5.2,
@@ -89,8 +89,8 @@
         "slot": 8.0
       },
       "material": "aluminium",
-      "process": "cnc_long",
-      "build_s": 0.096,
+      "process": "cnc",
+      "build_s": 0.085,
       "bbox_mm": [
         600.0,
         16.5,
@@ -115,7 +115,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.021,
+      "build_s": 0.022,
       "bbox_mm": [
         62.0,
         40.0,
@@ -159,7 +159,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.029,
+      "build_s": 0.027,
       "bbox_mm": [
         40.0,
         4.0,
@@ -183,7 +183,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.022,
+      "build_s": 0.016,
       "bbox_mm": [
         44.0,
         56.0,
@@ -495,10 +495,10 @@
     {
       "subject": "rail",
       "rule": "envelope",
-      "state": "PASS",
+      "state": "FAIL",
       "measured": "600.0 x 16.5 x 78.0 mm",
-      "limit": "1000 x 500 x 150 mm",
-      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "limit": "300 x 200 x 100 mm",
+      "source": "3 mm end mill, small router assumption",
       "check": "geometry",
       "artifacts": []
     },
@@ -19709,15 +19709,17 @@
     "checks_run": 35,
     "rows": 1942,
     "by_state": {
-      "PASS": 1910,
+      "PASS": 1909,
       "N/A": 6,
-      "UNCHECKED": 26
+      "UNCHECKED": 26,
+      "FAIL": 1
     },
     "by_check": {
       "geometry": {
-        "PASS": 36,
+        "PASS": 35,
         "N/A": 4,
-        "UNCHECKED": 4
+        "UNCHECKED": 4,
+        "FAIL": 1
       },
       "visual": {
         "PASS": 8,
@@ -19757,5 +19759,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T22:30:20Z"
+  "written_utc": "2026-11-30T18:51:50Z"
 }

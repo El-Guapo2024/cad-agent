@@ -13,7 +13,7 @@ the last line of this module imports (every module in it), so rules.py itself no
 """
 from __future__ import annotations
 
-from .checks.dfm import PROCESS, check_dfm
+from .checks.dfm import PROCESS, STOCK_CUT, check_dfm
 from .checks.fit import check_fit
 from .checks.visual import DEFAULT_VIEWS, visual_rows
 from .registry import TOL_MM, Row, register
@@ -28,7 +28,7 @@ def geometry(ctx):
     if not process:
         yield Row(subject=ctx.name, rule="process", state="UNCHECKED",
                   measured="no PROCESS declared",
-                  limit=f"one of {sorted(PROCESS)}",
+                  limit=f"one of {sorted(PROCESS) + sorted(STOCK_CUT)}",
                   source="declare PROCESS in the part so it can be gated")
         return
     kw = {}

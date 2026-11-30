@@ -7,7 +7,7 @@ from build123d import Pos, Rot
 from cad_agent.parts import extrusion_blank
 
 MATERIAL = "aluminium"
-PROCESS = "cnc_long"
+PROCESS = "extrusion_cut"
 MIN_FEATURE_MM = 2.0
 CUTLIST = [{"kind": "2040", "length_mm": 400.0, "qty": 2}]
 PARAMS = {"length": 400.0}

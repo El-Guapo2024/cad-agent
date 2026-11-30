@@ -5,7 +5,8 @@ running -y; its bottom at z 0; x 0 on the lens axis.
 from build123d import Box, Cylinder, Pos
 
 MATERIAL = "aluminium"
-PROCESS = "cnc_long"
+PROCESS = "laser_cut"          # a flat 12 mm plate with one bore: profile-cut by a laser or waterjet shop, as
+                               # smt_line's aluminium plates are; 480 mm is past the cnc router's 300
 MIN_FEATURE_MM = 2.0
 
 PARAMS = {"x0": -70.0, "x1": 410.0, "depth": 177.0, "t": 12.0, "lens_y": 122.0, "lens_hole": 85.0}

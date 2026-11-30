@@ -332,3 +332,65 @@ def test_every_number_in_a_process_table_is_read_by_a_rule(monkeypatch, process)
     plate = Box(80, 40, 3) - Pos(10, 0, 0) * Cylinder(1.7, 5) - Pos(-10, 0, 0) * stadium(10, 3.4, 3)
     check_dfm("plate", plate, process, measure=False, min_feature_mm=3.0, expect_features=2)
     assert set(PROCESS[process]) <= table.asked, set(PROCESS[process]) - table.asked
+
+
+# ─── stock cut to length ─────────────────────────────────────────────────────
+
+def _stock(solid):
+    return {r["rule"]: r for r in check_dfm("bar", solid, "extrusion_cut", measure=False, min_feature_mm=2.0)}
+
+
+def test_a_960_mm_2020_blank_drilled_at_its_ends_is_stock_cut_to_length():
+    from cad_agent.parts import extrusion_blank
+    bar = extrusion_blank("2020", 960.0, "x")
+    for x in (-470.0, 470.0):
+        bar -= Pos(x, 0, 0) * Cylinder(2.1, 30)
+    rows = _stock(bar)
+    assert rows["stock"]["state"] == "PASS" and "2020 blank 960 mm" in rows["stock"]["measured"]
+    assert rows["envelope"]["state"] == "PASS"
+    assert not [r for r in rows.values() if r["state"] == "FAIL"]
+
+
+def test_a_700_mm_bar_of_no_catalog_section_is_not_stock():
+    rows = _stock(Box(700, 25, 30))
+    assert rows["stock"]["state"] == "FAIL"
+    assert "25 x 30 mm is no catalog extrusion's" in rows["stock"]["measured"]
+
+
+def test_a_blank_machined_well_under_the_fill_is_not_stock():
+    from cad_agent.parts import extrusion_blank
+    bar = extrusion_blank("2040", 700.0, "x") - Pos(0, 0, 7.5) * Box(600, 40, 5)     # a 5 mm deep pocket: 79 % left
+    rows = _stock(bar)
+    assert rows["stock"]["state"] == "FAIL"
+    assert "only 78.6%" in rows["stock"]["measured"] and "machined" in rows["stock"]["measured"]
+
+
+def test_no_machine_working_volume_reaches_640_mm_and_stock_is_kept_apart():
+    """The beam_deflection eval's premise: a long part is legal only as stock (dfm.STOCK_CUT), never as a machine's."""
+    from cad_agent.checks.dfm import STOCK_CUT
+    assert max(max(p["max_bbox_mm"]) for p in PROCESS.values()) < 640
+    assert not set(STOCK_CUT) & set(PROCESS) and all("max_bbox_mm" not in p for p in STOCK_CUT.values())
+
+
+def test_every_number_in_a_stock_table_is_read_by_a_rule(monkeypatch):
+    from cad_agent.checks.dfm import STOCK_CUT
+    from cad_agent.parts import extrusion_blank
+
+    class Reads(dict):
+        asked: set
+
+        def __getitem__(self, key):
+            self.asked.add(key)
+            return super().__getitem__(key)
+
+        def __contains__(self, key):
+            self.asked.add(key)
+            return super().__contains__(key)
+
+    for process in STOCK_CUT:
+        table = Reads(STOCK_CUT[process])
+        table.asked = set()
+        monkeypatch.setitem(STOCK_CUT, process, table)
+        bar = extrusion_blank("2020", 400.0, "x") - Cylinder(2.1, 30)
+        check_dfm("bar", bar, process, measure=True, samples=500)
+        assert set(STOCK_CUT[process]) <= table.asked, set(STOCK_CUT[process]) - table.asked

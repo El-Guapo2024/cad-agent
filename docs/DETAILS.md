@@ -826,6 +826,13 @@ Shipped checks:
 | `spec` | assembly | every requirement in spec.toml |
 | `provenance` | project | whether each bought part records, and confirms, its source, its declared keys and its hash |
 
+A part's `PROCESS` names a machine in `checks/dfm.py` `PROCESS` (`fdm`, `laser_cut`, `cnc`), whose working volume
+the `envelope` row holds it to; none is 640 mm long, which `evals/beam_deflection` relies on. The one way past them
+is `extrusion_cut` (`STOCK_CUT`): a catalog 2020, 2040 or 4040 sawn to length and perhaps drilled or tapped. Its
+`stock` row PASSes only a solid `parts.blank_of` recognises (a profile's section, slender, at least 90 % of its box
+left) and FAILs any other, saying which test it missed; its `envelope` row holds the length to the catalog's 6000
+mm, and the in-plane web rule is N/A on it, since a bar is not a plate.
+
 ## Visual regression
 
 A render is a checkable artifact. Approve an image once, and every later run

@@ -13,8 +13,8 @@
         "lens_hole": 85.0
       },
       "material": "aluminium",
-      "process": "cnc_long",
-      "build_s": 0.011,
+      "process": "laser_cut",
+      "build_s": 0.009,
       "bbox_mm": [
         480.0,
         177.0,
@@ -89,7 +89,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.068,
+      "build_s": 0.07,
       "bbox_mm": [
         200.0,
         190.0,
@@ -111,7 +111,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.018,
+      "build_s": 0.021,
       "bbox_mm": [
         42.0,
         48.0,
@@ -153,7 +153,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.004,
+      "build_s": 0.008,
       "bbox_mm": [
         90.0,
         50.0,
@@ -219,8 +219,8 @@
       "rule": "envelope",
       "state": "PASS",
       "measured": "480.0 x 177.0 x 12.0 mm",
-      "limit": "1000 x 500 x 150 mm",
-      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "limit": "600 x 400 x 25 mm",
+      "source": "CO2 on 3 mm acrylic, typical kerf",
       "check": "geometry",
       "artifacts": []
     },
@@ -229,7 +229,7 @@
       "rule": "min wall",
       "state": "PASS",
       "measured": "11.9995 mm at the 1st percentile (min 11.9995, median 11.9995, 3000 rays)",
-      "limit": "1.0 mm",
+      "limit": "1.5 mm",
       "source": "ray cast through the solid; p01 gates, since a grazing ray at an edge can return near zero",
       "check": "geometry",
       "artifacts": []
@@ -239,7 +239,7 @@
       "rule": "web",
       "state": "PASS",
       "measured": "12.5 mm between outer edge and cutout at (-42.5, -122.0), at (-0.0, -170.75)",
-      "limit": "2.0 mm",
+      "limit": "1.5 mm",
       "source": "closest approach over 1 boundary pairs",
       "check": "geometry",
       "artifacts": []
@@ -258,9 +258,19 @@
       "subject": "arm",
       "rule": "min hole",
       "state": "PASS",
-      "measured": "85 mm at (0, -122, 6), the smallest of 1 hole or slot",
+      "measured": "85 mm at (0, -122, 6), the smallest of 1 round hole",
       "limit": "1.0 mm",
       "source": "the narrowest bore of each hole, read from its cylinders: a teardrop, a D or a slit bore counts at its diameter",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "arm",
+      "rule": "kerf",
+      "state": "N/A",
+      "measured": "no slot or gap",
+      "limit": "0.15 mm",
+      "source": "no slot, and no flat walls face each other across air; a round hole is judged as a hole",
       "check": "geometry",
       "artifacts": []
     },
@@ -4297,17 +4307,17 @@
     "parts_built": 7,
     "parts_failed": 0,
     "checks_run": 32,
-    "rows": 405,
+    "rows": 406,
     "by_state": {
       "PASS": 376,
       "UNCHECKED": 24,
-      "N/A": 5
+      "N/A": 6
     },
     "by_check": {
       "geometry": {
         "PASS": 31,
         "UNCHECKED": 5,
-        "N/A": 4
+        "N/A": 5
       },
       "visual": {
         "PASS": 7,
@@ -4344,5 +4354,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T22:30:31Z"
+  "written_utc": "2026-11-30T18:52:02Z"
 }

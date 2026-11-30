@@ -31,7 +31,7 @@ RAIL = textwrap.dedent('''\
     from cad_agent.parts import extrusion_blank
 
     MATERIAL = "aluminium"
-    PROCESS = "cnc_long"
+    PROCESS = "extrusion_cut"
     PARAMS = {}
 
 
