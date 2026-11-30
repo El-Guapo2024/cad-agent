@@ -161,6 +161,28 @@ def test_fea_reads_a_slots_lip_apart_from_the_walls():
     assert wall.state == "PASS" and lip.state == "PASS"
 
 
+@needs_fea
+def test_fea_judges_bodies_near_the_lips_and_skips_those_passing_through():
+    # the same tunnel (lips hotter than 70 C, by the test above); a plastic guide about 20 mm outside the slot's
+    # mouth, a steel bracket about 40 mm off, a belt through it, and a tray far above
+    box = Box(400, 340, 340) - Box(320, 260, 260) - Box(402, 200, 40)
+    parts = {"box": box,
+             "guide": Pos(-230, 0, -30) * Box(20, 150, 10),            # x -240..-220: 20 out from the end face
+             "bracket": Pos(-245, 0, 50) * Box(30, 100, 10),           # 25 above the slot's top, 30 out
+             "belt": Box(600, 180, 2),
+             "tray": Pos(0, 0, 400) * Box(100, 100, 10)}
+    rated = lambda t: SimpleNamespace(max_temp_c=t)
+    bodies = {"guide": rated(60.0), "bracket": rated(400.0), "tray": rated(60.0)}
+    entry = {"bodies": ["box"], "inside_c": 250, "k_w_mk": 0.08, "k_source": "t", "fea": True, "max_lip_c": 200,
+             "through": ["belt"]}
+    rows = {r.subject: r for r in wall_heat(entry, _ctx(parts, bodies)) if r.subject != "box"}
+    assert rows["guide"].state == "FAIL" and "rated 60 C" in rows["guide"].measured
+    assert rows["bracket"].state == "PASS"
+    assert "belt" not in rows and "tray" not in rows
+    with pytest.raises(Unusable):
+        list(wall_heat(dict(entry, through=3), _ctx(parts, bodies)))
+
+
 def test_frame_carries_a_chain_of_loads_and_takes_given_masses():
     rail = Pos(400, 0, 210) * extrusion_blank("2020", 800, "x")
     posts = [Pos(x, 0, 100) * extrusion_blank("2020", 200, "z") for x in (10, 790)]

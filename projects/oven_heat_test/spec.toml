@@ -34,7 +34,8 @@ max_surface_c = 70
 power_w = 1300               # two 650 W emitters
 max_duty = 0.5
 fea = true                   # and by finite elements: test 3's thermocouple readings are held to both
-max_lip_c = 160              # the tunnel mouths: not a touch surface (conveyor ovens have hot mouths); no cable or plastic within 50 mm
+max_lip_c = 160              # the tunnel mouths: not a touch surface (conveyor ovens have hot mouths); every body within 50 mm is held to the lips' temperature
+through = ["board", "rack"]  # inside the box by design
 
 [[frame]]                    # the two 2040 rails on two 2020 crosses, under the box
 body = "rig_frame"

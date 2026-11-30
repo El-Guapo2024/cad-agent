@@ -49,7 +49,7 @@ from ..registry import spec_kind
 from .kit import Unusable as _Unusable, get_body as _body, row as _row
 
 KEYS = ("bodies", "inside_c", "ambient_c", "k_w_mk", "k_source", "h_w_m2k", "openings_mm2", "max_surface_c",
-        "power_w", "max_duty", "contact_mm", "grid", "fea", "fea_mesh_mm", "max_lip_c")
+        "power_w", "max_duty", "contact_mm", "grid", "fea", "fea_mesh_mm", "max_lip_c", "lip_clear_mm", "through")
 FEA = "3-D FEA (Gmsh + CalculiX)"
 MODEL = "1-D wall model"
 SIGMA = 5.670374e-8
@@ -120,8 +120,14 @@ def wall_heat(entry: dict, ctx):
     else:
         yield _row(where, "wall_heat", "PASS", words, f"no limit, {MODEL}")
 
+    through = entry.get("through", [])
+    if isinstance(through, str):
+        through = [through]
+    if not isinstance(through, list) or not all(isinstance(n, str) for n in through):
+        raise _Unusable("`through` is a list of the bodies that pass through the openings by design (a belt, a board)")
     if entry.get("fea"):
-        yield from _fea(entry, shape, where, t_in, t_amb, k, h, rad, power, duty_max, surface_max, hottest, total)
+        yield from _fea(entry, shape, where, t_in, t_amb, k, h, rad, power, duty_max, surface_max, hottest, total,
+                        ctx, set(names) | set(through))
 
     from ..geom import min_distance
     for name in sorted(ctx.parts):
@@ -139,8 +145,11 @@ def wall_heat(entry: dict, ctx):
                        f"touches {where}; rated {rating:g} C", limit)
 
 
-def _fea(entry, shape, where, t_in, t_amb, k, h, rad, power, duty_max, surface_max, hottest_1d, total_1d):
-    """The same wall by finite elements: its hottest outside point and loss beside the 1-D model's."""
+def _fea(entry, shape, where, t_in, t_amb, k, h, rad, power, duty_max, surface_max, hottest_1d, total_1d,
+         ctx=None, skip=frozenset()):
+    """The same wall by finite elements: its hottest outside point and loss beside the 1-D model's, the openings'
+    lips, and every other body within `lip_clear_mm` of a lip against the lips' temperature (bodies in `through`,
+    such as the belt and the board, pass through the openings by design and are left out)."""
     from .. import ccx_heat
     mesh = _num(entry, "fea_mesh_mm", least=0.5, default=20.0)
     if len(getattr(shape, "solids", lambda: [shape])()) > 1:
@@ -173,6 +182,35 @@ def _fea(entry, shape, where, t_in, t_amb, k, h, rad, power, duty_max, surface_m
             yield _row(where, "wall_heat", "PASS" if r.lip_c <= lip_max + 1e-9 else "FAIL", words,
                        f"<= {lip_max:g} C" + ("" if "max_lip_c" in entry else " (max_surface_c: no max_lip_c given)")
                        + f", {FEA}")
+        if ctx is not None and lips:
+            yield from _near_lips(ctx, lips, r.lip_c, _num(entry, "lip_clear_mm", least=0.0, default=50.0), skip)
+
+
+def _near_lips(ctx, lips, lip_c, clear, skip):
+    """Each body within `clear` of an opening's lips, against the lips' FEA temperature: a cable, a plastic guide or a
+    sensor near a tunnel mouth sits in its heat even though it touches nothing."""
+    from build123d import Compound
+    from ..geom import min_distance
+    lip_shape = Compound(lips)
+    limit = f"rated >= {lip_c:.0f} C (the openings' lips) within {clear:g} mm of them, {FEA}"
+    near = 0
+    for name in sorted(ctx.parts):
+        if name in skip:
+            continue
+        d = min_distance(lip_shape, ctx.parts[name])
+        if d > clear:
+            continue
+        near += 1
+        info = ctx.bodies.get(name)
+        rating = info.max_temp_c if info is not None else None
+        words = f"{d:.1f} mm from an opening's lip ({lip_c:.0f} C by the FEA)"
+        if rating is None:
+            yield _row(name, "wall_heat", "UNCHECKED", f"{words}; no rated temperature", limit)
+        else:
+            yield _row(name, "wall_heat", "PASS" if rating >= lip_c else "FAIL", f"{words}; rated {rating:g} C", limit)
+    if not near:
+        yield _row("openings", "wall_heat", "PASS", f"no body within {clear:g} mm of the lips (besides "
+                   + ", ".join(sorted(skip)) + ")", limit)
 
 
 def _lips(inside, outside):

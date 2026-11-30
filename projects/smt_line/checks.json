@@ -39,7 +39,7 @@
       },
       "material": "aluminium",
       "process": "laser_cut",
-      "build_s": 0.093,
+      "build_s": 0.094,
       "bbox_mm": [
         90.0,
         400.0,
@@ -112,7 +112,7 @@
       },
       "material": "aluminium",
       "process": "laser_cut",
-      "build_s": 0.026,
+      "build_s": 0.022,
       "bbox_mm": [
         36.0,
         4.0,
@@ -2232,6 +2232,46 @@
       "artifacts": []
     },
     {
+      "subject": "oven_exhaust",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "0.0 mm from an opening's lip (141 C by the FEA); rated 400 C",
+      "limit": "rated >= 141 C (the openings' lips) within 50 mm of them, 3-D FEA (Gmsh + CalculiX)",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_frame",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "42.0 mm from an opening's lip (141 C by the FEA); rated 170 C",
+      "limit": "rated >= 141 C (the openings' lips) within 50 mm of them, 3-D FEA (Gmsh + CalculiX)",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_guides",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "8.0 mm from an opening's lip (141 C by the FEA); rated 400 C",
+      "limit": "rated >= 141 C (the openings' lips) within 50 mm of them, 3-D FEA (Gmsh + CalculiX)",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_heaters",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "7.5 mm from an opening's lip (141 C by the FEA); rated 750 C",
+      "limit": "rated >= 141 C (the openings' lips) within 50 mm of them, 3-D FEA (Gmsh + CalculiX)",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
       "subject": "oven_belt",
       "rule": "spec/wall_heat",
       "state": "PASS",
@@ -2465,7 +2505,7 @@
       "subject": "pnp_conveyor",
       "rule": "sha256",
       "state": "PASS",
-      "measured": "pnp_conveyor.step hashes to c720f4811f930f37..., the pin",
+      "measured": "pnp_conveyor.step hashes to a72536430c435946..., the pin",
       "limit": "the sha256 the part pins",
       "source": "the file is the one that was pinned",
       "check": "provenance",
@@ -2485,7 +2525,7 @@
       "subject": "pnp_v4",
       "rule": "sha256",
       "state": "PASS",
-      "measured": "pnp_v4.step hashes to 87ff6db67bf56394..., the pin",
+      "measured": "pnp_v4.step hashes to d46523e836110d2c..., the pin",
       "limit": "the sha256 the part pins",
       "source": "the file is the one that was pinned",
       "check": "provenance",
@@ -2516,9 +2556,9 @@
     "parts_built": 6,
     "parts_failed": 0,
     "checks_run": 29,
-    "rows": 232,
+    "rows": 236,
     "by_state": {
-      "PASS": 196,
+      "PASS": 200,
       "N/A": 11,
       "UNCHECKED": 25
     },
@@ -2555,7 +2595,7 @@
         "PASS": 2
       },
       "spec": {
-        "PASS": 22
+        "PASS": 26
       },
       "provenance": {
         "PASS": 4,
@@ -2564,5 +2604,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-30T00:57:10Z"
+  "written_utc": "2026-11-30T19:00:41Z"
 }

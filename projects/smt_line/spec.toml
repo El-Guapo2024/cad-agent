@@ -37,7 +37,8 @@ max_surface_c = 70           # touchable for a moment; the board's own target (4
 power_w = 3900               # six 650 W emitters at 230 V (about 4250 W at 240 V)
 max_duty = 0.5               # half the power left for heating boards and recovering
 fea = true                   # and the same wall by finite elements (Gmsh + CalculiX), edges and corners included
-max_lip_c = 160              # the tunnel mouths: not a touch surface (conveyor ovens have hot mouths); no cable or plastic within 50 mm
+max_lip_c = 160              # the tunnel mouths: not a touch surface (conveyor ovens have hot mouths); every body within 50 mm is held to the lips' temperature
+through = ["oven_belt", "board_oven"]   # carried through the tunnel by design
 
 [[expansion]]                # the 6 mm stainless support rods, 728 long, at 250 C
 body = "oven_belt"

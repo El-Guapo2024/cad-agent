@@ -630,12 +630,14 @@ Held to Roark for a simple and a cantilever beam (tests/test_verifier_profile_fe
 
 **`[[wall_heat]]`**: `bodies`, `inside_c`, `k_w_mk` with `k_source`, optional `ambient_c`, `h_w_m2k`,
 `openings_mm2`, `max_surface_c`, `power_w`, `max_duty`, `contact_mm`, `fea`, `fea_mesh_mm`,
-`max_lip_c`. A 1-D wall model on the real faces (outside faces found by rays; each face's median wall
+`max_lip_c`, `lip_clear_mm`, `through`. A 1-D wall model on the real faces (outside faces found by rays; each face's median wall
 thickness): the hottest outside point, the loss and duty, and bodies touching the outside held to their
 rated temperature. `fea = true` adds the same wall by Gmsh tetrahedra and CalculiX steady heat
 (cad_agent/ccx_heat.py): the walls' hottest point and loss beside the 1-D model's, and the openings'
 lips (within 50 mm of a slot's or vent's side, heated by the gas leaving), which the 1-D model cannot
-see; UNCHECKED without gmsh or ccx.
+see; then every other body within `lip_clear_mm` (default 50) of a lip, touching or not, against the
+lips' temperature (a plastic guide or a cable near a tunnel mouth), except the bodies in `through` that
+pass through the openings by design (a belt, a board); UNCHECKED without gmsh or ccx.
 
 **`[[expansion]]`**: `body`, `against`, `axis`, `grows` (`+`, `-`, `both`), `temp_c`, `alpha_per_c`
 with `alpha_source`, optional `length_mm`, `ambient_c`, `margin_mm`. The body moved by its uniform

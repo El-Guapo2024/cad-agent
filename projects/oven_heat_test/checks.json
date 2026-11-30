@@ -679,6 +679,26 @@
       "subject": "heater_bottom",
       "rule": "spec/wall_heat",
       "state": "PASS",
+      "measured": "7.5 mm from an opening's lip (143 C by the FEA); rated 750 C",
+      "limit": "rated >= 143 C (the openings' lips) within 50 mm of them, 3-D FEA (Gmsh + CalculiX)",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "heater_top",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
+      "measured": "7.5 mm from an opening's lip (143 C by the FEA); rated 750 C",
+      "limit": "rated >= 143 C (the openings' lips) within 50 mm of them, 3-D FEA (Gmsh + CalculiX)",
+      "source": "spec.toml [[wall_heat]] #1",
+      "check": "spec",
+      "artifacts": []
+    },
+    {
+      "subject": "heater_bottom",
+      "rule": "spec/wall_heat",
+      "state": "PASS",
       "measured": "touches box_body + box_lid; rated 750 C",
       "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
       "source": "spec.toml [[wall_heat]] #1",
@@ -749,7 +769,7 @@
       "subject": "control_box",
       "rule": "source",
       "state": "UNCHECKED",
-      "measured": "declared unconfirmed: placeholder for a bought pre-wired 240 V controller box (Inkbird IPB-26 / Tempco PCM class); not chosen",
+      "measured": "declared unconfirmed: placeholder for a bought pre-wired 240 V controller box (BriskHeat SDX / Tempco PCM class, or the DIY box in a 300 x 200 x 150 enclosure); not chosen",
       "limit": "measured on the real part",
       "source": "confirm with callipers on arrival, then set VERIFIED",
       "check": "provenance",
@@ -790,9 +810,9 @@
     "parts_built": 2,
     "parts_failed": 0,
     "checks_run": 17,
-    "rows": 72,
+    "rows": 74,
     "by_state": {
-      "PASS": 58,
+      "PASS": 60,
       "N/A": 5,
       "UNCHECKED": 9
     },
@@ -831,7 +851,7 @@
         "PASS": 1
       },
       "spec": {
-        "PASS": 15
+        "PASS": 17
       },
       "provenance": {
         "PASS": 2,
@@ -840,5 +860,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-30T00:51:52Z"
+  "written_utc": "2026-11-30T18:55:22Z"
 }
