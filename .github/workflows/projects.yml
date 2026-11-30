@@ -2,14 +2,16 @@
 # FEA cross-checks ([[wall_heat]] fea = true) run rather than come back UNCHECKED. Each project is its own job;
 # its verdict (verify.json, checks.json) is kept as an artifact and its non-passing rows go to the run's summary.
 #
-# Runs on pull requests and by hand (Actions > projects > Run workflow), not on every push: every push already
-# runs ci.yml for 45 minutes, and the oven alone takes about 6 more. To run it on every push, add `push:` below.
+# Runs on pull requests, on pushes to main and proto-line, and by hand (Actions > projects > Run workflow). The repo
+# is public (checked 2026-11-30), so GitHub-hosted runner minutes cost nothing; each project is about 6 minutes.
 #
 # FAIL or a crash turns the job red; UNCHECKED (an open item, such as a bought part with unconfirmed sizes) is a
 # warning, as in ci.yml.
 name: projects
 
 on:
+  push:
+    branches: [main, proto-line]
   pull_request:
   workflow_dispatch:
 
