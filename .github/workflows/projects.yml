@@ -44,6 +44,15 @@ jobs:
           CAD_WARM: "0"
           CAD_RENDER_BACKEND: numpy
         run: |
+          # smt_line borrows two whole machines as STEP files (140 and 48 MB) that are not in git (.gitignore;
+          # rebuilt locally by projects/smt_line/research/borrow.py); without them its assembly cannot load
+          missing=$(for f in pnp_v4 pnp_conveyor; do [ -f "projects/${{ matrix.slug }}/bought/$f.json" ] && \
+                    [ ! -f "projects/${{ matrix.slug }}/bought/$f.step" ] && echo "$f.step"; done | xargs)
+          if [ -n "$missing" ]; then
+            echo "::notice title=${{ matrix.slug }} not verified::borrowed geometry not in git: $missing"
+            echo "## ${{ matrix.slug }}: not verified in CI (borrowed STEPs not in git: $missing)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           bin/cad --projects projects verify "${{ matrix.slug }}" > verify.log 2>&1 && code=0 || code=$?
           cat verify.log
           {
