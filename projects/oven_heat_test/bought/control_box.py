@@ -1,6 +1,7 @@
 """Space for the controller: a bought, ready-made 240 V plug-in temperature controller box (Juan, 2026-11-29: buy the
-electronics pre-made; the CAD is ours). Candidates: Inkbird IPB-26 (240 V, 30 A), Tempco PCM series (240 V, 16-48 A).
-Not chosen yet, so it is drawn as a 300 x 200 x 150 box with its knob/display and a heatsink, to keep its space on
+electronics pre-made; the CAD is ours). Candidates (research/PRICING.md, 2026-11-30): a BriskHeat SDX or Tempco
+PCM-1000 box with a BriskHeat HL101 limit box, or the DIY box of research/PLAN.md in a 300 x 200 x 150 steel
+enclosure (the Inkbird IPB-26 first named here reads only to 125 C and is out). Not chosen yet, so it is drawn as a 300 x 200 x 150 box with its knob/display and a heatsink, to keep its space on
 the bench and its distance from the hot box. It needs a 14-30 cord (or one fitted), and a separate over-temperature
 cutoff if it has none.
 
@@ -8,7 +9,7 @@ Frame: its bottom at z 0, centred on x and y.
 """
 from build123d import Box, Cylinder, Pos
 
-SOURCE = "placeholder for a bought pre-wired 240 V controller box (Inkbird IPB-26 / Tempco PCM class); not chosen"
+SOURCE = "placeholder for a bought pre-wired 240 V controller box (BriskHeat SDX / Tempco PCM class, or the DIY box in a 300 x 200 x 150 enclosure); not chosen"
 VENDOR = "bought pre-wired 240 V controller box, not chosen"
 VERIFIED = False
 MATERIAL = "steel"

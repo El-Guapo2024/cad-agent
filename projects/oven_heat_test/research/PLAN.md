@@ -22,11 +22,19 @@ Rough heat numbers (one-dimensional, to check with the test): wall loss about 25
 1-3 should pass; heat-up is set by the steel liner and board (roughly 5-10 min). If 2 needs more than 50% duty,
 the full oven needs more heater power or thicker board, and the 30 A outlet allows it (24 A continuous).
 
-## Electronics: bought pre-made (Juan, 2026-11-29)
+## Electronics: bought pre-made (Juan, 2026-11-29), re-opened by the pricing (2026-11-30)
 
-Our job is the CAD. The controller is a ready-made 240 V plug-in box (Inkbird IPB-26 / Tempco PCM class, not
-chosen), drawn only as its space. The wiring below is kept as a reference for what such a box contains and what
-to check on it (both legs switched, a separate over-temperature cutoff, a 14-30 cord, a UL/ETL mark).
+Our job is the CAD. The plan was a ready-made 240 V plug-in box, drawn only as its space (bought/control_box.py),
+checked against the wiring below: both legs switched, a separate over-temperature cutoff, a 14-30 cord, a UL/ETL
+mark. The pricing (PRICING.md) found that **no bought box meets all four**:
+
+- the Inkbird IPB-26 named here is a brewing controller (its probe reads to 125 C) and cannot do this job;
+- the listed boxes that can (BriskHeat SDX, Tempco PCM-1000) switch one leg as far as their pages say, and have no
+  cutoff of their own; a separate listed limit box (BriskHeat HL101) in front of one comes to about $1,230;
+- the DIY box below is about $630, switches and breaks both legs, and has its own latching limit.
+
+**Open (Juan):** A (bought boxes, single-leg switching unless the makers confirm 2-pole) or B (the DIY box below,
+checked by an electrician). B is the one that meets the list as drawn.
 
 ## Wiring reference (240 V, NEMA 14-30)
 
@@ -48,7 +56,16 @@ Thermocouples: PID ─ zone air at the board;  limit ─ liner back;  logger ─
 - **An electrician checks the cord, enclosure and bonding before the first power-up.** First power-up with the
   PID set to 100 C.
 
-## Parts list (estimates — each line gets a priced link before anything is ordered)
+## Parts list
+
+**Priced 2026-11-30 in PRICING.md** (links, prices, which meet the spec): about **$1,720 for B** and $2,320 for A,
+not the 580-760 estimated below. The shared parts are $1,092 of it. The gaps: the logger ($300; a MAX31856 board
+from the full oven's controller would do it for about $40), thermocouples and a probe ($186), and ceramic-fibre
+board as a 4-sheet carton ($295 with a half-inch sheet, freight extra). Still to choose there: the emitter
+(Omega CRB00023, 240 V, 624 C max, about $63, if no Ceramicx FTE quote; bought/oven_heater.py's MAX_TEMP_C and
+VENDOR change with it), the logger, the thermocouples, the liner (304 in 12 x 24 pieces or one 430 sheet).
+
+The first estimate, kept for comparison:
 
 | Item | Qty | Est. USD | Reused in the full oven? |
 |------|-----|---------:|--------------------------|
