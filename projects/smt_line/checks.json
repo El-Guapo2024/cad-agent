@@ -18,6 +18,36 @@
       "volume_cm3": 137.6,
       "mass_g": 371.52
     },
+    "oven_fan_plate": {
+      "state": "BUILT",
+      "doc": "The exit fan's plate: a 3 mm aluminium plate across the two top 2020 rails just behind the hot box, with the fan",
+      "params": {
+        "along": 90.0,
+        "across": 400.0,
+        "thick": 3.0,
+        "rail_y": 182.0,
+        "slot_len": 20.0,
+        "slot_w": 5.5,
+        "slot_x": [
+          -27.0,
+          3.0
+        ],
+        "fan_x": 0.0,
+        "bore": 76.0,
+        "pitch": 71.5,
+        "hole": 4.3
+      },
+      "material": "aluminium",
+      "process": "laser_cut",
+      "build_s": 0.093,
+      "bbox_mm": [
+        90.0,
+        400.0,
+        3.0
+      ],
+      "volume_cm3": 92.974,
+      "mass_g": 251.03
+    },
     "oven_post": {
       "state": "BUILT",
       "doc": "Oven frame: the four 2020 posts, 70 in from each end so the belt's drums can sit right at the ends.",
@@ -82,7 +112,7 @@
       },
       "material": "aluminium",
       "process": "laser_cut",
-      "build_s": 0.025,
+      "build_s": 0.026,
       "bbox_mm": [
         36.0,
         4.0,
@@ -98,6 +128,12 @@
       "view": "iso",
       "path": "out/oven_cross_iso.png",
       "triangles": 12
+    },
+    {
+      "part": "oven_fan_plate",
+      "view": "iso",
+      "path": "out/oven_fan_plate_iso.png",
+      "triangles": 1932
     },
     {
       "part": "oven_post",
@@ -127,7 +163,7 @@
       "part": "assembly",
       "view": "iso",
       "path": "out/assembly_iso.png",
-      "triangles": 2680278
+      "triangles": 2684182
     }
   ],
   "rows": [
@@ -213,6 +249,100 @@
       "check": "visual",
       "artifacts": [
         "out/_check_oven_cross_iso.png"
+      ]
+    },
+    {
+      "subject": "oven_fan_plate",
+      "rule": "envelope",
+      "state": "PASS",
+      "measured": "90.0 x 400.0 x 3.0 mm",
+      "limit": "600 x 400 x 25 mm",
+      "source": "CO2 on 3 mm acrylic, typical kerf",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate",
+      "rule": "min wall",
+      "state": "PASS",
+      "measured": "2.9996 mm at the 1st percentile (min 2.9996, median 2.9996, 3000 rays)",
+      "limit": "1.5 mm",
+      "source": "ray cast through the solid; p01 gates, since a grazing ray at an edge can return near zero",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate",
+      "rule": "web",
+      "state": "PASS",
+      "measured": "7.0 mm between outer edge and cutout at (-38.0, 0.0), at (41.5, -0.0)",
+      "limit": "1.5 mm",
+      "source": "closest approach over 45 boundary pairs",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate",
+      "rule": "feature count",
+      "state": "UNCHECKED",
+      "measured": "9 cutouts found",
+      "limit": "no expectation",
+      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate",
+      "rule": "min hole",
+      "state": "PASS",
+      "measured": "4.3 mm at (-35.75, -35.75, 1.5), the smallest of 5 round holes",
+      "limit": "1.0 mm",
+      "source": "the narrowest bore of each hole, read from its cylinders: a teardrop, a D or a slit bore counts at its diameter",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate",
+      "rule": "kerf",
+      "state": "PASS",
+      "measured": "5.5 mm at (-27, -182, 1.5), the narrowest slot or gap",
+      "limit": "0.15 mm",
+      "source": "a slot's width, or the air between two flat walls that face each other; a curved gap other than a slot's ends is not read",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate",
+      "rule": "volume",
+      "state": "PASS",
+      "measured": "92.97 cm^3",
+      "limit": "n/a",
+      "source": "computed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate",
+      "rule": "silhouette/iso",
+      "state": "PASS",
+      "measured": "15.93% of the frame",
+      "limit": "at least 0.5%",
+      "source": "non-background pixels; near zero means nothing was drawn",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_oven_fan_plate_iso.png"
+      ]
+    },
+    {
+      "subject": "oven_fan_plate",
+      "rule": "drift/iso",
+      "state": "UNCHECKED",
+      "measured": "no approved image",
+      "limit": "drift under 0.2% of the frame",
+      "source": "look at the render, then `cad approve` makes it the baseline this view is gated on",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_oven_fan_plate_iso.png"
       ]
     },
     {
@@ -622,6 +752,26 @@
       "artifacts": []
     },
     {
+      "subject": "board_oven vs oven_fan",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 457.065 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_oven vs oven_fan_plate",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 458.611 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "board_oven vs oven_frame",
       "rule": "clearance",
       "state": "PASS",
@@ -752,6 +902,26 @@
       "artifacts": []
     },
     {
+      "subject": "board_pnp vs oven_fan",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 1175.638 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "board_pnp vs oven_fan_plate",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 1173.150 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "board_pnp vs oven_frame",
       "rule": "clearance",
       "state": "PASS",
@@ -872,6 +1042,26 @@
       "artifacts": []
     },
     {
+      "subject": "oven_belt vs oven_fan",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 105.921 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_belt vs oven_fan_plate",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 130.921 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_belt vs oven_frame",
       "rule": "clearance",
       "state": "PASS",
@@ -982,6 +1172,26 @@
       "artifacts": []
     },
     {
+      "subject": "oven_bridge vs oven_fan",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 884.426 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_bridge vs oven_fan_plate",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 882.837 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_bridge vs oven_frame",
       "rule": "clearance",
       "state": "PASS",
@@ -1082,6 +1292,26 @@
       "artifacts": []
     },
     {
+      "subject": "oven_chamber vs oven_fan",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 11.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_chamber vs oven_fan_plate",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 21.765 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_chamber vs oven_frame",
       "rule": "clearance",
       "state": "PASS",
@@ -1172,6 +1402,26 @@
       "artifacts": []
     },
     {
+      "subject": "oven_exhaust vs oven_fan",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 86.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_exhaust vs oven_fan_plate",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 83.181 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
       "subject": "oven_exhaust vs oven_frame",
       "rule": "clearance",
       "state": "PASS",
@@ -1256,6 +1506,196 @@
       "rule": "clearance",
       "state": "PASS",
       "measured": "gap 251.795 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan vs oven_fan_plate",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan vs oven_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 5.000 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan vs oven_guides",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 125.606 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan vs oven_heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 203.368 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 245.472 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 245.472 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 224.911 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 901.563 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 914.801 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 959.427 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate vs oven_frame",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "in contact (allowed)",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate vs oven_guides",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 127.921 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate vs oven_heaters",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 205.218 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate vs oven_takeup_back",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 250.921 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate vs oven_takeup_front",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 250.921 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate vs oven_takeup_idler",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 249.911 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate vs pnp_conveyor",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 899.196 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate vs pnp_v4",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 905.464 mm",
+      "limit": "no overlap",
+      "source": "measured overlap volume, or closest approach",
+      "check": "fit",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_fan_plate vs rail_blocks",
+      "rule": "clearance",
+      "state": "PASS",
+      "measured": "gap 957.427 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -1635,7 +2075,7 @@
       "subject": "assembly",
       "rule": "sweep/takeup",
       "state": "PASS",
-      "measured": "tightest 0.190 mm between oven_takeup_front and oven_takeup_idler at takeup = -4.0 mm (13 moving pairs)",
+      "measured": "tightest 0.190 mm between oven_takeup_front and oven_takeup_idler at takeup = -4.0 mm (15 moving pairs)",
       "limit": "no overlap, and every declared clearance held",
       "source": "7 poses across -4.0 to +4.0 mm. Axes are swept one at a time from home, so a crash needing two axes off-home is not covered.",
       "check": "sweep",
@@ -1665,7 +2105,7 @@
       "subject": "assembly",
       "rule": "ground plane",
       "state": "PASS",
-      "measured": "2 bodies on the plane, 13 above it, none below",
+      "measured": "2 bodies on the plane, 15 above it, none below",
       "limit": "nothing below the lowest contact",
       "source": "the lowest plane is taken as the ground, so nothing can be below it by construction; this row records the split",
       "check": "stance",
@@ -1675,7 +2115,7 @@
       "subject": "assembly",
       "rule": "centre of mass",
       "state": "UNCHECKED",
-      "measured": "no mass for 9 of 15 bodies: board_oven (bought part 'board' declares no mass_g with a mass_source); board_pnp (bought part 'board' declares no mass_g with a mass_source); oven_belt (bought part 'oven_belt' declares no mass_g with a mass_source); oven_chamber (bought part 'oven_chamber' declares no mass_g with a mass_source); oven_frame (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); oven_heaters (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); pnp_conveyor (bought part 'pnp_conveyor' declares no mass_g with a mass_source); pnp_v4 (bought part 'pnp_v4' declares no mass_g with a mass_source); rail_blocks (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
+      "measured": "no mass for 7 of 17 bodies: board_oven (bought part 'board' declares no mass_g with a mass_source); board_pnp (bought part 'board' declares no mass_g with a mass_source); oven_belt (bought part 'oven_belt' declares no mass_g with a mass_source); oven_chamber (bought part 'oven_chamber' declares no mass_g with a mass_source); pnp_conveyor (bought part 'pnp_conveyor' declares no mass_g with a mass_source); pnp_v4 (bought part 'pnp_v4' declares no mass_g with a mass_source); rail_blocks (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
       "limit": "every body's mass known",
       "source": "made: volume x density of its MATERIAL; bought: declared mass_g with a mass_source; a stock body has none",
       "check": "com",
@@ -1705,7 +2145,7 @@
       "subject": "assembly",
       "rule": "spec/envelope",
       "state": "PASS",
-      "measured": "1681.08 x 780.77 x 350.08 mm",
+      "measured": "1701.08 x 780.77 x 350.08 mm",
       "limit": "<= 1800 x 820 x 420 mm",
       "source": "spec.toml",
       "check": "spec",
@@ -1814,8 +2254,8 @@
     {
       "subject": "oven_frame",
       "rule": "spec/wall_heat",
-      "state": "UNCHECKED",
-      "measured": "touches oven_chamber; no rated temperature",
+      "state": "PASS",
+      "measured": "touches oven_chamber; rated 170 C",
       "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
       "source": "spec.toml [[wall_heat]] #1",
       "check": "spec",
@@ -1824,8 +2264,8 @@
     {
       "subject": "oven_heaters",
       "rule": "spec/wall_heat",
-      "state": "UNCHECKED",
-      "measured": "touches oven_chamber; no rated temperature",
+      "state": "PASS",
+      "measured": "touches oven_chamber; rated 750 C",
       "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
       "source": "spec.toml [[wall_heat]] #1",
       "check": "spec",
@@ -1835,7 +2275,7 @@
       "subject": "oven_frame",
       "rule": "spec/frame",
       "state": "PASS",
-      "measured": "moves 31 um at the most, at (1136, 193, 40) (16 members (2020, 2040), 32 joints, held at the members resting at z 0 (4); loads: oven_chamber (with oven_heaters) 19.2 kg on 2 members; oven_belt 4.0 kg on 4 members; its own 5.2 kg (masses of oven_belt, oven_chamber, oven_heaters: estimates: heaters 6 x 300 g (bought/oven_heater.py MASS_G); hot box 37.6 L of ceramic-fibre board (the CAD volume) x 0.30 g/cm3 (typical board 0.24-0.32) + 0.78 m2 of 1 mm steel liner (its inside faces) x 7.85; belt about 1.3 kg of mesh (2.3 m x 220, balanced weave about 2.5 kg/m2), 0.8 drums, 0.3 shafts, 0.4 KP08 blocks, 0.3 rods, 0.65 NEMA 17 + gearbox, 0.25 idlers); E 70000 MPa (aluminium); sections catalog.toml extrusion-2020: 167.794 mm2, Ix = Iy = 6938.5 mm4; catalog.toml extrusion-2040: 288.925 mm2, Ix 12133.8 and Iy 46514.3 mm4; 3-D frame model (rigid joints))",
+      "measured": "moves 31 um at the most, at (1136, 193, 40) (16 members (2020, 2040), 32 joints, held at the members resting at z 0 (4); loads: oven_chamber (with oven_heaters) 19.2 kg on 2 members; oven_belt 4.0 kg on 4 members; oven_fan_plate (with oven_fan) 0.3 kg on 3 members; its own 5.2 kg (masses of oven_belt, oven_chamber, oven_heaters: estimates: heaters 6 x 300 g (bought/oven_heater.py MASS_G); hot box 37.6 L of ceramic-fibre board (the CAD volume) x 0.30 g/cm3 (typical board 0.24-0.32) + 0.78 m2 of 1 mm steel liner (its inside faces) x 7.85; belt about 1.3 kg of mesh (2.3 m x 220, balanced weave about 2.5 kg/m2), 0.8 drums, 0.3 shafts, 0.4 KP08 blocks, 0.3 rods, 0.65 NEMA 17 + gearbox, 0.25 idlers); E 70000 MPa (aluminium); sections catalog.toml extrusion-2020: 167.794 mm2, Ix = Iy = 6938.5 mm4; catalog.toml extrusion-2040: 288.925 mm2, Ix 12133.8 and Iy 46514.3 mm4; 3-D frame model (rigid joints))",
       "limit": "<= 300 um, 3-D frame model (rigid joints)",
       "source": "spec.toml [[frame]] #1",
       "check": "spec",
@@ -1972,6 +2412,16 @@
       "artifacts": []
     },
     {
+      "subject": "oven_fan",
+      "rule": "source",
+      "state": "UNCHECKED",
+      "measured": "declared unconfirmed: Pelonis PM8025HA1BAT-L product page (catalog.pelonistechnologies.com): 80 x 80 x 25 mm, 120 V AC, 14-19 CFM, -20 to +85 C; 71.5 mm hole pitch is the 80 mm fan standard",
+      "limit": "measured on the real part",
+      "source": "confirm with callipers on arrival, then set VERIFIED",
+      "check": "provenance",
+      "artifacts": []
+    },
+    {
       "subject": "oven_guides",
       "rule": "source",
       "state": "UNCHECKED",
@@ -2063,30 +2513,30 @@
     }
   ],
   "summary": {
-    "parts_built": 5,
+    "parts_built": 6,
     "parts_failed": 0,
-    "checks_run": 26,
-    "rows": 191,
+    "checks_run": 29,
+    "rows": 232,
     "by_state": {
-      "PASS": 156,
+      "PASS": 196,
       "N/A": 11,
-      "UNCHECKED": 24
+      "UNCHECKED": 25
     },
     "by_check": {
       "geometry": {
-        "PASS": 17,
+        "PASS": 23,
         "N/A": 9,
-        "UNCHECKED": 5
+        "UNCHECKED": 6
       },
       "visual": {
-        "PASS": 5,
-        "UNCHECKED": 5
+        "PASS": 6,
+        "UNCHECKED": 6
       },
       "placements": {
         "N/A": 1
       },
       "fit": {
-        "PASS": 105
+        "PASS": 136
       },
       "sweep": {
         "N/A": 1,
@@ -2105,15 +2555,14 @@
         "PASS": 2
       },
       "spec": {
-        "PASS": 20,
-        "UNCHECKED": 2
+        "PASS": 22
       },
       "provenance": {
         "PASS": 4,
-        "UNCHECKED": 10
+        "UNCHECKED": 11
       }
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T22:44:03Z"
+  "written_utc": "2026-11-30T00:57:10Z"
 }

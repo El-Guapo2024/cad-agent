@@ -163,7 +163,9 @@ def _rated(info) -> str:
 def _why_unrated(info) -> str:
     """Why a body has no rated temperature, from what BodyInfo knows of it."""
     from .. import materials
-    if info is None or info.kind == "stock":
+    if info is not None and info.kind == "stock" and info.notes and info.notes[0].startswith("a Compound of"):
+        why = "; ".join(n for n in info.notes if "rated temperature" in n or n.startswith("a Compound"))
+    elif info is None or info.kind == "stock":
         why = ("assembly.py builds it itself, so it has no material and no rating; make it a part module with a "
                "MATERIAL, or a bought part with max_temp_c and max_temp_source")
     elif not info.material and info.kind == "made":

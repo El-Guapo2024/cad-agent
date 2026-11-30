@@ -75,6 +75,12 @@ sources, licences, what was changed and each file's sha256.
       zones. h (25 per side) and those temperatures are estimates until the heat-test rig's test 8 measures them.
     - `[[frame]]`: 31 um and 1.6 MPa at the most under the hot box, heaters and belt (about 23 kg) plus 5.2 kg of
       frame, on the real 2020/2040 sections with rigid joints. The frame is now a Compound of its members.
+    - (2026-11-30) the frame and the heater bank are rated from their members (bodies._members): aluminium 170 C and
+      the Ceramicx FTE's 750 C (product page / data sheet FTE 26W30), so their contact with the hot box (63 C) is a
+      PASS, not UNCHECKED. Extrusion blanks now weigh their catalog profile, not a solid box (frame 5.2 kg, not 13).
+  - exit cooling fan (2026-11-30): an 80 x 80 x 25 120 V AC fan (Pelonis PM8025HA1BAT-L class, -20 to +85 C) under a
+    3 mm plate on the top rails, 11 mm behind the box's end wall and about 100 mm above the board; it is what
+    `[[profile]]`'s cool_h_w_m2k = 25 stands for. Datasheet to confirm before it is bought.
 - **Line height:** the LumenPnP stands on the bench as Opulo built it; its board is 180.1 above the bench, and so is
   the oven's mesh. (v0.4 stood the LumenPnP on a 159.9 block under TPR's 340.)
 

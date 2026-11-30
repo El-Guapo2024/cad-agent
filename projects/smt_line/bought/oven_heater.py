@@ -19,6 +19,12 @@ VERIFIED = False
 MATERIAL = "ceramic"
 MASS_G = 300.0
 MASS_SOURCE = "estimate for a 245 x 60 ceramic emitter (Ceramicx FTE class); not from a datasheet"
+MAX_TEMP_C = 750.0
+MAX_TEMP_SOURCE = ("Ceramicx FTE product page and data sheet (ceramicx.com, FTE 26W30): maximum permissible "
+                   "operating temperature 750 C; the 1000 W rating runs at a mean face of 726 C")
+MAX_TEMP_C = 750.0
+MAX_TEMP_SOURCE = ("Ceramicx FTE product page and data sheet (ceramicx.com, FTE 26W30): maximum permissible "
+                   "operating temperature 750 C; the 1000 W rating runs at a mean face of 726 C")
 
 PARAMS = {"along": 60.0, "across": 245.0, "deep": 34.0, "clip": 6.0}
 

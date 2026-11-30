@@ -517,8 +517,12 @@ two after it; CI runs `cad verify` on it like on every folder of `tests/fixtures
 
 These rules read what a body is. `bodies.py` gives every body of an assembly a `BodyInfo`:
 `made` (a part module), `bought` (from `bought/`) or `stock` (anything else assembly.py builds;
-it has no material, so no mass and no rating). A made body weighs volume times density of its
-MATERIAL and is rated for the service temperature `materials.py` gives that material. A bought
+it has no material, so no mass and no rating, unless it is a `Compound(children=[...])` of parts:
+then it takes its members' one material, the sum of their masses and the lowest of their ratings,
+so a frame of extrusions is rated as aluminium; `build_part` and `bought_solid` mark the solids
+they return so that it can tell). A made body weighs volume times density of its
+MATERIAL (an extrusion blank, the catalog area of its profile times its length times density, not
+its solid box) and is rated for the service temperature `materials.py` gives that material. A bought
 body weighs the `mass_g` it declares with a `mass_source`, and is rated for the `max_temp_c` it
 declares with a `max_temp_source`, else for its declared `material`. Geometry is `exact` for a
 made body and for a bought part only if it says so. No rule fills a gap with a default: a number

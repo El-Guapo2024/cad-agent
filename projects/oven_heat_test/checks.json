@@ -9,7 +9,7 @@
       },
       "material": "aluminium",
       "process": "cnc_long",
-      "build_s": 0.002,
+      "build_s": 0.001,
       "bbox_mm": [
         280.0,
         20.0,
@@ -569,7 +569,7 @@
       "subject": "assembly",
       "rule": "centre of mass",
       "state": "UNCHECKED",
-      "measured": "no mass for 5 of 8 bodies: board (bought part 'board' declares no mass_g with a mass_source); box_body (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); box_lid (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); rack (bought part 'test_rack' declares no mass_g with a mass_source); rig_frame (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass)",
+      "measured": "no mass for 4 of 8 bodies: board (bought part 'board' declares no mass_g with a mass_source); box_body (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); box_lid (stock: assembly.py builds it itself; make it a part module with a MATERIAL or a bought part with a mass); rack (bought part 'test_rack' declares no mass_g with a mass_source)",
       "limit": "every body's mass known",
       "source": "made: volume x density of its MATERIAL; bought: declared mass_g with a mass_source; a stock body has none",
       "check": "com",
@@ -678,8 +678,8 @@
     {
       "subject": "heater_bottom",
       "rule": "spec/wall_heat",
-      "state": "UNCHECKED",
-      "measured": "touches box_body + box_lid; no rated temperature",
+      "state": "PASS",
+      "measured": "touches box_body + box_lid; rated 750 C",
       "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
       "source": "spec.toml [[wall_heat]] #1",
       "check": "spec",
@@ -688,8 +688,8 @@
     {
       "subject": "heater_top",
       "rule": "spec/wall_heat",
-      "state": "UNCHECKED",
-      "measured": "touches box_body + box_lid; no rated temperature",
+      "state": "PASS",
+      "measured": "touches box_body + box_lid; rated 750 C",
       "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
       "source": "spec.toml [[wall_heat]] #1",
       "check": "spec",
@@ -708,8 +708,8 @@
     {
       "subject": "rig_frame",
       "rule": "spec/wall_heat",
-      "state": "UNCHECKED",
-      "measured": "touches box_body + box_lid; no rated temperature",
+      "state": "PASS",
+      "measured": "touches box_body + box_lid; rated 170 C",
       "limit": "rated >= 63 C (the hottest outside point), 1-D wall model",
       "source": "spec.toml [[wall_heat]] #1",
       "check": "spec",
@@ -792,9 +792,9 @@
     "checks_run": 17,
     "rows": 72,
     "by_state": {
-      "PASS": 55,
+      "PASS": 58,
       "N/A": 5,
-      "UNCHECKED": 12
+      "UNCHECKED": 9
     },
     "by_check": {
       "geometry": {
@@ -831,8 +831,7 @@
         "PASS": 1
       },
       "spec": {
-        "PASS": 12,
-        "UNCHECKED": 3
+        "PASS": 15
       },
       "provenance": {
         "PASS": 2,
@@ -841,5 +840,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T22:40:11Z"
+  "written_utc": "2026-11-30T00:51:52Z"
 }

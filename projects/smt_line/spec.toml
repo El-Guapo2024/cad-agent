@@ -72,7 +72,7 @@ limits_source = "typical SAC305 paste profile (IPC/JEDEC J-STD-020 style limits 
 
 [[frame]]                    # the oven's 2020/2040 frame under the hot box and the belt
 body = "oven_frame"
-loads = ["oven_chamber", "oven_belt", "oven_heaters"]   # the heaters' weight goes through the hot box; the take-up's 0.9 kg is left out
+loads = ["oven_chamber", "oven_belt", "oven_heaters", "oven_fan_plate", "oven_fan"]   # the heaters' weight goes through the hot box; the take-up's 0.9 kg is left out
 material = "aluminium"
 max_um = 300                 # the belt's drums stay in line within a few tenths
 max_stress_mpa = 55

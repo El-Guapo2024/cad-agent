@@ -154,12 +154,13 @@ def build_part(slug: str, name: str, overrides: dict | None = None):
     built = _BUILT.get()
     if built is not None and not overrides and str(path) in built:
         solid, meta = built[str(path)]
-        return copy.deepcopy(solid), copy.deepcopy(meta)
+        return _made_tag(copy.deepcopy(solid), slug, name), copy.deepcopy(meta)
     k = None
     if _CACHE.get():
         k, hit = _cache_lookup(pdir, name, overrides)
         if hit is not None:
-            return _kept(built, path, overrides, name, "cache", *hit)
+            solid, meta = _kept(built, path, overrides, name, "cache", *hit)
+            return _made_tag(solid, slug, name), meta
     mod = _load_module(path)
     params = dict(getattr(mod, "PARAMS", {}))
     params.update(overrides or {})
@@ -180,7 +181,21 @@ def build_part(slug: str, name: str, overrides: dict | None = None):
     if k:
         from . import buildcache
         buildcache.store(pdir, name, overrides, k, solid, meta)
-    return _kept(built, path, overrides, name, "built", solid, meta)
+    solid, meta = _kept(built, path, overrides, name, "built", solid, meta)
+    return _made_tag(solid, slug, name), meta
+
+
+MADE_TAG = "_cad_made"                  # {"project", "name"}: the part module a solid was built from
+
+
+def _made_tag(solid, slug: str, name: str):
+    """Mark the solid with the part module it came from, as bought_solid marks a bought part. The mark follows a
+    move or copy (`Pos(...) * solid`), so bodies.py can say what a Compound of parts is made of."""
+    try:
+        setattr(solid, MADE_TAG, {"project": slug, "name": name})
+    except Exception:                          # a shape that takes no attribute is just not marked
+        pass
+    return solid
 
 
 def built_meta(slug: str, name: str) -> dict | None:

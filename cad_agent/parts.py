@@ -20,10 +20,12 @@ TAP_DRILL = {"M2": 1.6, "M2.5": 2.05, "M3": 2.5, "M4": 3.3, "M5": 4.2, "M6": 5.0
 HEATSET_BORE = {"M3": 4.0, "M4": 5.6, "M5": 6.4}
 
 # Aluminium extrusion: profile width, slot width, centre bore for a self-tapping screw.
+# area: the real profile's cross-section, mm2 (catalog.toml, Framing Tech extrusion-2020/2040/4040), for a blank's
+# mass: the solid box fills its footprint, the profile 42 % (2020) to 41 % (4040) of it
 EXTRUSION = {
-    "2020": {"w": 20.0, "h": 20.0, "slot": 6.0, "bore": 4.2},
-    "2040": {"w": 20.0, "h": 40.0, "slot": 6.0, "bore": 4.2},
-    "4040": {"w": 40.0, "h": 40.0, "slot": 8.0, "bore": 6.8},
+    "2020": {"w": 20.0, "h": 20.0, "slot": 6.0, "bore": 4.2, "area": 167.794},
+    "2040": {"w": 20.0, "h": 40.0, "slot": 6.0, "bore": 4.2, "area": 288.925},
+    "4040": {"w": 40.0, "h": 40.0, "slot": 8.0, "bore": 6.8, "area": 648.495},
 }
 
 

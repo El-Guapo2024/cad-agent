@@ -25,7 +25,9 @@ else assembly.py builds itself, an extrusion blank for one). It is decided in th
   2. its name is a part module (`part_for`: the same name, or the name without a position or index,
      so `end_plate_left` comes from `end_plate`), so it is made;
   3. its name is a file in bought/ (`bought_stems`), so it is bought;
-  4. otherwise it is stock.
+  4. otherwise it is stock. A stock body built as `Compound(children=[...])` of parts that carry their
+     marks (bought_solid's tag, or the part module state.build_part marks) is described by its members
+     (`_members`): their one material, the sum of their masses, the lowest of their ratings.
 
 scene.py (the workbench's colours and kinds) still decides by steps 2 to 4 alone, so a body it shows as
 stock can be bought here: arduino_car's `arduino` is `bought_solid(SLUG, "arduino_uno")`.
@@ -185,8 +187,9 @@ def describe(slug: str, parts: dict) -> dict[str, BodyInfo]:
             elif name in stems:
                 out[name] = _bought(name, solid, slug, name, specs)
             else:
-                out[name] = BodyInfo(name=name, kind="stock", project=slug, geometry="envelope",
-                                     source="assembly.py")
+                out[name] = (_members(name, solid, slug, modules, specs)
+                             or BodyInfo(name=name, kind="stock", project=slug, geometry="envelope",
+                                         source="assembly.py"))
         except Exception as e:                          # a body we cannot describe is not worth the whole run
             out[name] = BodyInfo(name=name, kind="stock", project=slug, geometry="envelope",
                                  source="assembly.py", notes=(f"could not be described: {st.why(e)}",))
@@ -213,6 +216,13 @@ def _made(slug: str, name: str, solid, part: str, modules: dict) -> BodyInfo:
         try:
             mass = mass_g(solid, material)
             mass_source = f"volume x density of {material} (materials.py)"
+            blank = _blank(solid)
+            if blank is not None:                       # a solid box standing for a profile: weigh the profile
+                from .parts import EXTRUSION
+                area = EXTRUSION[blank.kind]["area"]
+                mass *= area / (blank.footprint_mm[0] * blank.footprint_mm[1])   # holes and cuts kept in proportion
+                mass_source = (f"an extrusion blank ({blank.kind}): the profile's {area:g} mm2 (catalog.toml) x "
+                               f"{blank.length_mm:g} mm x density of {material} (materials.py)")
         except KeyError:
             notes.append(f"material {material!r} has no density in materials.py, so its mass is unknown")
     else:
@@ -224,6 +234,76 @@ def _made(slug: str, name: str, solid, part: str, modules: dict) -> BodyInfo:
         max_temp_source=(f"materials.py {materials.key(material)} ({temp.basis}): {temp.source}"
                          if temp else None),
         geometry="exact", source=f"parts/{part}.py", process=process, notes=tuple(notes))
+
+
+def _blank(solid):
+    """parts.blank_of for a solid in its own frame: its length the longest side of its box."""
+    from .parts import blank_of
+    try:
+        b = solid.bounding_box()
+        size = sorted((b.size.X, b.size.Y, b.size.Z))
+        return blank_of(size[:2], size[2], solid.volume)
+    except Exception:
+        return None
+
+
+def _members(name: str, solid, slug: str, modules: dict, specs: dict) -> BodyInfo | None:
+    """A body assembly.py builds as a Compound of parts (`Compound(children=[...])` of `build_part` and
+    `bought_solid` solids, moved), described by its members, or None when it is not one.
+
+    It stays "stock" (the bill of materials lists it as one line), but when every member is a known part it takes
+    their one material, the sum of their masses (when every member has one) and the lowest of their ratings (when
+    every member has one), so a frame of aluminium extrusions is rated as aluminium. Members of different
+    materials leave the material unset, with a note; the mass and rating still come through."""
+    from . import bought as B
+    from . import materials
+    kids = list(getattr(solid, "children", None) or ())
+    if not kids:
+        return None
+    infos = []
+    for i, k in enumerate(kids):
+        tag = B.tag_of(k)
+        made = getattr(k, st.MADE_TAG, None)
+        if tag:
+            infos.append(_bought(f"{name}[{i}]", k, tag.get("project") or slug, tag["name"], specs))
+        elif isinstance(made, dict) and isinstance(made.get("name"), str):
+            infos.append(_made(made.get("project") or slug, f"{name}[{i}]", k, made["name"], modules))
+        else:
+            return None                                 # a member we cannot name: the body is plain stock
+    counts: dict = {}
+    for i in infos:
+        counts[i.part] = counts.get(i.part, 0) + 1
+    what = ", ".join(f"{n} x {p}" if n > 1 else str(p) for p, n in counts.items())
+    notes = [f"a Compound of {len(infos)} parts: {what}"]
+    keys = {materials.key(i.material) or (i.material or "").strip().lower() for i in infos}
+    material = None
+    if len(keys) == 1 and "" not in keys:
+        material = next(i.material for i in infos)
+    else:
+        notes.append("its members are not all of one material: "
+                     + ", ".join(sorted(k or "none declared" for k in keys)))
+    mass = mass_source = None
+    if all(i.mass_g is not None for i in infos):
+        mass = sum(i.mass_g for i in infos)
+        mass_source = f"the sum of its members' ({what})"
+    else:
+        notes.append("not every member has a mass: " + ", ".join(sorted({str(i.part) for i in infos
+                                                                        if i.mass_g is None})))
+    temp = temp_source = None
+    if all(i.max_temp_c is not None for i in infos):
+        low = min(infos, key=lambda i: i.max_temp_c)
+        temp, temp_source = low.max_temp_c, low.max_temp_source
+        if len({i.max_temp_c for i in infos}) > 1:
+            notes.append(f"rated as its lowest-rated member, {low.part}")
+    else:
+        notes.append("not every member has a rated temperature: " + ", ".join(
+            sorted({str(i.part) for i in infos if i.max_temp_c is None})))
+    for i in infos:
+        notes.extend(n for n in i.notes if n not in notes)
+    return BodyInfo(name=name, kind="stock", project=slug, material=material, mass_g=mass,
+                    mass_source=mass_source, max_temp_c=temp, max_temp_source=temp_source,
+                    geometry="envelope", source="assembly.py", verified=all(i.verified for i in infos),
+                    notes=tuple(notes))
 
 
 def _bought(name: str, solid, project: str, bought_name: str, specs: dict) -> BodyInfo:
