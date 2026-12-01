@@ -12,7 +12,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.009,
+      "build_s": 0.011,
       "bbox_mm": [
         40.0,
         30.0,
@@ -56,7 +56,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.013,
+      "build_s": 0.015,
       "bbox_mm": [
         22.6,
         5.2,
@@ -86,18 +86,52 @@
         "axle": 6.0,
         "return_x": 260.0,
         "mount_holes": 6.6,
-        "slot": 8.0
+        "slot": 8.0,
+        "half": 1.0,
+        "splice_x": [
+          12.0,
+          38.0
+        ],
+        "splice_z": -40.0,
+        "splice_tap": 4.2,
+        "splice_deep": 10.0
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.091,
+      "build_s": 0.143,
       "bbox_mm": [
-        600.0,
+        300.0,
         16.5,
         78.0
       ],
-      "volume_cm3": 568.157,
-      "mass_g": 1534.02
+      "volume_cm3": 281.978,
+      "mass_g": 761.34
+    },
+    "rail_splice": {
+      "state": "BUILT",
+      "doc": "Rail splice: the bar bolted across the joint of a transport rail's two halves (parts/rail.py), on the rail's outer",
+      "params": {
+        "length": 100.0,
+        "thick": 8.0,
+        "z0": -60.0,
+        "z1": -20.0,
+        "hole_x": [
+          12.0,
+          38.0
+        ],
+        "hole_z": -40.0,
+        "hole": 5.5
+      },
+      "material": "aluminium",
+      "process": "cnc",
+      "build_s": 0.032,
+      "bbox_mm": [
+        100.0,
+        8.0,
+        40.0
+      ],
+      "volume_cm3": 31.24,
+      "mass_g": 84.35
     },
     "rear_carriage": {
       "state": "BUILT",
@@ -115,7 +149,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.019,
+      "build_s": 0.018,
       "bbox_mm": [
         62.0,
         40.0,
@@ -159,7 +193,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.027,
+      "build_s": 0.03,
       "bbox_mm": [
         40.0,
         4.0,
@@ -216,7 +250,13 @@
       "part": "rail",
       "view": "iso",
       "path": "out/rail_iso.png",
-      "triangles": 1288
+      "triangles": 1060
+    },
+    {
+      "part": "rail_splice",
+      "view": "iso",
+      "path": "out/rail_splice_iso.png",
+      "triangles": 844
     },
     {
       "part": "rear_carriage",
@@ -246,7 +286,7 @@
       "part": "assembly",
       "view": "iso",
       "path": "out/assembly_iso.png",
-      "triangles": 28290
+      "triangles": 32434
     }
   ],
   "rows": [
@@ -495,8 +535,8 @@
     {
       "subject": "rail",
       "rule": "envelope",
-      "state": "FAIL",
-      "measured": "600.0 x 16.5 x 78.0 mm",
+      "state": "PASS",
+      "measured": "300.0 x 16.5 x 78.0 mm",
       "limit": "300 x 200 x 100 mm",
       "source": "3 mm end mill, small router assumption",
       "check": "geometry",
@@ -506,7 +546,7 @@
       "subject": "rail",
       "rule": "min wall",
       "state": "PASS",
-      "measured": "5.9994 mm at the 1st percentile (min 2.7033, median 11.9994, 3000 rays)",
+      "measured": "5.9997 mm at the 1st percentile (min 1.9997, median 11.9997, 3000 rays)",
       "limit": "1.0 mm",
       "source": "ray cast through the solid; p01 gates, since a grazing ray at an edge can return near zero",
       "check": "geometry",
@@ -516,7 +556,7 @@
       "subject": "rail",
       "rule": "web",
       "state": "PASS",
-      "measured": "6.75 mm between outer edge and cutout at (-293.0, -11.5), at (-296.38, -11.5)",
+      "measured": "6.75 mm between outer edge and cutout at (287.0, -11.5), at (296.38, -11.5)",
       "limit": "2.0 mm",
       "source": "closest approach over 10 boundary pairs",
       "check": "geometry",
@@ -536,7 +576,7 @@
       "subject": "rail",
       "rule": "min hole",
       "state": "PASS",
-      "measured": "6 mm at (-290, -6, -11.5), the smallest of 6 holes and slots",
+      "measured": "4.2 mm at (12, -7, -40), the smallest of 5 holes and slots",
       "limit": "1.0 mm",
       "source": "the narrowest bore of each hole, read from its cylinders: a teardrop, a D or a slit bore counts at its diameter",
       "check": "geometry",
@@ -546,7 +586,7 @@
       "subject": "rail",
       "rule": "volume",
       "state": "PASS",
-      "measured": "568.16 cm^3",
+      "measured": "281.98 cm^3",
       "limit": "n/a",
       "source": "computed",
       "check": "geometry",
@@ -556,7 +596,7 @@
       "subject": "rail",
       "rule": "silhouette/iso",
       "state": "PASS",
-      "measured": "20.08% of the frame",
+      "measured": "34.54% of the frame",
       "limit": "at least 0.5%",
       "source": "non-background pixels; near zero means nothing was drawn",
       "check": "visual",
@@ -574,6 +614,90 @@
       "check": "visual",
       "artifacts": [
         "out/_check_rail_iso.png"
+      ]
+    },
+    {
+      "subject": "rail_splice",
+      "rule": "envelope",
+      "state": "PASS",
+      "measured": "100.0 x 8.0 x 40.0 mm",
+      "limit": "300 x 200 x 100 mm",
+      "source": "3 mm end mill, small router assumption",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rail_splice",
+      "rule": "min wall",
+      "state": "PASS",
+      "measured": "7.9999 mm at the 1st percentile (min 7.9999, median 7.9999, 3000 rays)",
+      "limit": "1.0 mm",
+      "source": "ray cast through the solid; p01 gates, since a grazing ray at an edge can return near zero",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rail_splice",
+      "rule": "web",
+      "state": "PASS",
+      "measured": "9.25 mm between outer edge and cutout at (-40.8, -40.0), at (-45.38, -40.0)",
+      "limit": "2.0 mm",
+      "source": "closest approach over 10 boundary pairs",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rail_splice",
+      "rule": "feature count",
+      "state": "PASS",
+      "measured": "4 cutouts",
+      "limit": "4 expected",
+      "source": "a count that drops means one cutout has swallowed another or broken out through an edge",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rail_splice",
+      "rule": "min hole",
+      "state": "PASS",
+      "measured": "5.5 mm at (-38, -4, -40), the smallest of 4 holes and slots",
+      "limit": "1.0 mm",
+      "source": "the narrowest bore of each hole, read from its cylinders: a teardrop, a D or a slit bore counts at its diameter",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rail_splice",
+      "rule": "volume",
+      "state": "PASS",
+      "measured": "31.24 cm^3",
+      "limit": "n/a",
+      "source": "computed",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rail_splice",
+      "rule": "silhouette/iso",
+      "state": "PASS",
+      "measured": "36.93% of the frame",
+      "limit": "at least 0.5%",
+      "source": "non-background pixels; near zero means nothing was drawn",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_rail_splice_iso.png"
+      ]
+    },
+    {
+      "subject": "rail_splice",
+      "rule": "drift/iso",
+      "state": "UNCHECKED",
+      "measured": "no approved image",
+      "limit": "drift under 0.2% of the frame",
+      "source": "look at the render, then `cad approve` makes it the baseline this view is gated on",
+      "check": "visual",
+      "artifacts": [
+        "out/_check_rail_splice_iso.png"
       ]
     },
     {
@@ -15796,7 +15920,7 @@
       "subject": "long_beam_rear vs rear_rail",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 308.058 mm",
+      "measured": "gap 302.761 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -18196,7 +18320,7 @@
       "subject": "rear_rail vs sync_axle",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 342.463 mm",
+      "measured": "gap 335.894 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -18206,7 +18330,7 @@
       "subject": "rear_rail vs sync_belt",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 344.057 mm",
+      "measured": "gap 336.392 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -18216,7 +18340,7 @@
       "subject": "rear_rail vs sync_bracket",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 341.321 mm",
+      "measured": "gap 334.401 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -18226,7 +18350,7 @@
       "subject": "rear_rail vs sync_idler",
       "rule": "clearance",
       "state": "PASS",
-      "measured": "gap 346.053 mm",
+      "measured": "gap 339.360 mm",
       "limit": "no overlap",
       "source": "measured overlap volume, or closest approach",
       "check": "fit",
@@ -19256,7 +19380,7 @@
       "subject": "assembly",
       "rule": "centre of mass",
       "state": "N/A",
-      "measured": "no bought part declares a mass_g with a mass_source, so nothing says what the assembly weighs (54 of 61 bodies have no mass)",
+      "measured": "no bought part declares a mass_g with a mass_source, so nothing says what the assembly weighs (52 of 61 bodies have no mass)",
       "limit": "n/a",
       "source": "judged once a bought part declares a mass (bought.py has the contract); `stance` says the footprint has area, not that the weight is over it",
       "check": "com",
@@ -19704,26 +19828,24 @@
     }
   ],
   "summary": {
-    "parts_built": 8,
+    "parts_built": 9,
     "parts_failed": 0,
-    "checks_run": 35,
-    "rows": 1942,
+    "checks_run": 38,
+    "rows": 1950,
     "by_state": {
-      "PASS": 1909,
+      "PASS": 1917,
       "N/A": 6,
-      "UNCHECKED": 26,
-      "FAIL": 1
+      "UNCHECKED": 27
     },
     "by_check": {
       "geometry": {
-        "PASS": 35,
+        "PASS": 42,
         "N/A": 4,
-        "UNCHECKED": 4,
-        "FAIL": 1
+        "UNCHECKED": 4
       },
       "visual": {
-        "PASS": 8,
-        "UNCHECKED": 8
+        "PASS": 9,
+        "UNCHECKED": 9
       },
       "placements": {
         "N/A": 1
@@ -19759,5 +19881,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-12-01T00:15:33Z"
+  "written_utc": "2026-12-01T01:50:31Z"
 }

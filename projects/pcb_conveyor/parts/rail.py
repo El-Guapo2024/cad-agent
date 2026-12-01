@@ -6,22 +6,26 @@ rides on the belt and is guided by the face above it. The ledge sticks out 4.5 m
 (4.75 mm) edge clearance. The top inner edge is chamfered at both ends as the lead-in (SMEMA: at least 0.125 in, 3.2 mm).
 The hex drive shaft passes through a bearing bore near the exit end (+x); shoulder-bolt axles carry the end idlers,
 and the return idler's axle sits in a slot so pulling it toward the entry end tensions the belt.
+
+It is made in two halves (2026-12-01), each a machined bar 300 mm long, the cnc router's travel: `half` +1 is the
+exit half (x 0 to 300, the drive bore and the exit idler), -1 the entry half. They butt at x 0, where nothing else
+sits, and a splice bar (parts/rail_splice.py) bolted across the joint on the outer face holds them in line, so the
+guide face and the ledge run on unbroken for the board. Each half also bolts to its own mount block at x +-240.
 """
 from build123d import Box, Cylinder, Pos, Rot, chamfer, Axis
 
 MATERIAL = "aluminium"
-PROCESS = "cnc"                # machined along its length (the ledge, the chamfers), so not stock cut to length:
-                               # 600 mm is past the cnc router's 300, and its envelope row FAILs until it is split
-                               # or redesigned (dfm.STOCK_CUT takes only a catalog extrusion sawn to length)
+PROCESS = "cnc"                # each half is 300 long: within the cnc router's 300 x 200 x 100
 MIN_FEATURE_MM = 2.0
 
 PARAMS = {"length": 600.0, "thick": 12.0, "top": 8.0, "bottom": -70.0, "ledge": 4.5, "ledge_t": 6.0, "belt_t": 1.5,
           "ledge_end": 25.0, "lead_in": 4.0, "drive_x": 260.0, "drive_z": -50.0, "bore": 22.0,
-          "idler_x": 290.0, "idler_z": -11.5, "axle": 6.0, "return_x": 260.0, "mount_holes": 6.6, "slot": 8.0}
+          "idler_x": 290.0, "idler_z": -11.5, "axle": 6.0, "return_x": 260.0, "mount_holes": 6.6, "slot": 8.0,
+          "half": 1.0, "splice_x": (12.0, 38.0), "splice_z": -40.0, "splice_tap": 4.2, "splice_deep": 10.0}
 
 
 def build(length, thick, top, bottom, ledge, ledge_t, belt_t, ledge_end, lead_in, drive_x, drive_z, bore,
-          idler_x, idler_z, axle, return_x, mount_holes, slot):
+          idler_x, idler_z, axle, return_x, mount_holes, slot, half, splice_x, splice_z, splice_tap, splice_deep):
     h = top - bottom
     rail = Pos(0, -thick / 2.0, bottom + h / 2.0) * Box(length, thick, h)
     run = length - 2.0 * ledge_end
@@ -40,4 +44,10 @@ def build(length, thick, top, bottom, ledge, ledge_t, belt_t, ledge_end, lead_in
             rail = chamfer(e, lead_in)
     for x in (-length / 2.0 + 60.0, length / 2.0 - 60.0):                                            # to its mounts
         rail -= Pos(x, -thick / 2.0, bottom + 6.0) * Cylinder(mount_holes / 2.0, 14.0)
-    return rail
+    for x in splice_x:                            # the splice's M5 tapped holes, blind from the outer face
+        for sx in (-1, 1):
+            rail -= Pos(sx * x, -thick + splice_deep / 2.0, splice_z) * Rot(90, 0, 0) * Cylinder(
+                splice_tap / 2.0, splice_deep)
+    side = 1.0 if half > 0 else -1.0                                                                 # one half
+    keep = Pos(side * length / 4.0, 0, (top + bottom) / 2.0) * Box(length / 2.0, 4.0 * (thick + ledge), 2.0 * h)
+    return rail & keep

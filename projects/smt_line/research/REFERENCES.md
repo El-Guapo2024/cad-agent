@@ -144,5 +144,7 @@ sources, licences, what was changed and each file's sha256.
 The `cnc_long` process is gone (it let any long bar pass a machine's envelope). A part longer than the cnc router's
 300 mm is now legal only as `extrusion_cut`: a catalog 2020/2040/4040 blank sawn to length (dfm.STOCK_CUT, up to
 6000 mm). The oven's and the rig's posts, rails, crosses and supports are such blanks and pass. fab_laser's arm is
-laser cut. pcb_conveyor's 600 mm machined rail FAILs its envelope on purpose until it is redesigned (split, a bigger
-machine, or a job shop); that is the one FAIL left in the projects.
+laser cut. pcb_conveyor's 600 mm machined rail is now two 300 mm halves butted at x 0 and held in line by a bolted
+splice bar on the outer face (parts/rail_splice.py, M5 into blind tapped holes, so the guide face and the ledge stay
+unbroken); each half also bolts to its own mount block. A longer machine was ruled out: evals/beam_deflection's brief
+rests on no machine reaching 640 mm. No FAIL is left in the projects.

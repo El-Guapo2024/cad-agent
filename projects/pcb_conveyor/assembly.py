@@ -15,9 +15,9 @@ SMEMA Mechanical Equipment Interface Standard 1.2 (in SuperHouse's repo, Resourc
 Frame: x along the board's travel (+x out), y across from the front rail's inner face (y 0) to the back, z up from
 the floor. W is the gap between the rails' inner faces: the board's (or its carrier's) width.
 """
-from build123d import Plane, Pos, Rot, mirror
+from build123d import Compound, Plane, Pos, Rot, mirror
 
-from cad_agent.state import build_part, bought_solid
+from cad_agent.state import MADE_TAG, build_part, bought_solid
 
 SLUG = "pcb_conveyor"
 
@@ -76,8 +76,9 @@ POSES = {"carrier": {"width": W_CARRIER - W}, "wide": {"width": W_RANGE[1] - W}}
 
 def _side(p, b):
     """A rail with its belt and pulleys, in the front rail's frame (inner face y 0, belt top z 0)."""
-    s = {"rail": p("rail", drive_x=DRIVE[0], drive_z=DRIVE[1], idler_x=IDLER[0], idler_z=IDLER[1],
-                   return_x=-RETURN[0])}
+    halves = [p("rail", drive_x=DRIVE[0], drive_z=DRIVE[1], idler_x=IDLER[0], idler_z=IDLER[1], return_x=-RETURN[0],
+                half=h) for h in (-1.0, 1.0)]                # two 300 mm halves (the cnc's travel), butted at x 0
+    s = {"rail": Compound(children=halves + [Pos(0, -12.0, 0) * p("rail_splice")])}   # on the outer face
     s["belt"] = b("flat_belt", end_x=IDLER[0], low_x=DRIVE[0], top_z=IDLER[1], low_z=DRIVE[1], y0=0.5)
     y = 0.3
     s["idler_in"] = Pos(-IDLER[0], y, IDLER[1]) * p("pulley")
@@ -91,13 +92,25 @@ def _side(p, b):
     return s
 
 
+def _mirror(v):
+    """`v` mirrored through y 0. A Compound (the rail's halves and splice) is mirrored piece by piece, each keeping
+    the tag that names its part module (mirror drops a Compound's children and the tags), so the rear rail is
+    described from its pieces as the front one is."""
+    if isinstance(v, Compound) and v.children:
+        return Compound(children=[_mirror(c) for c in v.children])
+    m = mirror(v, Plane.XZ)
+    if hasattr(v, MADE_TAG):
+        setattr(m, MADE_TAG, getattr(v, MADE_TAG))
+    return m
+
+
 def parts():
     p = lambda n, **o: build_part(SLUG, n, o or None)[0]
     b = lambda n, **o: bought_solid(SLUG, n, **o)
     out = {}
     for k, v in _side(p, b).items():
         out[f"front_{k}"] = Pos(0, 0, ZB) * v
-        out[f"rear_{k}"] = Pos(0, W, ZB) * mirror(v, Plane.XZ)
+        out[f"rear_{k}"] = Pos(0, W, ZB) * _mirror(v)
     # the frame: two cross beams on two long beams on four legs, on feet
     yc = (Y_BACK - EXT) / 2.0
     for i, x in enumerate((-BEAM_X, BEAM_X), 1):
