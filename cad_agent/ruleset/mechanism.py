@@ -34,6 +34,11 @@ The declaration, in assembly.py:
 
 When it applies: once assembly.py declares MECHANISM (until then N/A, as `com` does with masses).
 
+Sub-assemblies. A child project's MECHANISM (subassembly.py) is lifted into its parent's the way its AXES and
+ALLOW_CONTACT are: every body and axis name in it gets the instance's prefix (`laser/lead_screw`, axis `laser/z`),
+a grandchild's both prefixes, and the parent's own entry for a name wins. So a machine that links a child judges the
+child's moving parts in the machine, and a parent that declares none is judged on its children's.
+
 What it does not judge: loads, bearing ratings, belt tension values, whether a fit is a press or a slide, or
 anything dynamic. Those are FEM's and the physics sim's. It judges that the parts that must exist do, and are where
 they must be.
@@ -60,7 +65,7 @@ def mechanism(ctx):
         yield Row(subject="assembly", rule=RULE, state="N/A", measured="no assembly", limit="n/a",
                   source="nothing positioned")
         return
-    mech = _declared(ctx.slug)
+    mech = _with_children(_declared(ctx.slug), getattr(ctx, "machine", None))
     if mech is None:
         # Like `com`: judged once a design declares it, so the designs made before this rule are not all put on
         # hold for a claim they never made. Declaring MECHANISM is how a design starts to claim it works.
@@ -110,6 +115,44 @@ def _declared(slug):
         return None
     m = getattr(_load_module(path), "MECHANISM", None)
     return m if isinstance(m, dict) else None
+
+
+def _prefixed(mech: dict, pre: str) -> dict:
+    """A child's MECHANISM with `pre` ("laser/") on every body and axis name in it."""
+    q = lambda n: pre + n if isinstance(n, str) else n
+    out = {}
+    for n, d in (mech.get("rotating") or {}).items():
+        out.setdefault("rotating", {})[q(n)] = {**d, "supports": [q(x) for x in d.get("supports", ())]}
+    for n, d in (mech.get("belts") or {}).items():
+        out.setdefault("belts", {})[q(n)] = {**d, "pulleys": [q(x) for x in d.get("pulleys", ())],
+                                             **({"tension": q(d["tension"])} if "tension" in d else {})}
+    for n, d in (mech.get("axes") or {}).items():
+        e = {**d, "guides": [[q(x) for x in g] for g in d.get("guides", ())]}
+        for k in ("drive", "actuator"):
+            if k in d:
+                e[k] = q(d[k])
+        out.setdefault("axes", {})[q(n)] = e
+    for n, why in (mech.get("static") or {}).items():
+        out.setdefault("static", {})[q(n)] = why
+    return out
+
+
+def _with_children(mech, machine):
+    """`mech` with each sub-assembly's MECHANISM (and its children's) lifted in under the instance's prefix; the
+    parent's own entry for a name wins. None when neither the parent nor any child declares one."""
+    from ..subassembly import Child
+    children = {k: c for k, c in (getattr(machine, "children", None) or {}).items() if isinstance(c, Child)}
+    merged = {k: dict(v) for k, v in (mech or {}).items() if isinstance(v, dict)}
+    found = mech is not None
+    for name, c in children.items():
+        sub = _with_children(_declared(c.project), c.machine)
+        if sub is None:
+            continue
+        found = True
+        for kind, entries in _prefixed(sub, name + "/").items():
+            for n, d in entries.items():
+                merged.setdefault(kind, {}).setdefault(n, d)
+    return merged if found else None
 
 
 def _dist(a, b) -> float:

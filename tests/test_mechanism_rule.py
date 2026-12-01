@@ -107,3 +107,40 @@ def test_an_axis_whose_drive_reaches_nothing_it_moves_fails(tree):
 def test_an_axis_with_no_declaration_fails(tree):
     rows = run("bare", AXIS + 'MECHANISM = {"static": {"screw": "a tie rod"}}\n')
     assert rows[("axis x", "mechanism/axis")].state == "FAIL"
+
+
+# A child project with the held shaft and its MECHANISM, linked into a parent of one box 100 mm away.
+CHILD = SHAFT.replace("def parts():", '''MECHANISM = {"rotating": {"shaft": {"axis": (0, 1, 0), "supports": ["block_a", "block_b"]}}}
+
+
+def parts():''')
+PARENT = HEAD + '''
+SUBASSEMBLIES = {"drive": {"project": "child", "at": [100, 0, 0], "turn": [0, 0, 0]}}
+@EXTRA@
+
+def parts():
+    return {"base": Pos(0, 0, -50) * Box(20, 20, 20)}
+'''
+
+
+def test_a_childs_mechanism_is_lifted_with_its_prefix(tree):
+    d = st.project_dir("child", create=True)
+    (d / "assembly.py").write_text(CHILD)
+    rows = run("parent", PARENT.replace("@EXTRA@", ""))
+    assert rows[("drive/shaft", "mechanism/supported")].state == "PASS"
+    assert ("drive/shaft", "mechanism/declared") not in rows
+
+
+def test_without_the_childs_declaration_its_shaft_is_undeclared_in_the_parent(tree):
+    d = st.project_dir("child", create=True)
+    (d / "assembly.py").write_text(CHILD.split("MECHANISM = ")[0] + "\n\ndef parts():" + CHILD.split("def parts():")[1])
+    rows = run("parent", PARENT.replace("@EXTRA@", 'MECHANISM = {"static": {}}'))
+    assert rows[("drive/shaft", "mechanism/declared")].state == "FAIL"
+
+
+def test_the_parents_own_entry_for_a_lifted_name_wins(tree):
+    d = st.project_dir("child", create=True)
+    (d / "assembly.py").write_text(CHILD)
+    rows = run("parent", PARENT.replace("@EXTRA@", 'MECHANISM = {"rotating": {"drive/shaft": {"axis": (0, 1, 0), '
+                                                    '"supports": ["base"]}}}'))
+    assert rows[("drive/shaft", "mechanism/supported")].state == "FAIL"      # the parent's (wrong) claim is judged

@@ -1,7 +1,12 @@
 # The line, as the kernel can measure it.
 
-[envelope]                   # two modules on a 1.8 m bench
-max_mm = [1800, 820, 420]
+[envelope]                   # three modules on a 2.4 m bench; the laser's Z column is the tallest (635)
+max_mm = [2400, 820, 660]
+
+[[clearance]]                # the laser beside the pick-and-place, not touching it (50 as drawn, source to frame)
+a = "pnp_v4"
+b = "laser/uv_source"
+min_mm = 25.0
 
 [[clearance]]                # SMEMA 1.2: at most 9.5 between modules. The nearest is the conveyor's guide ends to the
                              # oven's belt wrap (1.05); the belts end 8.0 from it, which this does not measure

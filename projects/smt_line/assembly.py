@@ -1,6 +1,12 @@
 """The SMT line, v0 (2026-11-27): modules that dock along one board path, every one borrowed.
 
-    [pick-and-place + its conveyor]  --SMEMA gap-->  [conveyor reflow oven]          boards flow +x
+    [fab laser]  ~~by hand, in the carrier~~>  [pick-and-place + its conveyor]  --SMEMA gap-->  [conveyor reflow oven]
+                                                                                                    boards flow +x
+  laser/*       machine 1, our own UV laser (projects/fab_laser, a sub-assembly, 2026-12-01): it isolates a blank's
+                copper, both sides, and the board leaves it in the line's carrier, which goes to the pick-and-place
+                by hand (no conveyor between them: the board is flipped and re-registered on the nest's two pins).
+                It stands on the bench left of the pick-and-place, 50 clear of it, its front in line with the
+                LumenPnP's front. It is fab_laser as that project draws it, read where it lives (subassembly.py).
 
   pnp_v4        the LumenPnP v4 (Opulo, CERN-OHL-W v2), its own CAD, read by tools/fcstd_read.py.
   pnp_conveyor  the PCB conveyor of Deltaprintr's Rapid Star (CC BY-NC-SA 4.0, used with Deltaprintr's
@@ -53,6 +59,12 @@ BOX_X = 76.0                             # the hot box's entry face along the ov
 GUIDE_END_X = 655.95    # the guides' far end, cut short there (borrow.py RS_GUIDE_END_X): 1.05 from the oven's belt
 BELT_END_X = 649.0      # the belts' far end (borrow.py RS_BELT_END_X): 8.0 from the roller, inside SMEMA's 9.5
 SMEMA_GAP = 9.5         # SMEMA 1.2: the most a board may jump between modules
+PNP_X_MIN, PNP_Y_MIN = -65.084, -105.224   # the LumenPnP's left and front extremes (its STEP's box)
+LASER_X_MAX, LASER_Y_MIN = 410.0, -60.0    # fab_laser's right (the UV source) and front extremes, in its own frame
+LASER_GAP = 50.0                            # bench space between the laser and the pick-and-place
+SUBASSEMBLIES = {"laser": {"project": "fab_laser",
+                           "at": [PNP_X_MIN - LASER_GAP - LASER_X_MAX, PNP_Y_MIN - LASER_Y_MIN, 0.0],
+                           "turn": [0.0, 0.0, 0.0]}}
 PNP_MOTOR_X = 641.8     # the LumenPnP's right Y motor sticks out to here, 194-265 above the bench
 LANE_Y = (270.6, 414.5) # between the two guides
 LANE_MID = sum(LANE_Y) / 2

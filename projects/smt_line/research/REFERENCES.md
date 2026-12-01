@@ -148,3 +148,15 @@ laser cut. pcb_conveyor's 600 mm machined rail is now two 300 mm halves butted a
 splice bar on the outer face (parts/rail_splice.py, M5 into blind tapped holes, so the guide face and the ledge stay
 unbroken); each half also bolts to its own mount block. A longer machine was ruled out: evals/beam_deflection's brief
 rests on no machine reaching 640 mm. No FAIL is left in the projects.
+
+## 2026-12-01: the laser joins the line (third module)
+
+fab_laser (machine 1, the UV laser) is linked into smt_line as the sub-assembly `laser` (SUBASSEMBLIES in
+assembly.py), read where it lives: on the bench left of the LumenPnP, 50 clear (116 measured, source to frame),
+fronts in line. Boards go from it to the pick-and-place by hand in the carrier for now. The bench is now 2.4 m.
+The mechanism rule now lifts a child's MECHANISM with its prefix, as AXES and ALLOW_CONTACT already were.
+
+Proposed next, waiting on Juan's go: bare 150 x 140 board through the whole line (the 170 carrier does not fit the
+PnP's 143.9 lane), a short edge-belt conveyor in the laser at the line's 180.08 with a stop and a pin lift on
+tooling holes, the laser raised to suit, the flip by hand. One-sided placement to start; two-sided boards go round
+again by hand.
