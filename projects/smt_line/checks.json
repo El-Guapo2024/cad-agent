@@ -8,7 +8,7 @@
         "length": 344.0
       },
       "material": "aluminium",
-      "process": "cnc_long",
+      "process": "extrusion_cut",
       "build_s": 0.002,
       "bbox_mm": [
         344.0,
@@ -39,7 +39,7 @@
       },
       "material": "aluminium",
       "process": "laser_cut",
-      "build_s": 0.094,
+      "build_s": 0.095,
       "bbox_mm": [
         90.0,
         400.0,
@@ -55,7 +55,7 @@
         "length": 271.0
       },
       "material": "aluminium",
-      "process": "cnc_long",
+      "process": "extrusion_cut",
       "build_s": 0.001,
       "bbox_mm": [
         271.0,
@@ -72,7 +72,7 @@
         "length": 960.0
       },
       "material": "aluminium",
-      "process": "cnc_long",
+      "process": "extrusion_cut",
       "build_s": 0.001,
       "bbox_mm": [
         960.0,
@@ -89,7 +89,7 @@
         "length": 960.0
       },
       "material": "aluminium",
-      "process": "cnc_long",
+      "process": "extrusion_cut",
       "build_s": 0.001,
       "bbox_mm": [
         960.0,
@@ -112,7 +112,7 @@
       },
       "material": "aluminium",
       "process": "laser_cut",
-      "build_s": 0.022,
+      "build_s": 0.02,
       "bbox_mm": [
         36.0,
         4.0,
@@ -169,11 +169,21 @@
   "rows": [
     {
       "subject": "oven_cross",
+      "rule": "stock",
+      "state": "PASS",
+      "measured": "a 2020 blank 344 mm long, 100.0% of its box",
+      "limit": "a catalog extrusion's section (2020 (20 x 20), 2040 (20 x 40), 4040 (40 x 40), to 0.1 mm), at least 2 x its width long, and at least 90% of its box left after drilling and cutting",
+      "source": "parts.blank_of: it is stock cut to length, so the saw sets its length",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_cross",
       "rule": "envelope",
       "state": "PASS",
-      "measured": "344.0 x 20.0 x 20.0 mm",
-      "limit": "1000 x 500 x 150 mm",
-      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "measured": "344.0 x 20.0 x 20.0 mm, 344 long",
+      "limit": "6000 mm long",
+      "source": "a catalog extrusion sawn to length: library/catalog.toml extrusion-2020/2040/4040, length max 6000 mm, any length cut from stock",
       "check": "geometry",
       "artifacts": []
     },
@@ -191,19 +201,9 @@
       "subject": "oven_cross",
       "rule": "web",
       "state": "N/A",
-      "measured": "no cutout reaches the mid-plane",
+      "measured": "a bar cut from stock, not a plate",
       "limit": "2.0 mm",
-      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
-      "check": "geometry",
-      "artifacts": []
-    },
-    {
-      "subject": "oven_cross",
-      "rule": "feature count",
-      "state": "UNCHECKED",
-      "measured": "0 cutouts found",
-      "limit": "no expectation",
-      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "source": "the in-plane rule is for sheet: a slender bar is flat by its ratio, and a hole across it would split the mid-plane slice it reads",
       "check": "geometry",
       "artifacts": []
     },
@@ -347,11 +347,21 @@
     },
     {
       "subject": "oven_post",
+      "rule": "stock",
+      "state": "PASS",
+      "measured": "a 2020 blank 271 mm long, 100.0% of its box",
+      "limit": "a catalog extrusion's section (2020 (20 x 20), 2040 (20 x 40), 4040 (40 x 40), to 0.1 mm), at least 2 x its width long, and at least 90% of its box left after drilling and cutting",
+      "source": "parts.blank_of: it is stock cut to length, so the saw sets its length",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_post",
       "rule": "envelope",
       "state": "PASS",
-      "measured": "271.0 x 20.0 x 20.0 mm",
-      "limit": "1000 x 500 x 150 mm",
-      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "measured": "271.0 x 20.0 x 20.0 mm, 271 long",
+      "limit": "6000 mm long",
+      "source": "a catalog extrusion sawn to length: library/catalog.toml extrusion-2020/2040/4040, length max 6000 mm, any length cut from stock",
       "check": "geometry",
       "artifacts": []
     },
@@ -369,19 +379,9 @@
       "subject": "oven_post",
       "rule": "web",
       "state": "N/A",
-      "measured": "no cutout reaches the mid-plane",
+      "measured": "a bar cut from stock, not a plate",
       "limit": "2.0 mm",
-      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
-      "check": "geometry",
-      "artifacts": []
-    },
-    {
-      "subject": "oven_post",
-      "rule": "feature count",
-      "state": "UNCHECKED",
-      "measured": "0 cutouts found",
-      "limit": "no expectation",
-      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "source": "the in-plane rule is for sheet: a slender bar is flat by its ratio, and a hole across it would split the mid-plane slice it reads",
       "check": "geometry",
       "artifacts": []
     },
@@ -431,11 +431,21 @@
     },
     {
       "subject": "oven_rail",
+      "rule": "stock",
+      "state": "PASS",
+      "measured": "a 2020 blank 960 mm long, 100.0% of its box",
+      "limit": "a catalog extrusion's section (2020 (20 x 20), 2040 (20 x 40), 4040 (40 x 40), to 0.1 mm), at least 2 x its width long, and at least 90% of its box left after drilling and cutting",
+      "source": "parts.blank_of: it is stock cut to length, so the saw sets its length",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_rail",
       "rule": "envelope",
       "state": "PASS",
-      "measured": "960.0 x 20.0 x 20.0 mm",
-      "limit": "1000 x 500 x 150 mm",
-      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "measured": "960.0 x 20.0 x 20.0 mm, 960 long",
+      "limit": "6000 mm long",
+      "source": "a catalog extrusion sawn to length: library/catalog.toml extrusion-2020/2040/4040, length max 6000 mm, any length cut from stock",
       "check": "geometry",
       "artifacts": []
     },
@@ -453,19 +463,9 @@
       "subject": "oven_rail",
       "rule": "web",
       "state": "N/A",
-      "measured": "no cutout reaches the mid-plane",
+      "measured": "a bar cut from stock, not a plate",
       "limit": "2.0 mm",
-      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
-      "check": "geometry",
-      "artifacts": []
-    },
-    {
-      "subject": "oven_rail",
-      "rule": "feature count",
-      "state": "UNCHECKED",
-      "measured": "0 cutouts found",
-      "limit": "no expectation",
-      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "source": "the in-plane rule is for sheet: a slender bar is flat by its ratio, and a hole across it would split the mid-plane slice it reads",
       "check": "geometry",
       "artifacts": []
     },
@@ -515,11 +515,21 @@
     },
     {
       "subject": "oven_support",
+      "rule": "stock",
+      "state": "PASS",
+      "measured": "a 2040 blank 960 mm long, 100.0% of its box",
+      "limit": "a catalog extrusion's section (2020 (20 x 20), 2040 (20 x 40), 4040 (40 x 40), to 0.1 mm), at least 2 x its width long, and at least 90% of its box left after drilling and cutting",
+      "source": "parts.blank_of: it is stock cut to length, so the saw sets its length",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "oven_support",
       "rule": "envelope",
       "state": "PASS",
-      "measured": "960.0 x 20.0 x 40.0 mm",
-      "limit": "1000 x 500 x 150 mm",
-      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "measured": "960.0 x 20.0 x 40.0 mm, 960 long",
+      "limit": "6000 mm long",
+      "source": "a catalog extrusion sawn to length: library/catalog.toml extrusion-2020/2040/4040, length max 6000 mm, any length cut from stock",
       "check": "geometry",
       "artifacts": []
     },
@@ -537,19 +547,9 @@
       "subject": "oven_support",
       "rule": "web",
       "state": "N/A",
-      "measured": "no cutout reaches the mid-plane",
+      "measured": "a bar cut from stock, not a plate",
       "limit": "2.0 mm",
-      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
-      "check": "geometry",
-      "artifacts": []
-    },
-    {
-      "subject": "oven_support",
-      "rule": "feature count",
-      "state": "UNCHECKED",
-      "measured": "0 cutouts found",
-      "limit": "no expectation",
-      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "source": "the in-plane rule is for sheet: a slender bar is flat by its ratio, and a hole across it would split the mid-plane slice it reads",
       "check": "geometry",
       "artifacts": []
     },
@@ -2558,15 +2558,15 @@
     "checks_run": 29,
     "rows": 236,
     "by_state": {
-      "PASS": 200,
+      "PASS": 204,
       "N/A": 11,
-      "UNCHECKED": 25
+      "UNCHECKED": 21
     },
     "by_check": {
       "geometry": {
-        "PASS": 23,
+        "PASS": 27,
         "N/A": 9,
-        "UNCHECKED": 6
+        "UNCHECKED": 2
       },
       "visual": {
         "PASS": 6,
@@ -2604,5 +2604,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-30T19:00:41Z"
+  "written_utc": "2026-12-01T00:21:27Z"
 }

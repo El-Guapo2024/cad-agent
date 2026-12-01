@@ -18,7 +18,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.046,
+      "build_s": 0.045,
       "bbox_mm": [
         170.0,
         170.0,
@@ -39,7 +39,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.028,
+      "build_s": 0.029,
       "bbox_mm": [
         46.0,
         26.0,
@@ -61,7 +61,7 @@
       },
       "material": "aluminium",
       "process": "cnc",
-      "build_s": 0.013,
+      "build_s": 0.014,
       "bbox_mm": [
         21.0,
         5.2,
@@ -4293,5 +4293,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-29T22:29:02Z"
+  "written_utc": "2026-12-01T00:15:43Z"
 }

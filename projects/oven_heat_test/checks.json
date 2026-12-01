@@ -8,7 +8,7 @@
         "length": 280.0
       },
       "material": "aluminium",
-      "process": "cnc_long",
+      "process": "extrusion_cut",
       "build_s": 0.001,
       "bbox_mm": [
         280.0,
@@ -25,7 +25,7 @@
         "length": 400.0
       },
       "material": "aluminium",
-      "process": "cnc_long",
+      "process": "extrusion_cut",
       "build_s": 0.001,
       "bbox_mm": [
         400.0,
@@ -59,11 +59,21 @@
   "rows": [
     {
       "subject": "rig_cross",
+      "rule": "stock",
+      "state": "PASS",
+      "measured": "a 2020 blank 280 mm long, 100.0% of its box",
+      "limit": "a catalog extrusion's section (2020 (20 x 20), 2040 (20 x 40), 4040 (40 x 40), to 0.1 mm), at least 2 x its width long, and at least 90% of its box left after drilling and cutting",
+      "source": "parts.blank_of: it is stock cut to length, so the saw sets its length",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_cross",
       "rule": "envelope",
       "state": "PASS",
-      "measured": "280.0 x 20.0 x 20.0 mm",
-      "limit": "1000 x 500 x 150 mm",
-      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "measured": "280.0 x 20.0 x 20.0 mm, 280 long",
+      "limit": "6000 mm long",
+      "source": "a catalog extrusion sawn to length: library/catalog.toml extrusion-2020/2040/4040, length max 6000 mm, any length cut from stock",
       "check": "geometry",
       "artifacts": []
     },
@@ -81,19 +91,9 @@
       "subject": "rig_cross",
       "rule": "web",
       "state": "N/A",
-      "measured": "no cutout reaches the mid-plane",
+      "measured": "a bar cut from stock, not a plate",
       "limit": "2.0 mm",
-      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
-      "check": "geometry",
-      "artifacts": []
-    },
-    {
-      "subject": "rig_cross",
-      "rule": "feature count",
-      "state": "UNCHECKED",
-      "measured": "0 cutouts found",
-      "limit": "no expectation",
-      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "source": "the in-plane rule is for sheet: a slender bar is flat by its ratio, and a hole across it would split the mid-plane slice it reads",
       "check": "geometry",
       "artifacts": []
     },
@@ -143,11 +143,21 @@
     },
     {
       "subject": "rig_rail",
+      "rule": "stock",
+      "state": "PASS",
+      "measured": "a 2040 blank 400 mm long, 100.0% of its box",
+      "limit": "a catalog extrusion's section (2020 (20 x 20), 2040 (20 x 40), 4040 (40 x 40), to 0.1 mm), at least 2 x its width long, and at least 90% of its box left after drilling and cutting",
+      "source": "parts.blank_of: it is stock cut to length, so the saw sets its length",
+      "check": "geometry",
+      "artifacts": []
+    },
+    {
+      "subject": "rig_rail",
       "rule": "envelope",
       "state": "PASS",
-      "measured": "400.0 x 20.0 x 40.0 mm",
-      "limit": "1000 x 500 x 150 mm",
-      "source": "a vertical mill with 1000 mm X travel, bar clamped in a vise row; assumption",
+      "measured": "400.0 x 20.0 x 40.0 mm, 400 long",
+      "limit": "6000 mm long",
+      "source": "a catalog extrusion sawn to length: library/catalog.toml extrusion-2020/2040/4040, length max 6000 mm, any length cut from stock",
       "check": "geometry",
       "artifacts": []
     },
@@ -165,19 +175,9 @@
       "subject": "rig_rail",
       "rule": "web",
       "state": "N/A",
-      "measured": "no cutout reaches the mid-plane",
+      "measured": "a bar cut from stock, not a plate",
       "limit": "2.0 mm",
-      "source": "a plain plate has no web between a cutout and the edge; its cutout count is still gated below",
-      "check": "geometry",
-      "artifacts": []
-    },
-    {
-      "subject": "rig_rail",
-      "rule": "feature count",
-      "state": "UNCHECKED",
-      "measured": "0 cutouts found",
-      "limit": "no expectation",
-      "source": "declare EXPECT_FEATURES in the part to gate this (0 for a plain part); without it a swallowed cutout goes unnoticed",
+      "source": "the in-plane rule is for sheet: a slender bar is flat by its ratio, and a hole across it would split the mid-plane slice it reads",
       "check": "geometry",
       "artifacts": []
     },
@@ -812,15 +812,14 @@
     "checks_run": 17,
     "rows": 74,
     "by_state": {
-      "PASS": 60,
+      "PASS": 62,
       "N/A": 5,
-      "UNCHECKED": 9
+      "UNCHECKED": 7
     },
     "by_check": {
       "geometry": {
-        "PASS": 6,
-        "N/A": 4,
-        "UNCHECKED": 2
+        "PASS": 8,
+        "N/A": 4
       },
       "visual": {
         "PASS": 2,
@@ -860,5 +859,5 @@
     },
     "ok": false
   },
-  "written_utc": "2026-11-30T18:55:22Z"
+  "written_utc": "2026-12-01T00:14:11Z"
 }
