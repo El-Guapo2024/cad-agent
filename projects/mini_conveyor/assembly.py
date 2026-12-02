@@ -1,13 +1,15 @@
 """One bench-top module of the v1 mini PCB line (UV laser -> LumenPnP -> oven), positioned (2026-11-26).
 
-The line moves one standard carrier (carrier.py: 170 x 170, a 150 x 150 board flush in its pocket), so the rails
-are fixed: no width screws, guides or width motor. What is kept from the references (../pcb_conveyor/research/
+The line moves one bare board (bought/board.py, 150 x 140, the same as smt_line's), so the rails are fixed: no width
+screws, guides or width motor. 2026-12-02: retuned to the line as built (smt_line): the rails' inner faces are
+143.9 apart, as the pick-and-place conveyor's guides, and the board rides on the belts by its edges. The 170 mm
+carrier (parts/carrier.py, kept) did not fit that lane. What is kept from the references (../pcb_conveyor/research/
 REFERENCES.md): NeoDen J08's hidden belt return to a drive pulley below the middle and its shaft across to both
 belts; SuperHouse PCBCONVEYOR's flat belts on flanged pulleys and stepper drive; SMEMA 1.2's tooling-hole size and
 edge distance and its 3.2 mm minimum lead-in (the rails' 3 mm chamfers plus the belt's wrap give it).
 
-Height: the carrier's top (the board's top) is at 137 mm over the bench, the LumenPnP's board height in
-pnp_tools (its board top 37 over the frame's datum, whose feet are 100 below), so a module can pass through it.
+Height: the belts' top (the board's bottom) is 180.08 over the bench, smt_line's LINE_Z: the LumenPnP standing on
+its own feet puts its conveyor's belts there (smt_line/research/borrow.py), and the oven's belt is set to it.
 
 Frame: x along the travel (+x out), y from the front rail's inner face, z up from the bench.
 """
@@ -17,10 +19,9 @@ from cad_agent.state import build_part, bought_solid
 
 SLUG = "mini_conveyor"
 
-CARRIER = 170.0
-GAP = CARRIER + 2.0           # 1.0 a side: the physics sim jammed at 1.5 mm module offset with 0.5 a side
-CARRIER_T = 6.0
-Z0 = 137.0 - CARRIER_T        # the belts' top: the carrier's bottom
+BOARD_W = 140.0               # the board across the lane (smt_line bought/board.py)
+GAP = 143.9                   # the rails' inner faces: the pick-and-place conveyor's guides (smt_line LANE_Y), 1.95 a side
+Z0 = 180.08                   # the belts' top: the board's bottom, smt_line's LINE_Z
 L = 250.0
 IDLER = (112.0, -11.5)
 DRIVE_Z = -28.0
@@ -37,7 +38,7 @@ ALLOW_CONTACT = {f"{s}_rail|cross_beam_{i}" for s in ("front", "rear") for i in 
     f"{s}_{a}|{s}_rail" for s in ("front", "rear") for a in ("axle_in", "axle_out", "bearing")} | {
     f"{s}_bearing|shaft" for s in ("front", "rear")} | {f"{s}_drive|shaft" for s in ("front", "rear")} | {
     f"{s}_belt|{s}_{p}" for s in ("front", "rear") for p in ("idler_in", "idler_out", "drive")} | {
-    f"{s}_belt|{s}_rail" for s in ("front", "rear")} | {f"carrier|{s}_belt" for s in ("front", "rear")} | {
+    f"{s}_belt|{s}_rail" for s in ("front", "rear")} | {f"board|{s}_belt" for s in ("front", "rear")} | {
     "coupler|shaft", "coupler|stepper", "stepper|motor_mount", "motor_mount|front_rail"}
 
 MECHANISM = {
@@ -88,5 +89,5 @@ def parts():
     out["coupler"] = Pos(0, -13.0, Z0 + DRIVE_Z) * Rot(0, 0, 180) * b("coupler")
     out["motor_mount"] = Pos(0, -RAIL_T, Z0 + DRIVE_Z) * p("motor_mount", depth=-MOTOR_FACE_Y - RAIL_T)
     out["stepper"] = Pos(0, MOTOR_FACE_Y, Z0 + DRIVE_Z) * b("stepper")
-    out["carrier"] = Pos(0, 0.5, Z0) * p("carrier", size_x=CARRIER, size_y=CARRIER, thick=CARRIER_T)
+    out["board"] = Pos(-75.0, (GAP - BOARD_W) / 2.0, Z0) * b("board")
     return out
