@@ -3,14 +3,20 @@ start) into a board with its copper isolated, both sides; machine 2 (paste, plac
 
 A fixed galvo laser over the board, the board still: LPKF's ProtoLaser layout, with the laser riding a motorised Z
 column (the usual galvo marking-machine column) so any lens's working distance and any board thickness can be
-focused. The source and the galvo head ride together (UV has no fibre delivery). The board sits in the line's
-carrier on the line's nest (two pins), so it is located the same way here and in machine 2. Laser parts are
-PLACEHOLDERS (bought/*.py say so) until the laser is chosen: their working distance sets the Z height.
+focused. The source and the galvo head ride together (UV has no fibre delivery). Laser parts are PLACEHOLDERS
+(bought/*.py say so) until the laser is chosen: their working distance sets the Z height.
+
+2026-12-02: the board comes in on the line's own conveyor module (projects/mini_conveyor, linked as `conveyor`), the
+bare 150 x 140 board on its edges at the line's height (180.08 over the bench, smt_line's LINE_Z), and leaves on it
+for the pick-and-place. It replaced the fixed nest, the 170 carrier and its two pins (parts/nest.py and
+parts/carrier.py are kept, unused). The column and everything on it are raised by LIFT to keep the same working
+distance over the higher board, and the base's side beams are moved out to x +-150, clear of the conveyor's legs.
 
 To add later: the enclosure (laser class 4 open beam: interlocked, 355 nm-blocking windows), fume extraction and
 air assist, the camera that finds the board's holes, the flip frame.
 
-Frame: z up from the bench, the nest's front at y -10, the laser's field centred on the board (x 0, y 85).
+Frame: z up from the bench, x along the line (+x to the pick-and-place), the laser's field centred on the board
+(x 0, y 85).
 """
 from build123d import Pos, Rot
 
@@ -18,16 +24,20 @@ from cad_agent.state import build_part, bought_solid
 
 SLUG = "fab_laser"
 
-BOARD_Y = 85.0
-NEST_Z = 50.0                 # the nest's top: on the 40 mm base beams
-CARRIER_T, BOARD_T = 6.0, 1.6
-BOARD_TOP = NEST_Z + CARRIER_T
+BOARD_Y = 85.0                # the board's centre across the line: the laser's field centre
+PASS_Z = 180.08               # the conveyor's belts: the board's bottom (mini_conveyor Z0, smt_line LINE_Z)
+BOARD_T, BOARD_W = 1.6, 140.0
+BOARD_TOP = PASS_Z + BOARD_T
+LIFT = BOARD_TOP - 57.6       # how far above the old nest's board (top at 57.6) everything on the column now rides
+LANE = 143.9                  # the conveyor's rails' inner faces apart
+SUBASSEMBLIES = {"conveyor": {"project": "mini_conveyor", "at": [0.0, BOARD_Y - LANE / 2.0, 0.0], "turn": [0, 0, 0]}}
+SIDE_X = 150.0                # the base's side beams: outside the conveyor's legs (x +-105, 2020)
 WD = 185.0                    # lens bottom to the board: PLACEHOLDER, the chosen lens's working distance
 LENS_L, ARM_T = 45.0, 12.0
 COL_Y = 250.0                 # the column's axis; its front face at y 230
-COL_TOP = 580.0
+COL_TOP = 580.0 + LIFT
 TOP_T = 15.0                  # the top plate: thick enough that the motor shaft (20) and the screw end (11) meet in the coupler
-SCREW_TOP = 574.0
+SCREW_TOP = 574.0 + LIFT
 SCREW_X = 45.0
 FAR_X = 330.0                 # the far base beam, under the UV source
 RAIL_FACE = COL_Y - 20.0
@@ -39,8 +49,7 @@ ARM_Z = ZC - CAR_H / 2.0      # the arm's bottom, level with the carriage's
 CLEARANCE = {}
 ALLOW_CONTACT = {
     "back_beam|y_beam_l", "back_beam|y_beam_r", "back_beam|y_beam_far",
-    "front_beam|y_beam_l", "front_beam|y_beam_r", "front_beam|y_beam_far", "back_beam|column", "nest|y_beam_l", "nest|y_beam_r",
-    "nest|pin_l", "nest|pin_r", "carrier|nest", "carrier|pin_l", "carrier|pin_r", "board|carrier",
+    "front_beam|y_beam_l", "front_beam|y_beam_r", "front_beam|y_beam_far", "back_beam|column",
     "column|rail", "block_upper|rail", "block_lower|rail", "block_upper|carriage", "block_lower|carriage",
     "arm|carriage", "arm|galvo", "galvo|lens", "arm|uv_source", "galvo|uv_source", "carriage|nut_block",
     "lead_nut|nut_block", "lead_nut|lead_screw", "lead_screw|screw_support", "back_beam|screw_support",
@@ -62,22 +71,17 @@ def parts():
     b = lambda n, **o: bought_solid(SLUG, n, **o)
     up = Rot(90, 0, 0)                                    # a part drawn along y, stood up along z (its +z to -y)
     out = {}
-    for k, x in (("y_beam_l", -80.0), ("y_beam_r", 80.0)):
+    for k, x in (("y_beam_l", -SIDE_X), ("y_beam_r", SIDE_X)):
         out[k] = Pos(x, 130.0, 20.0) * up * b("extrusion_4040", length=300.0)
     # the base runs out under the source (about 9 kg at x ~225) so the machine cannot tip over to the right
     out["y_beam_far"] = Pos(FAR_X, 130.0, 20.0) * up * b("extrusion_4040", length=300.0)
-    out["front_beam"] = Pos((FAR_X - 100.0) / 2.0 + 10.0, -40.0, 20.0) * Rot(0, 90, 0) * b(
-        "extrusion_4040", length=FAR_X + 120.0)
-    out["back_beam"] = Pos((FAR_X - 120.0) / 2.0, COL_Y, 60.0) * Rot(0, 90, 0) * b("extrusion_4040", length=FAR_X + 140.0)
+    x0, x1 = -SIDE_X - 20.0, FAR_X + 20.0                 # the base's ends: the side beams' outer faces
+    out["front_beam"] = Pos((x0 + x1) / 2.0, -40.0, 20.0) * Rot(0, 90, 0) * b("extrusion_4040", length=x1 - x0)
+    out["back_beam"] = Pos((x0 + x1) / 2.0, COL_Y, 60.0) * Rot(0, 90, 0) * b("extrusion_4040", length=x1 - x0)
     out["column"] = Pos(0, COL_Y, (80.0 + COL_TOP) / 2.0) * b("extrusion_4040", length=COL_TOP - 80.0)
 
-    out["nest"] = Pos(0, 0, NEST_Z) * p("nest")
-    out["carrier"] = Pos(0, 0, NEST_Z) * p("carrier")
-    for k, sx in (("pin_l", -1), ("pin_r", 1)):
-        out[k] = Pos(sx * 70.0, 7.62, NEST_Z - 10.0) * b("dowel_pin")
-    out["board"] = Pos(0, BOARD_Y, BOARD_TOP - BOARD_T) * b("board")
 
-    out["rail"] = Pos(0, RAIL_FACE, 320.0) * up * b("guide_rail", length=400.0)
+    out["rail"] = Pos(0, RAIL_FACE, 320.0 + LIFT) * up * b("guide_rail", length=400.0)
     for k, dz in (("block_upper", 40.0), ("block_lower", -40.0)):
         out[k] = Pos(0, RAIL_FACE, ZC + dz) * up * b("guide_block")
     out["carriage"] = Pos(0, BLOCK_FACE, ZC) * p("carriage", h=CAR_H, t=CAR_T)
