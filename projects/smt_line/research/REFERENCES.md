@@ -156,7 +156,9 @@ assembly.py), read where it lives: on the bench left of the LumenPnP, 50 clear (
 fronts in line. Boards go from it to the pick-and-place by hand in the carrier for now. The bench is now 2.4 m.
 The mechanism rule now lifts a child's MECHANISM with its prefix, as AXES and ALLOW_CONTACT already were.
 
-Proposed next, waiting on Juan's go: bare 150 x 140 board through the whole line (the 170 carrier does not fit the
-PnP's 143.9 lane), a short edge-belt conveyor in the laser at the line's 180.08 with a stop and a pin lift on
-tooling holes, the laser raised to suit, the flip by hand. One-sided placement to start; two-sided boards go round
-again by hand.
+2026-12-02, done (Juan: "add it to our modular conveyor belt machines"): mini_conveyor retuned to the line (bare
+150 x 140 board, 143.9 lane, belts at 180.08, guide lips 3 over the belts as Rapid Star's, end pulleys out to the
+rail ends); fab_laser stands over it (linked), its column raised 124.08 to keep the 185 working distance, the UV
+source and its base beam turned upstream; smt_line docks it to the pick-and-place: rail ends 0.3 from the guide
+plates, belts about 9.2 apart (SMEMA 9.5), the front rail 1.29 under the LumenPnP's left Y motor bracket. The line
+is 2.2 m. Still to do: the stop and pin lift that hold the board for the laser, and the board's tooling holes.

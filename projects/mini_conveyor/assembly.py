@@ -23,10 +23,12 @@ BOARD_W = 140.0               # the board across the lane (smt_line bought/board
 GAP = 143.9                   # the rails' inner faces: the pick-and-place conveyor's guides (smt_line LANE_Y), 1.95 a side
 Z0 = 180.08                   # the belts' top: the board's bottom, smt_line's LINE_Z
 L = 250.0
-IDLER = (112.0, -11.5)
+IDLER = (113.5, -11.5)        # the belt's wrap (r 10 + 1.5) ends flush with the rails' ends (125): a module docks within SMEMA's 9.5
 DRIVE_Z = -28.0
 BEAM_X = 105.0
 RAIL_T, RAIL_BOT = 10.0, -45.0
+GUIDE_TOP = 3.0               # the guide face 3 over the belts, as the pick-and-place conveyor's guide plates: the 1.6 board
+                              # is guided, and docked in the line the front rail passes 1.3 under the LumenPnP's left Y motor
 EXT = 20.0
 SHAFT_Y = (-24.0, GAP + RAIL_T + 1.0)
 MOTOR_FACE_Y = -44.5
@@ -57,7 +59,7 @@ MECHANISM = {
 
 def _side(p, b):
     """A rail with its belt, idlers, axles, drive pulley and bearing, in the front rail's frame."""
-    s = {"rail": p("rail", length=L, thick=RAIL_T, bottom=RAIL_BOT, idler_x=IDLER[0], idler_z=IDLER[1],
+    s = {"rail": p("rail", length=L, thick=RAIL_T, top=GUIDE_TOP, bottom=RAIL_BOT, idler_x=IDLER[0], idler_z=IDLER[1],
                    drive_z=DRIVE_Z, mount_x=BEAM_X)}
     s["belt"] = Pos(0, 0.5, 0) * b("flat_belt", pts=((-IDLER[0], IDLER[1]), (IDLER[0], IDLER[1]), (0.0, DRIVE_Z)))
     y = 0.3

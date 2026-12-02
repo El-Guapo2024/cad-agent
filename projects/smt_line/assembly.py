@@ -1,12 +1,13 @@
 """The SMT line, v0 (2026-11-27): modules that dock along one board path, every one borrowed.
 
-    [fab laser]  ~~by hand, in the carrier~~>  [pick-and-place + its conveyor]  --SMEMA gap-->  [conveyor reflow oven]
+    [fab laser on its conveyor]  --SMEMA gap-->  [pick-and-place + its conveyor]  --SMEMA gap-->  [conveyor reflow oven]
                                                                                                     boards flow +x
   laser/*       machine 1, our own UV laser (projects/fab_laser, a sub-assembly, 2026-12-01): it isolates a blank's
-                copper, both sides, and the board leaves it in the line's carrier, which goes to the pick-and-place
-                by hand (no conveyor between them: the board is flipped and re-registered on the nest's two pins).
-                It stands on the bench left of the pick-and-place, 50 clear of it, its front in line with the
-                LumenPnP's front. It is fab_laser as that project draws it, read where it lives (subassembly.py).
+                copper, both sides. 2026-12-02: it stands over the line's own conveyor module (mini_conveyor), whose
+                belts run the bare board in at the line's height and hand it on to the pick-and-place's, docked in
+                its lane, the rail ends 0.1 from the guide plates and the belts 9.2 apart (SMEMA: at most 9.5). The
+                board is flipped by hand between its two sides. It is fab_laser as that project draws it, read where
+                it lives (subassembly.py).
 
   pnp_v4        the LumenPnP v4 (Opulo, CERN-OHL-W v2), its own CAD, read by tools/fcstd_read.py.
   pnp_conveyor  the PCB conveyor of Deltaprintr's Rapid Star (CC BY-NC-SA 4.0, used with Deltaprintr's
@@ -59,15 +60,16 @@ BOX_X = 76.0                             # the hot box's entry face along the ov
 GUIDE_END_X = 655.95    # the guides' far end, cut short there (borrow.py RS_GUIDE_END_X): 1.05 from the oven's belt
 BELT_END_X = 649.0      # the belts' far end (borrow.py RS_BELT_END_X): 8.0 from the roller, inside SMEMA's 9.5
 SMEMA_GAP = 9.5         # SMEMA 1.2: the most a board may jump between modules
-PNP_X_MIN, PNP_Y_MIN = -65.084, -105.224   # the LumenPnP's left and front extremes (its STEP's box)
-LASER_X_MAX, LASER_Y_MIN = 410.0, -60.0    # fab_laser's right (the UV source) and front extremes, in its own frame
-LASER_GAP = 50.0                            # bench space between the laser and the pick-and-place
-SUBASSEMBLIES = {"laser": {"project": "fab_laser",
-                           "at": [PNP_X_MIN - LASER_GAP - LASER_X_MAX, PNP_Y_MIN - LASER_Y_MIN, 0.0],
-                           "turn": [0.0, 0.0, 0.0]}}
+PNP_GUIDE_X0 = -26.11     # the pick-and-place conveyor's guide plates start here (its STEP); its belts at -17.0
+LASER_CONV_END = 125.0    # fab_laser's conveyor (mini_conveyor) rails and belts end here, in the laser's frame
+LASER_LANE_Y = 13.05      # and its front rail's inner face here (fab_laser BOARD_Y - LANE / 2)
+DOCK = 0.1                # the laser conveyor's rail ends to the guide plates: the belts are then 9.2 apart, inside 9.5
 PNP_MOTOR_X = 641.8     # the LumenPnP's right Y motor sticks out to here, 194-265 above the bench
 LANE_Y = (270.6, 414.5) # between the two guides
 LANE_MID = sum(LANE_Y) / 2
+SUBASSEMBLIES = {"laser": {"project": "fab_laser",
+                           "at": [PNP_GUIDE_X0 - DOCK - LASER_CONV_END, LANE_Y[0] - LASER_LANE_Y, 0.0],
+                           "turn": [0.0, 0.0, 0.0]}}
 RAILS_Y = (LANE_Y[0] - 11.5, LANE_Y[1] + 11.5)   # each 2020 rail's middle: 1.5 to 21.5 outside its guide's face
 EXTRUSIONS_X = (9.9363, 590.0685)  # the LumenPnP's lower side extrusions' middles, from their faces (borrow.py notes)
 EXTRUSION_TOP = 40.0674           # the higher (left) one's top, as borrow.py measures it; the right one's is 0.063 lower

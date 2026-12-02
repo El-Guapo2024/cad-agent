@@ -1,6 +1,6 @@
 # What one mini conveyor module must do, as the kernel can measure it.
 
-[envelope]                   # a bench-top module: 250 long, about 260 across with its motor, to the rails' guide lips (186)
+[envelope]                   # a bench-top module: 250 long, about 260 across with its motor, to the rails' guide lips (183)
 max_mm = [260, 290, 190]
 
 [[clearance]]                # the board between the rails, not jammed (1.95 a side as drawn)

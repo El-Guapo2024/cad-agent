@@ -1,9 +1,22 @@
 # The line, as the kernel can measure it.
 
-[envelope]                   # three modules on a 2.4 m bench; the laser's Z column is the tallest (635)
-max_mm = [2400, 820, 660]
+[envelope]                   # three modules on a 2.3 m bench (2.26 long); the laser's Z column is the tallest (759)
+max_mm = [2300, 820, 780]
 
-[[clearance]]                # the laser beside the pick-and-place, not touching it (50 as drawn, source to frame)
+[[clearance]]                # SMEMA 1.2: at most 9.5 between modules. The laser's conveyor rails end 0.1 short of the
+                             # pick-and-place conveyor's guide plates; its belts are 9.2 from the next ones
+a = "laser/conveyor/front_rail"
+b = "pnp_conveyor"
+min_mm = 0.05
+max_mm = 9.5
+
+[[clearance]]
+a = "laser/conveyor/rear_rail"
+b = "pnp_conveyor"
+min_mm = 0.05
+max_mm = 9.5
+
+[[clearance]]                # the laser's UV source (upstream, -x) well clear of the pick-and-place
 a = "pnp_v4"
 b = "laser/uv_source"
 min_mm = 25.0
