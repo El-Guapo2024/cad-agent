@@ -10,7 +10,8 @@ focused. The source and the galvo head ride together (UV has no fibre delivery).
 bare 150 x 140 board on its edges at the line's height (180.08 over the bench, smt_line's LINE_Z), and leaves on it
 for the pick-and-place. It replaced the fixed nest, the 170 carrier and its two pins (parts/nest.py and
 parts/carrier.py are kept, unused). The column and everything on it are raised by LIFT to keep the same working
-distance over the higher board, and the base's side beams are moved out to x +-150, clear of the conveyor's legs.
+distance over the higher board. The UV source (and the base beam under it) is turned to the upstream side (-x), and
+the base ends at the conveyor's entry legs, so the conveyor runs on out of the +x side into the pick-and-place.
 
 To add later: the enclosure (laser class 4 open beam: interlocked, 355 nm-blocking windows), fume extraction and
 air assist, the camera that finds the board's holes, the flip frame.
@@ -31,7 +32,8 @@ BOARD_TOP = PASS_Z + BOARD_T
 LIFT = BOARD_TOP - 57.6       # how far above the old nest's board (top at 57.6) everything on the column now rides
 LANE = 143.9                  # the conveyor's rails' inner faces apart
 SUBASSEMBLIES = {"conveyor": {"project": "mini_conveyor", "at": [0.0, BOARD_Y - LANE / 2.0, 0.0], "turn": [0, 0, 0]}}
-SIDE_X = 150.0                # the base's side beams: outside the conveyor's legs (x +-105, 2020)
+SIDE_X = -150.0               # the base's near side beam: outside the conveyor's entry legs (x -105, 2020). There is no
+                              # beam on the exit side: the conveyor runs on out of the machine into the pick-and-place
 WD = 185.0                    # lens bottom to the board: PLACEHOLDER, the chosen lens's working distance
 LENS_L, ARM_T = 45.0, 12.0
 COL_Y = 250.0                 # the column's axis; its front face at y 230
@@ -39,7 +41,7 @@ COL_TOP = 580.0 + LIFT
 TOP_T = 15.0                  # the top plate: thick enough that the motor shaft (20) and the screw end (11) meet in the coupler
 SCREW_TOP = 574.0 + LIFT
 SCREW_X = 45.0
-FAR_X = 330.0                 # the far base beam, under the UV source
+FAR_X = -330.0                # the far base beam, under the UV source: upstream (-x), away from the pick-and-place
 RAIL_FACE = COL_Y - 20.0
 BLOCK_FACE = RAIL_FACE - 13.0
 CAR_T, CAR_H = 10.0, 140.0
@@ -48,8 +50,8 @@ ARM_Z = ZC - CAR_H / 2.0      # the arm's bottom, level with the carriage's
 
 CLEARANCE = {}
 ALLOW_CONTACT = {
-    "back_beam|y_beam_l", "back_beam|y_beam_r", "back_beam|y_beam_far",
-    "front_beam|y_beam_l", "front_beam|y_beam_r", "front_beam|y_beam_far", "back_beam|column",
+    "back_beam|y_beam_l", "back_beam|y_beam_far",
+    "front_beam|y_beam_l", "front_beam|y_beam_far", "back_beam|column",
     "column|rail", "block_upper|rail", "block_lower|rail", "block_upper|carriage", "block_lower|carriage",
     "arm|carriage", "arm|galvo", "galvo|lens", "arm|uv_source", "galvo|uv_source", "carriage|nut_block",
     "lead_nut|nut_block", "lead_nut|lead_screw", "lead_screw|screw_support", "back_beam|screw_support",
@@ -71,13 +73,12 @@ def parts():
     b = lambda n, **o: bought_solid(SLUG, n, **o)
     up = Rot(90, 0, 0)                                    # a part drawn along y, stood up along z (its +z to -y)
     out = {}
-    for k, x in (("y_beam_l", -SIDE_X), ("y_beam_r", SIDE_X)):
-        out[k] = Pos(x, 130.0, 20.0) * up * b("extrusion_4040", length=300.0)
+    out["y_beam_l"] = Pos(SIDE_X, 130.0, 20.0) * up * b("extrusion_4040", length=300.0)
     # the base runs out under the source (about 9 kg at x ~225) so the machine cannot tip over to the right
     out["y_beam_far"] = Pos(FAR_X, 130.0, 20.0) * up * b("extrusion_4040", length=300.0)
-    x0, x1 = -SIDE_X - 20.0, FAR_X + 20.0                 # the base's ends: the side beams' outer faces
+    x0, x1 = FAR_X - 20.0, SIDE_X + 20.0                  # the front beam ties the far and near side beams
     out["front_beam"] = Pos((x0 + x1) / 2.0, -40.0, 20.0) * Rot(0, 90, 0) * b("extrusion_4040", length=x1 - x0)
-    out["back_beam"] = Pos((x0 + x1) / 2.0, COL_Y, 60.0) * Rot(0, 90, 0) * b("extrusion_4040", length=x1 - x0)
+    out["back_beam"] = Pos((x0 + 20.0) / 2.0, COL_Y, 60.0) * Rot(0, 90, 0) * b("extrusion_4040", length=20.0 - x0)  # to the column
     out["column"] = Pos(0, COL_Y, (80.0 + COL_TOP) / 2.0) * b("extrusion_4040", length=COL_TOP - 80.0)
 
 
@@ -86,11 +87,11 @@ def parts():
         out[k] = Pos(0, RAIL_FACE, ZC + dz) * up * b("guide_block")
     out["carriage"] = Pos(0, BLOCK_FACE, ZC) * p("carriage", h=CAR_H, t=CAR_T)
     arm_y = BLOCK_FACE - CAR_T
-    out["arm"] = Pos(0, arm_y, ARM_Z) * p("arm", t=ARM_T, lens_y=arm_y - BOARD_Y)
+    out["arm"] = Pos(0, arm_y, ARM_Z) * p("arm", t=ARM_T, lens_y=arm_y - BOARD_Y, x0=-410.0, x1=70.0)
     top = ARM_Z + ARM_T
     out["galvo"] = Pos(0, BOARD_Y, top) * b("galvo_head")
     out["lens"] = Pos(0, BOARD_Y, top) * b("f_theta_lens", length=LENS_L)
-    out["uv_source"] = Pos(55.0, BOARD_Y, top) * b("uv_source")
+    out["uv_source"] = Pos(-55.0, BOARD_Y, top) * Rot(0, 0, 180) * b("uv_source")    # its beam end toward +x, the galvo
 
     out["nut_block"] = Pos(SCREW_X, BLOCK_FACE, ZC) * p("nut_block", bore_y=COL_Y - BLOCK_FACE)
     out["lead_nut"] = Pos(SCREW_X, COL_Y, ZC - 20.0) * up * b("lead_nut")

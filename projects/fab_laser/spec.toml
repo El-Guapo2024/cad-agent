@@ -1,6 +1,6 @@
 # Machine 1 (fab, laser only), as the kernel can measure it.
 
-[envelope]                   # base from x -170 to 370, the source to x 410; the conveyor's motor to y -76; the Z motor on top
+[envelope]                   # the source to x -410, the conveyor to +125; the conveyor's motor to y -76; the Z motor on top
 max_mm = [600, 370, 780]
 
 [[clearance]]                # the lens over the board at the focus: the working distance (placeholder 185)
