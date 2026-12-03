@@ -1,7 +1,7 @@
 # The line, as the kernel can measure it.
 
-[envelope]                   # three modules on a 2.3 m bench (2.26 long); the laser's Z column is the tallest (759)
-max_mm = [2300, 820, 780]
+[envelope]                   # three modules on a 2.3 m bench (2.23 long); the laser's enclosure roof is the tallest (799)
+max_mm = [2300, 820, 810]
 
 [[clearance]]                # SMEMA 1.2: at most 9.5 between modules. The laser's conveyor rails end 0.1 short of the
                              # pick-and-place conveyor's guide plates; its belts are 9.2 from the next ones

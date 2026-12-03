@@ -162,3 +162,37 @@ rail ends); fab_laser stands over it (linked), its column raised 124.08 to keep 
 source and its base beam turned upstream; smt_line docks it to the pick-and-place: rail ends 0.3 from the guide
 plates, belts about 9.2 apart (SMEMA 9.5), the front rail 1.29 under the LumenPnP's left Y motor bracket. The line
 is 2.2 m. Still to do: the stop and pin lift that hold the board for the laser, and the board's tooling holes.
+
+## 2026-12-03: is our laser design right? (web check) and the enclosure
+
+The laser was drawn from general knowledge (LPKF ProtoLaser's layout, a galvo marker's Z column), not copied from a
+real design; its laser parts are placeholders. Checked online (links only, no vendor files kept):
+
+- **LPKF ProtoLaser U4:** 355 nm, about 6 W, 20 um spot. Its 50 um line / 20 um space is on **18 um (1/2 oz)
+  copper**, not 35 um. It covers 229 x 305 by placing scan fields side by side (stitching), finds fiducials with a
+  camera, holds the board on a vacuum table, needs an exhaust unit and compressed air.
+  https://www.lpkf.com/en/industries-technologies/research-in-house-pcb-prototyping/products/lpkf-protolaser-u4,
+  https://tjr-lab.mit.edu/hardware-assembly/pcb-fab-assemble-test-rework/equipment-lpkf-u4-01
+- **The lens field is too small (confirmed).** 355 nm f-theta: F160 = 110 x 110 field, about 189-213 working distance
+  (our 185 placeholder matches); F210 = 160 x 160, WD 247; F254 = 175 x 175, WD about 300
+  (https://www.wavelength-ir.com/355nm-laser-f-theta-scan-lens-product/). A 150 x 140 board needs the F210 (or
+  stitching): the field's corners are where the spot is worst.
+- **3-5 W UV on 1 oz copper is weak (partly confirmed).** Feasible but slow; no hobby results found for 3-5 W UV
+  direct isolation. Hobby routes that work: 20-30 W fiber removing a resist, then etching (0.1 mm traces,
+  https://hackaday.com/2026/03/24/using-a-fiber-laser-to-etch-0-1-mm-pcb-traces); 20 W fiber direct, about 20
+  passes, uneven (https://www.kurokesu.com/main/2021/01/07/making-fine-pitch-pcb-prototypes-with-fiber-laser/).
+- **A real 5 W UV source:** JPT Lark-355-5A, 307.5 x 144.6 x 121.2, 6.5 kg, air cooled
+  (https://jpt-laser.com/product/5w-uv-laser/). Our 340 x 110 x 110, 9 kg placeholder is close.
+- **The heavy source on one MGN12 Z (confirmed concern).** The board thickness is fixed, so Z only sets focus once:
+  a fixed rigid mount (focus by shims) or a small Z under the board is better than lifting about 9 kg.
+- **Enclosure, fumes, camera: mandatory.** Laser-safety acrylic exists rated OD8 at 355 and OD7 at 1064
+  (OptoSigma VTL class); marking-fume extractors are 180-200 m3/h with pre-filter + HEPA + carbon
+  (https://www.gravotech.us/products/accessories/laser-exhaust-system); FR4 fumes are hazardous
+  (https://ehs.stanford.edu/wp-content/uploads/Laser-Cutters-Safety-Guidance.pdf).
+
+Not changed yet (Juan to choose): UV direct on 1/2 oz copper with an F210 lens, or a 20-30 W fiber with resist and
+etch; and whether the Z column stays. **Done:** fab_laser's enclosure: a 2020 frame with 3 mm aluminium walls, a
+front door with the laser-safety window and an interlock switch, the outlet wall cut to the conveyor's section with a
+gravity-closed shutter outside it (actuator-lifted, mechanism declared), a slotted fume bar behind the board ducted
+out the back wall, and a camera under the arm beside the lens. The roof follows the column's height. Light-tightness
+round the rails is a design intent, to be checked with a UV card before the laser runs.

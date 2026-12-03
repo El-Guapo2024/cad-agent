@@ -1,7 +1,7 @@
 # Machine 1 (fab, laser only), as the kernel can measure it.
 
-[envelope]                   # the source to x -410, the conveyor to +125; the conveyor's motor to y -76; the Z motor on top
-max_mm = [600, 370, 780]
+[envelope]                   # the enclosure x -440..80 (the conveyor runs on out to +125), y -100..310 (the fume duct to
+max_mm = [600, 440, 810]     # 330), its roof at 799
 
 [[clearance]]                # the lens over the board at the focus: the working distance (placeholder 185)
 a = "lens"
@@ -17,3 +17,28 @@ min_mm = 5.0
 a = "nut_block"
 b = "column"
 min_mm = 0.5
+
+[[clearance]]                # the outlet wall's cut-out clears the conveyor's rails (1 mm by design)
+a = "outlet_panel"
+b = "conveyor/front_rail"
+min_mm = 0.5
+
+[[clearance]]
+a = "outlet_panel"
+b = "conveyor/rear_rail"
+min_mm = 0.5
+
+[[clearance]]                # the shutter, closed, sits over the rails without touching them
+a = "shutter"
+b = "conveyor/front_rail"
+min_mm = 1.0
+
+[[clearance]]
+a = "shutter"
+b = "conveyor/rear_rail"
+min_mm = 1.0
+
+[[clearance]]                # the fume bar runs behind the board's rail, out of the beam
+a = "fume_bar"
+b = "conveyor/rear_rail"
+min_mm = 1.0
