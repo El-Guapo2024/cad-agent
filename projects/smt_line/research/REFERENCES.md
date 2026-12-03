@@ -196,3 +196,19 @@ front door with the laser-safety window and an interlock switch, the outlet wall
 gravity-closed shutter outside it (actuator-lifted, mechanism declared), a slotted fume bar behind the board ducted
 out the back wall, and a camera under the arm beside the lens. The roof follows the column's height. Light-tightness
 round the rails is a design intent, to be checked with a UV card before the laser runs.
+
+## 2026-12-03: next session (Juan's review of the model)
+
+Juan: the machines look like "shapes put together", not functional; a real CNC design has the screws, curves and
+detail. Agreed: the model is a layout (fit, gaps, motion checked), with no joints. The plan, in order:
+1. Juan picks the laser: UV (about 5 W) direct on 1/2 oz copper with the F210 lens, or a 20-30 W fiber with resist
+   and etch; and whether the Z column becomes a fixed, stiffer mount.
+2. Find proven open-source laser PCB / galvo marker builds and base the laser on one (as the LumenPnP and Rapid Star
+   were), not on general knowledge.
+3. Detail mini_conveyor first as the "functional" example: the library's exact parts (`cad lib use`: extrusion-2020
+   real section, nema17, fcl-608zz, iso4762-screw, iso4032-nut, iso7089-washer), a screw and T-nut at every joint,
+   matching holes, counterbores, fillets; a BOM and drawings. Then the enclosure frame, then the laser.
+4. Propose (shared code, Juan reviews before main) a rule that every touching pair is held by a fastener or a
+   declared joint, so a model with no joints cannot look finished.
+5. Show colour renders (or STEP exports for Fusion/FreeCAD; never share the LumenPnP's CC BY-NC-SA geometry) at
+   each step.
